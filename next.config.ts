@@ -1,4 +1,2 @@
-import type {NextConfig} from 'next';
-const demo=process.env.NEXT_PUBLIC_DEMO_MODE==='true';
-const config:NextConfig=demo?{output:'export',trailingSlash:true}:{output:'standalone',async rewrites(){return [{source:'/api/:path*',destination:`${process.env.BACKEND_URL||'http://127.0.0.1:8000'}/api/:path*`}]},async headers(){return [{source:'/:path*',headers:[{key:'X-Content-Type-Options',value:'nosniff'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},{key:'Permissions-Policy',value:'camera=(), microphone=(self), geolocation=()'}]}]}};
-export default config;
+import path from 'node:path';
+export default {output:'standalone',env:{JANUN_RUNTIME:'render',NEXT_PUBLIC_DEMO_MODE:'false',NEXT_PUBLIC_API_BASE_URL:'',NEXT_PUBLIC_AI_BACKEND_URL:'',NEXT_PUBLIC_HOSTED_BACKEND:'true',NEXT_PUBLIC_EVIDENCE_MODE:'true',NEXT_PUBLIC_GEMINI_ENABLED:'false',NEXT_PUBLIC_RENDER_RUNTIME:'true'},webpack(config:any){config.resolve.alias['cloudflare:workers']=path.resolve('src/server/render/env.ts');return config},async headers(){return [{source:'/:path*',headers:[{key:'Permissions-Policy',value:'microphone=(self), camera=(), geolocation=()'},{key:'X-Content-Type-Options',value:'nosniff'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'}]}]}};

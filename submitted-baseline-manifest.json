@@ -1,0 +1,23 @@
+{
+  "source": "User-provided janun-main(1).zip, submitted project baseline",
+  "files": {
+    "src/app/globals.css": "32056c070c473d79a5b5b625b6260501a9e330e36f7a283152cc25b29b8b4d4a",
+    "src/app/redesign.css": "e8b433d26bb2b385009d234b5c83f88ca9b2677cfdba435bd741c9cbea271670",
+    "src/app/home-reference.css": "86ab45c5a9aa7bebc9403da320f044e558906744e738dfa049095532f5b80f26",
+    "src/app/requested-updates.css": "61b5ad05fcbe0bc8ef5f5f232f63f5ca8e0b0eba0e22d47f5d81b3ca7dd5bd91",
+    "src/app/mobile-home-approved.css": "6a40071f69029604170a664a55f176026edb7e45b5435d3442aa2b3c560c9b60",
+    "src/app/mobile-memorial-theme.css": "d4b83e7156c83a33e7b530d9c24009b90894053a2cb4af510f537bf43cbbe653",
+    "src/components/assistant.tsx": "edf3bcf72cf846c4a6bcab5b81aa5a40b27bfbac73e2c6709913cdabb6e0fe4f",
+    "src/components/readiness.tsx": "779534f8c38e0a6bce61dddc0bb8b6e3be9c321448c10f90c4d3901a6be40769",
+    "src/components/information-check.tsx": "bc9db214059b4fa91bcca033f52524a668c8786b0f54b60f405133e9b4f6154a",
+    "src/components/directory.tsx": "ba43873427705c496478c318194eb5a9477bc54b7de430407510c9c2caa2e0c8",
+    "src/components/service-guide.tsx": "dbe947490d2dd890ae2c2d4a523fbd0d0d7673e87363f4070e8d98a3d2e36d42",
+    "public/ui/logos/janun-logo-bn.svg": "eabe7223614b2ad1b5ba1c8df9ac425b390363b9a5b91dc91ef7a6064bbf855f",
+    "public/ui/illustrations/janun-home-landscape-v2.png": "0900fec0da36934d37789c940c883ccfce276b925db3cc1f5dc67eff473b4a5b",
+    "public/demo-data.json": "7f1468b9124e4cb35a7e111aa4d5c45bc56426e2b4e723988a3ea138b72dcc5b",
+    "backend/app/main.py": "13b9c0255fbaef5aa1669b20e08631ef3c902cb8f6d79730d406b47075b12dd3",
+    "backend/app/ai.py": "656e69eb6bb0329effddb60684aa883ec29243da98a449f66805776bf16295f2",
+    "worker/gemini.mjs": "3e5495c65382358f21b328e953bb6d19b5e71d340cca474643da137355a8b0b0",
+    "homeHeroSha256": "b56c5700f53ba136379c8a0d7a557a47cf508495773e9ef8ee06539f8e0ff76f"
+  }
+}
