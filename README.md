@@ -7,6 +7,7 @@
 
 সরকারি সেবার ফি, সময় আর কাগজপত্র জেনে নিন ঘরে বসেই।
 
+<a href="https://github.com/deepmitra2002/janun/actions/workflows/ci.yml"><img src="https://github.com/deepmitra2002/janun/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
 <img src="docs/badges/finalist.svg" alt="AIBC 2026 Finalist">
 <img src="docs/badges/domain.svg" alt="Domain — CivicSphere">
 <img src="docs/badges/challenge.svg" alt="Challenge — Citizen First">
