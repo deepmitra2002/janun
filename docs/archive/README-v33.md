@@ -1,15 +1,15 @@
 <div align="center">
-<img src="public/ui/logos/janun-mark.png" width="84" alt="Janun open book logo">
+<img src="../../public/ui/logos/janun-mark.png" width="84" alt="Janun open book logo">
 
 # জানুন · Janun
 
 **Your AI Guide to Every Government Service**
 
-<img src="docs/badges/finalist.svg" alt="AIBC 2026 Finalist">
-<img src="docs/badges/domain.svg" alt="CivicSphere">
-<img src="docs/badges/challenge.svg" alt="Citizen First">
+<img src="../../docs/badges/finalist.svg" alt="AIBC 2026 Finalist">
+<img src="../../docs/badges/domain.svg" alt="CivicSphere">
+<img src="../../docs/badges/challenge.svg" alt="Citizen First">
 
-[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Data sheet](docs/DATA_SHEET.md) · [GitHub](https://github.com/deepmitra2002/janun)
+[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](../../docs/DEMO_GUIDE.md) · [Screenshots](../../docs/SCREENSHOTS.md) · [Data sheet](../../docs/DATA_SHEET.md) · [GitHub](https://github.com/deepmitra2002/janun)
 
 **26 December 2026** · Daffodil International University, Ashulia Campus, Dhaka
 </div>
@@ -22,13 +22,13 @@ Type **নামজারি**, **namjari** or **mutation**. Open a guide, check
 
 > Janun is an independent guide. Confirm current rules with the responsible agency. Janun cannot guarantee eligibility, submit applications or take payments.
 
-[![Desktop Demo Guide with Bangla mobile home and Under the Hood panel](docs/screenshots/desktop.webp)](docs/SCREENSHOTS.md)
+[![Desktop Demo Guide with Bangla mobile home and Under the Hood panel](../../docs/screenshots/desktop.webp)](../../docs/SCREENSHOTS.md)
 
 | Find a service | Compare costs | Prepare a visit |
 |:---:|:---:|:---:|
-| ![Core Six service and card shortcuts](docs/screenshots/core.webp) | ![Passport example for Savar marked as demo](docs/screenshots/reality.webp) | ![Readiness checklist for a passport application](docs/screenshots/readiness.webp) |
+| ![Core Six service and card shortcuts](../../docs/screenshots/core.webp) | ![Passport example for Savar marked as demo](../../docs/screenshots/reality.webp) | ![Readiness checklist for a passport application](../../docs/screenshots/readiness.webp) |
 
-[View all 13 screens](docs/SCREENSHOTS.md) including the report form, Ask, Verify, card guides, printable QR card, DIU Admission and source evidence.
+[View all 13 screens](../../docs/SCREENSHOTS.md) including the report form, Ask, Verify, card guides, printable QR card, DIU Admission and source evidence.
 
 ## What you can do
 
@@ -51,7 +51,7 @@ Imagine Rahim planning a passport visit in Savar. He wants to know both the offi
 
 In [Reality Check](https://janun-reality-check.dncorleone1211.chatgpt.site/experience?service=passport&area=savar), compare the published fee, time and documents with available local reports. The short anonymous form is designed for about 30 seconds. This is a design target. It asks for the outcome, spending, elapsed days and documents requested. Leave names, numbers and identity details out.
 
-Reviewers decide which reports may count. **Five visible, non-demo reports** are required for medians. Janun checks the last 90 days first, then all available history when needed. The **175 fictional experiences** illustrate the interface and never contribute to real statistics. [Read the method and safeguards](docs/REALITY_CHECK.md).
+Reviewers decide which reports may count. **Five visible, non-demo reports** are required for medians. Janun checks the last 90 days first, then all available history when needed. The **175 fictional experiences** illustrate the interface and never contribute to real statistics. [Read the method and safeguards](../../docs/REALITY_CHECK.md).
 
 ## Five minutes with Janun
 
@@ -61,7 +61,7 @@ Reviewers decide which reports may count. **Five visible, non-demo reports** are
 4. **3:00–4:00** Choose Passport in Savar. Inspect the fictional label, report form and Janun Card without submitting a report.
 5. **4:00–5:00** Open the evidence viewer and DIU Admission. Check the publisher, date and private university label.
 
-[Detailed walkthrough and expected results](docs/DEMO_GUIDE.md)
+[Detailed walkthrough and expected results](../../docs/DEMO_GUIDE.md)
 
 ## How Janun works
 
@@ -75,7 +75,7 @@ flowchart TD
   B --> G["Official publisher links"]
 ```
 
-[Architecture, API and deployment](docs/ARCHITECTURE.md) · [Report lifecycle](docs/REALITY_CHECK.md)
+[Architecture, API and deployment](../../docs/ARCHITECTURE.md) · [Report lifecycle](../../docs/REALITY_CHECK.md)
 
 **Ask** normalizes queries and selects evidence from catalogue records. When configured, the server can request a structured answer from OpenAI or Gemini. It checks the returned citation IDs against the selected evidence. **Verify** compares claims with service information. A valid citation ID cannot establish that every sentence is accurate. Review the publisher's wording, date and scope. Tests use fixtures and simulated provider responses. Live provider performance has not been measured here.
 
@@ -89,7 +89,7 @@ flowchart TD
 | Fictional experiences across 18 service-area combinations | 175 |
 | Real reports and citizen outcomes | Not measured |
 
-[Reproduce the counts](docs/DATA_SHEET.md) and see why the raw catalogue contains 271 records.
+[Reproduce the counts](../../docs/DATA_SHEET.md) and see why the raw catalogue contains 271 records.
 
 ## Run locally
 
@@ -113,16 +113,16 @@ npm test
 node --import tsx scripts/catalogue-counts.mjs
 ```
 
-[.env.example](.env.example) lists optional settings. Configure model credentials and the reviewer allowlist only in the server environment. Never put them in public variables. See the [deployment notes](docs/ARCHITECTURE.md#deployment) before hosting.
+[.env.example](../../.env.example) lists optional settings. Configure model credentials and the reviewer allowlist only in the server environment. Never put them in public variables. See the [deployment notes](../../docs/ARCHITECTURE.md#deployment) before hosting.
 
 | Layer | Technology and location |
 |---|---|
-| Interface | React 19, Next.js 16 App Router conventions, TypeScript and Tailwind CSS 4 in [src/app](src/app) and [src/components](src/components) |
-| Runtime | Vite 8, vinext, Cloudflare Workers and Wrangler in [vite.config.ts](vite.config.ts) and [worker](worker) |
-| Data | D1 SQLite, Drizzle, [db](db), [drizzle](drizzle) and [src/server](src/server) |
-| Evidence and tools | [public](public), [src/lib](src/lib), PDF.js, Tesseract.js and qrcode.react |
-| Quality | Node test runner, Vitest, Testing Library and ESLint in [tests](tests) and [scripts](scripts) |
-| Earlier backend | [backend](backend) retains FastAPI source and catalogue inputs. The Worker uses the data files. The Python server is separate. |
+| Interface | React 19, Next.js 16 App Router conventions, TypeScript and Tailwind CSS 4 in [src/app](../../src/app) and [src/components](../../src/components) |
+| Runtime | Vite 8, vinext, Cloudflare Workers and Wrangler in [vite.config.ts](../../vite.config.ts) and [worker](../../worker) |
+| Data | D1 SQLite, Drizzle, [db](../../db), [drizzle](../../drizzle) and [src/server](../../src/server) |
+| Evidence and tools | [public](../../public), [src/lib](../../src/lib), PDF.js, Tesseract.js and qrcode.react |
+| Quality | Node test runner, Vitest, Testing Library and ESLint in [tests](../../tests) and [scripts](../../scripts) |
+| Earlier backend | [backend](../../backend) retains FastAPI source and catalogue inputs. The Worker uses the data files. The Python server is separate. |
 
 ## Limits and next steps
 
@@ -147,7 +147,7 @@ Final on 26 December 2026 at Daffodil International University, Ashulia Campus, 
 
 ## Support and acknowledgements
 
-[Contribute a correction](CONTRIBUTING.md) · [Report a security concern](SECURITY.md) · [Release notes](CHANGELOG.md)
+[Contribute a correction](../../CONTRIBUTING.md) · [Report a security concern](../../SECURITY.md) · [Release notes](../../CHANGELOG.md)
 
 Thanks to the public agencies, universities and programme administrators who publish the source material. Their inclusion does not imply endorsement. Source documents and third-party software retain their respective rights.
 

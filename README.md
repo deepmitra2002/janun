@@ -251,7 +251,7 @@ The team supplied these areas of responsibility. They describe collaborative wor
 
 ## Documentation
 
-[Five-minute walkthrough](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Architecture and APIs](docs/ARCHITECTURE.md) · [Data sheet](docs/DATA_SHEET.md) · [Reality Check](docs/REALITY_CHECK.md) · [Archived v33 README](README-v33.md)
+[Five-minute walkthrough](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Architecture and APIs](docs/ARCHITECTURE.md) · [Data sheet](docs/DATA_SHEET.md) · [Reality Check](docs/REALITY_CHECK.md) · [Archived v33 README](docs/archive/README-v33.md)
 
 ## Contributing and license
 
