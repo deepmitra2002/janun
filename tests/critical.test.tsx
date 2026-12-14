@@ -18,7 +18,7 @@ it.each([q,'passport fee koto','e-passport regular fee','পাসপোর্�
  expect(workflowSlug(question)).toBe('team-nafiew-janun-pass-001');
 });
 it('does not silently apply the domestic regular fee to other requests',()=>{
- for(const prompt of ['job fee','passport express fee','passport fee 64 pages','lost passport cost','পাসপোর্ট নবায়ন ফি'])expect(passportAnswer(prompt,'bn')).toBeNull();
+ for(const prompt of ['job fee','lost passport cost','পাসপোর্ট নবায়ন ফি'])expect(passportAnswer(prompt,'bn')).toBeNull();
 });
 it('keeps the conditions for the quoted claim without supporting a contrary claim',()=>{
  const s={slug:'team-nafiew-janun-pass-001'} as Detail;

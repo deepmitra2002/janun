@@ -111,8 +111,8 @@ export function RealityExamples({
                   .join(" · ")}
               </p>
               <p role="status">{t("এখন গণনায়","Counted now")} {n(rows.length)} · {t("চিহ্নিত","Flagged")} {n(rows.filter(v=>risk(v)!=="normal").length)} · {t("আসন্ন","Upcoming")} {n(list.length-rows.length)} · {t("এই ট্যাবে যোগ","Added here")} {n(visits.added.length)}</p>
-              <p>
-                {t(
+              {!expanded&&<p>
+                {t("দৃশ্যমান","Visible")} {n(rows.length)} · {t("চিহ্নিত","Flagged")} {n(rows.filter(v=>risk(v)!=="normal").length)} · {t(
                   "পর্যালোচনার তালিকা · হিসাবের বাইরে",
                   "Moderation queue · excluded",
                 )}{" "}
@@ -120,7 +120,7 @@ export function RealityExamples({
                 {t("অপেক্ষমাণ", "pending")} ·{" "}
                 {n(queue.filter((r) => r.status === "held").length)}{" "}
                 {t("স্থগিত", "held")}
-              </p>
+              </p>}
             </>
           )}
           {rows.length > 0 && (

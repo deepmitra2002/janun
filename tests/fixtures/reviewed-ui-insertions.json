@@ -1,6 +1,94 @@
 {
   "src/components/assistant.tsx": [
     [
+      "s.','সংরক্ষিত উৎস থেকে উত্তর।'):t('Verify import",
+      "s.','সংরক্ষিত উৎস থেই।'):t('Verify import"
+    ],
+    [
+      "sources.','সংরক্ষিত উৎস থেই।'):t('Verify impo",
+      "sources.','সংরক্ষিত নেই।'):t('Verify impo"
+    ],
+    [
+      "ved sources.','সংরক্ষিত নেই।'):t('Verify i",
+      "ved sources.','সংরক্ত নেই।'):t('Verify i"
+    ],
+    [
+      " saved sources.','সংরক্ত নেই।'):t('Verify",
+      " saved sources.','সংযুক্ত নেই।'):t('Verify"
+    ],
+    [
+      "se saved sources.','সংযুক্ত নেই।'):t('Ve",
+      "se saved sources.','গবেষণায় অনুসন্ধান · লাইভ এআই সংযুক্ত নেই।'):t('Ve"
+    ],
+    [
+      "rs use saved sources.','গবেষণায় অনুসন্ধ",
+      "rs use saved sourcesearch search · live AI is not connected.','গবেষণায় অনুসন্ধ"
+    ],
+    [
+      "্তর।'):DEMO_MODE?t('Answers use saved sourcesearch search · liv",
+      "্তর।'):DEMO_MODE?t('Research search · liv"
+    ],
+    [
+      " শুরু হয়।')}</small><details className=\"ask-privacy\"><summary>{t('Voice needs permission','কণ্ঠ ব্যবহারে অনুমতি লাগবে')}</summary><small className=\"speech-disclosure\">{t('Voice recognition may use your browser provider’s speech service. Recording starts only after your click and permission.','কণ্ঠ শনাক্তকরণে ব্রাউজার-সেবাদাতার স্পিচ সেবা ব্যবহৃত হতে পারে। শুধু আপনার ক্লিক ও অনুমতিতে রেকর্ডিং শুরু হয়।')}</small></details><div className=\"com",
+      " শুরু হয়।')}</small><div className=\"com"
+    ],
+    [
+      "e=\"speech-disclosure desktop-note\">{t('Voice recognit",
+      "e=\"speech-disclosure\">{t('Voice recognit"
+    ],
+    [
+      "te|lagbe|ki lage|jonmo/i.test(question));\n const docs=/docu",
+      "te|lagbe|ki lage|jon);\n const docs=/docu"
+    ],
+    [
+      "ঀ-৿]|koto|korte|lagbe|ki lage|jon);\n const docs=/doc",
+      "ঀ-৿]|koto|korte|lagbn);\n const docs=/doc"
+    ],
+    [
+      "language==='auto'&&!/[ঀ-৿]|koto|korte|lagbn);\n const docs=/do",
+      "language==='auto'&&!bn);\n const docs=/do"
+    ],
+    [
+      "portAnswer(question,language)??await pos",
+      "portAnswer(question,language==='auto'&&new URLSearchParams(location.search).get('demo')==='fee'?(bn?'bn':'en'):language==='auto'&&bn?'bn':language)??await pos"
+    ],
+    [
+      "er(question,language)??passportAnswer(qu",
+      "er(question,language==='auto'?(bn?'bn':'en'):language)??passportAnswer(qu"
+    ],
+    [
+      "ndingClientRect().top;\n }else area.scroll",
+      "ndingClientRect().tock:'start'});\n }else area.scroll"
+    ],
+    [
+      "oundingClientRect().tock:'start'});\n }els",
+      "oundingClientRect().({block:'start'});\n }els"
+    ],
+    [
+      "area.getBoundingClientRect().({block:'start'});\n",
+      "area.getBoundingCliew?.({block:'start'});\n"
+    ],
+    [
+      "ndingClientRect().top-area.getBoundingCliew?.({block:'start'",
+      "ndingClientRect().toView?.({block:'start'"
+    ],
+    [
+      "st.getBoundingClientRect().toView?.({block:'star",
+      "st.getBoundingClientoView?.({block:'star"
+    ],
+    [
+      ";if(last)area.scrollTop+=last.getBoundingClientoView?.({block:'st",
+      ";if(last)area.scrollIntoView?.({block:'st"
+    ],
+    [
+      ")[messages.length-1];if(last)area.scrollIntoView?.({b",
+      ")[messages.length-1]?.scrollIntoView?.({b"
+    ],
+    [
+      "60px)').matches){\n  const last=area.querySelectorAl",
+      "60px)').matches){\n  area.querySelectorAl"
+    ],
+    [
       "e(0,2000)}]:[])])});if(response.request_id==='reality-check'&&/savar|সাভার/i.test(question)&&!/passport|nid|পাসপোর্ট|এনআইডি|নামজারি|mutation/i.test(question)){\n const b=response.language==='bn',n=(v:number)=>v.toLocaleString(b?'bn-BD':'en-GB');\n const live=await fetch('/api/reality?service=birth&area=savar',{cache:'no-store'}).then(async r=>r.ok?await r.json() as {real:{n:number};info:{fee:number}}:null).catch(()=>null);\n const count=live?n(live.real.n):'—';\n response={...response,sources:[birthSource],answer:b?'সাভার · জন্ম নিবন্ধনে জন্মতারিখ ছাড়া অন্য তথ্য সংশোধন। সরকারি ফি ৳'+n(live?.info.fee??50)+'। ডেমো মধ্যক ৳'+n(median('amount',savar))+'। অনুমোদিত আসল প্রতিবেদন '+count+'। ডেমো আসল হিসাবে নেই।':'Savar · birth record correction excluding date of birth. Official fee ৳'+n(live?.info.fee??50)+'. Demo median ৳'+n(median('amount',savar))+'. Approved real reports n='+count+'. Demo visits are excluded.'}\n }\n if(response.status==",
       "e(0,2000)}]:[])])});if(response.status=="
     ],
@@ -27,6 +115,26 @@
   ],
   "src/components/directory.tsx": [
     [
+      ")}</button>)}</aside></ChipRail>}\n <div aria-live=\"",
+      ")}</button>)}</aside>}\n <div aria-live=\""
+    ],
+    [
+      ">{!initialCategory&&<ChipRail bn={bn} selected={filters.category}><aside className=\"ca",
+      ">{!initialCategory&&<aside className=\"ca"
+    ],
+    [
+      "}</button>)}</div></ChipRail></PageMasthead><Browse",
+      "}</button>)}</div></PageMasthead><Browse"
+    ],
+    [
+      "/></button></form>\n<ChipRail bn={bn}><div className=\"sugge",
+      "/></button></form>\n<div className=\"sugge"
+    ],
+    [
+      "'use client';\nimport {ChipRail} from './chip-rail';\nimport {intent} f",
+      "'use client';\nimport {intent} f"
+    ],
+    [
       "import {intent} from '@/lib/special';\nimport {BrowseLinks} from './featured-journeys';\nimport {collectionPath,wantsJourneys} from '@/lib/journeys';\nimport {navigate} from '@/lib/browser-router';",
       "import {intent,rcName} from '@/lib/special';"
     ],
@@ -52,6 +160,30 @@
     ]
   ],
   "src/components/readiness.tsx": [
+    [
+      "ce={detail} bn={bn}/><Readiness service=",
+      "ce={detail} bn={bn}/button><Readiness service="
+    ],
+    [
+      "nt key={detail.slug} service={detail} bn={bn}/button><Readiness s",
+      "nt key={detail.slug}</button><Readiness s"
+    ],
+    [
+      "en}</h2><PreparationPrint key={detail.slug}</button><Readiness",
+      "en}</h2><Preparation'}</button><Readiness"
+    ],
+    [
+      "tail.name_en}</h2><Preparation'}</button",
+      "tail.name_en}</h2><Print preparation'}</button"
+    ],
+    [
+      "etail.name_en}</h2><Print preparation'}<",
+      "etail.name_en}</h2><button className=\"text-link no-print\" onClick={()=>window.print()}>{bn?'প্রস্তুতি প্রিন্ট করুন':'Print preparation'}<"
+    ],
+    [
+      "'use client';\nimport {PreparationPrint} from './preparation-print';\nimport {primary",
+      "'use client';\nimport {primary"
+    ],
     [
       "progress value={step+1} max={questions.len",
       "progress value={step} max={questions.len"

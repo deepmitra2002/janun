@@ -91,7 +91,7 @@ The short report form asks about spending, elapsed days, outcome and documents r
 
 ## Data and evidence
 
-The v33 snapshot contains **270 directory entries across 13 categories**, with **244 readiness choices**. Its 700 source pages comprise 441 government and 259 other pages. There are 65 PDF links and 24 locally indexed PDF archives. These counts describe bundled content. They do not measure usage or accuracy.
+The v33 catalogue snapshot contains **270 directory entries across 13 categories**, with **244 readiness choices**. Its 700 source pages comprise 441 government and 259 other pages. There are 65 PDF links and 24 locally indexed PDF archives. These counts describe bundled content. They do not measure usage or accuracy.
 
 The [data sheet](docs/DATA_SHEET.md) explains the filters and how to reproduce the counts. The private university guide was checked on 13 December 2026. Confirm current admission deadlines with DIU.
 
@@ -113,6 +113,8 @@ flowchart TD
 ```
 
 ### What AI does
+
+**14 December update** · Ask matches Bangla, Banglish and English passport questions to the domestic schedule. Select a language to override automatic matching. The mobile service directory has category arrows. Demo reports stay in the current tab. Janun Card and preparation checklists offer a QR print preview.
 
 **Live status on 14 December 2026** · The demo reported no configured model provider. Rule-based answers and catalogue search remain available. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
 

@@ -161,8 +161,8 @@ export function Reality({ slug, name, standalone }: Props) {
         <>
           <button disabled className="button dark">
             {t(
-              "Report my experience - 30 seconds",
-              "আমার অভিজ্ঞতা জানান - ৩০ সেকেন্ড",
+              "Share your experience - 30 seconds",
+              "আপনার অভিজ্ঞতা জানান - ৩০ সেকেন্ড",
             )}
           </button>
           <p>{t("Choose the office area first.", "আগে অফিসের এলাকা বাছুন।")}</p>
@@ -258,6 +258,7 @@ function Report({inline,returnToReal,
   const form = useRef<HTMLFormElement>(null);
   const attempted = useRef(false);
   const firstLoad = useRef(true);
+  const [printName,setPrintName]=useState("");
   const printPreview=useRef<HTMLDialogElement>(null);
   const [notice, tell] = useState("");
   const [card, setCard] = useState(action === "card");
@@ -572,8 +573,8 @@ function Report({inline,returnToReal,
       timeZone: "UTC",
     });
   const warning = t(
-    "Breakdown does not match. Edit or confirm the total.",
-    "যোগফল মোট খরচের সঙ্গে মিলছে না। ঠিক করুন অথবা মোট খরচ নিশ্চিত করুন।",
+    "Adjust the breakdown to match the total.",
+    "যোগফল মোট খরচের সঙ্গে মিলছে না। হিসাব ঠিক করুন।",
   );
   const compare = (
     <>
@@ -643,6 +644,7 @@ function Report({inline,returnToReal,
         "১০,০০,০০০ পর্যন্ত পূর্ণ টাকায় লিখুন।",
       );
     const amount = Number(f.get("amount"));
+    if(invalid<0&&!issues.amount&&mismatch(amount,cost))issues.cost0=warning;
     estimateCost({
       amount: issues.amount ? undefined : amount,
       cost: invalid < 0 ? cost : undefined,
@@ -778,7 +780,7 @@ function Report({inline,returnToReal,
           {t("Open the real report form", "আসল ফর্মে অভিজ্ঞতা জানান")}
         </button>
       )}
-      {inline&&<div className="rc-inline"><button className="text-link" onClick={()=>saveDemo()}>{t("Reset demo reports","ডেমো প্রতিবেদন মুছুন")}</button>
+      {inline&&<div className="rc-inline">
       <RealityExamples service={service} area={area} bn={bn} docs={docs} fee={info.fee} mid={mid} expanded/></div>}
       {figures}
 
@@ -831,8 +833,8 @@ function Report({inline,returnToReal,
             {open
               ? t("Close form", "ফর্ম বন্ধ করুন")
               : t(
-                  "Report my experience - 30 seconds",
-                  "আমার অভিজ্ঞতা জানান - ৩০ সেকেন্ড",
+                  "Share your experience - 30 seconds",
+                  "আপনার অভিজ্ঞতা জানান - ৩০ সেকেন্ড",
                 )}
           </button>
         )}
@@ -1137,11 +1139,12 @@ function Report({inline,returnToReal,
         </form>
       )}
       {card&&<dialog ref={printPreview} className="rc-confirm card-print-preview" aria-label={t("Print preview","প্রিন্টের পূর্বরূপ")}>
-        <QRCodeSVG value={exact.href} size={106} marginSize={4}/>
-        <p style={{whiteSpace:"pre-line"}}>{message}</p>
         <div className="rc-actions"><button className="button outline" onClick={()=>printPreview.current?.close()}>{t("Close","বন্ধ করুন")}</button>
         <button className="button dark" onClick={()=>{printPreview.current?.close();requestAnimationFrame(()=>window.print())}}>{t("Print","প্রিন্ট করুন")}</button></div>
-      </dialog>}
+        <QRCodeSVG value={exact.href} size={106} marginSize={4}/>
+        <label>{t('Name (optional, on this copy only)','নাম (ঐচ্ছিক, শুধু এই কপিতে)')}<input value={printName} maxLength={60} onChange={e=>setPrintName(e.target.value.replace(/[^\p{L}\p{M} .’-]/gu,''))}/></label>
+        <p style={{whiteSpace:"pre-line",overflowWrap:"anywhere"}}>{message}</p>
+        </dialog>}
       <dialog ref={sheet} aria-labelledby="rc-confirm" className="rc-confirm">
         <h3 id="rc-confirm">
           {t("Are these details correct?", "তথ্য ঠিক আছে তো?")}
@@ -1200,7 +1203,7 @@ function Report({inline,returnToReal,
       />}
       {card &&
         createPortal(
-          <article className="rc-print">
+          <article className="rc-print">{printName&&<p>{printName}</p>}
             <QRCodeSVG value={exact.href} size={115} marginSize={4} />
             <h1>{t("Janun Card", "জানুন কার্ড")}</h1>
             {demoLine && (

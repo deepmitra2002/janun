@@ -290,7 +290,8 @@ export async function POST(r: Request) {
       real.stats?.amount.median,
     );
     const risk = flag(data.amount, cost, info.fee, reference.mid);
-    if (!confirmed && (risk !== "normal" || mismatch(data.amount, cost)))
+    if(mismatch(data.amount,cost))return reply({error:"breakdown_mismatch",reference},409);
+    if (!confirmed && risk !== "normal")
       return reply({ reference }, 409);
     const notes = JSON.stringify({
       office,
