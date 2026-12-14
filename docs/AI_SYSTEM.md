@@ -4,7 +4,11 @@
 
 ## Live status · 14 December 2026
 
-Check the [AI status endpoint](https://janun-citizen.janun.workers.dev/api/ai/status) and [backend status](https://janun-citizen.janun.workers.dev/api/backend-status) for the current deployment. The previous deployment reported `configured: false`, `provider: null` and `generationConfigured: false` on 14 December 2026. A fluent demo answer alone does not establish that a model ran.
+The [live Janun app](https://janun-citizen.janun.workers.dev/) reports [Google Gemini as configured](https://janun-citizen.janun.workers.dev/api/ai/status). The status endpoint does not disclose the model version.
+
+In a live Ask check, “What documents do I need for a driving licence in Bangladesh?” returned an English answer with a [BRTA link](https://bsp.brta.gov.bd/register?lan=en). This confirms that Ask returned a response with sources. The interface did not identify the model behind that answer. A valid citation ID alone cannot establish that every detail is accurate.
+
+Rule-based Ask responses, catalogue search and Verify work independently of Gemini. See also [backend status](https://janun-citizen.janun.workers.dev/api/backend-status).
 
 ## Ask
 

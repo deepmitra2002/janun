@@ -116,9 +116,9 @@ flowchart TD
 
 **14 December update** · Ask matches Bangla, Banglish and English passport questions to the domestic schedule. Select a language to override automatic matching. The mobile service directory has category arrows. Demo reports stay in the current tab. Janun Card and preparation checklists offer a QR print preview.
 
-**Live status on 14 December 2026** · The previous deployment reported no configured model provider. Rule-based answers and catalogue search remain available. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
+**Live status on 14 December 2026** · The [live Janun app](https://janun-citizen.janun.workers.dev/) reports [Google Gemini as configured](https://janun-citizen.janun.workers.dev/api/ai/status). The status endpoint does not disclose the model version. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
 
-**Ask** handles some questions, including supported passport fee queries, with explicit rules. For other questions the [server](src/server/generation.ts) selects relevant catalogue evidence. A configured provider receives the question and selected evidence, then returns a structured answer with citation IDs. Janun checks those IDs before attaching links. With insufficient evidence it can ask for clarification. Catalogue search remains available without a provider.
+**Ask** handles some questions, including supported passport fee queries, with explicit rules. For other questions the [server](src/server/generation.ts) selects relevant catalogue evidence. For questions that need generation, Gemini receives the question and selected evidence, then returns a structured answer with citation IDs. Janun checks those IDs before attaching links. With insufficient evidence it can ask for clarification. Catalogue search remains available without a provider.
 
 **Verify** compares claims with service information. Citation checks cannot guarantee every sentence is correct. A model cannot approve eligibility, moderate reports or change official fees. Avoid entering personal details in questions.
 
@@ -213,7 +213,7 @@ The public flags have build-time values in [next.config.ts](next.config.ts). Nev
 | `node --import tsx scripts/catalogue-counts.mjs` | Recalculates bundled directory, readiness, source and demo counts |
 | `npm run build` | Prepares document assets and builds the client and Worker |
 
-**Verified locally** with Node 24, a fresh D1 database and the production preview. The test suite uses simulated provider responses. Live model access and a production deployment were outside this documentation check.
+**Verified locally** with Node 24, a fresh D1 database and the production preview. The test suite uses simulated provider responses. The [live Ask check](docs/AI_SYSTEM.md) was separate from these automated tests.
 
 For Workers deployment, replace the local placeholder database ID in a target-specific configuration, bind `DB`, apply migrations and configure secrets. Review the [deployment procedure](docs/ARCHITECTURE.md#deployment) before releasing.
 
