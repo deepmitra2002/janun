@@ -1,0 +1,129 @@
+.more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  align-items: start;
+  margin-top: 24px;
+}
+.more-list .panel {
+  margin: 0;
+  padding: 20px;
+}
+.more-list h2,
+.more-list a,
+.service-help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.more-list h2 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.more-list svg {
+  flex: none;
+}
+.more-list a {
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.more-list a:hover,
+.service-help a:hover {
+  text-decoration: underline;
+}
+.more-list a:last-child {
+  border: none;
+}
+.service-help {
+  flex-wrap: wrap;
+  margin-block: 16px;
+}
+.service-help a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+.guide-page .glance strong {
+  white-space: pre-line;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.date-warning {
+  display: block;
+  padding: 10px 14px;
+  border-inline-start: 4px solid #be6b06;
+  background: #fff1d2;
+  color: #623708;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+html[lang="bn"]
+  main
+  :is(
+    .service-card p,
+    .glance strong,
+    .document-list li,
+    .rc p,
+    .more-list p,
+    .contact-layout label,
+    .guide-heading p,
+    .requirement-list p
+  ) {
+  font-size: max(15px, 1rem);
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+html[lang="bn"]
+  main
+  :is(.review-status, .service-card .tag, .glance small, .rc-meta) {
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+main :is(input, select, textarea, button, a, summary),
+.mobile-bottom a {
+  scroll-margin-block: 95px;
+}
+main :focus-visible,
+.mobile-bottom a:focus-visible {
+  outline: 3px solid #ba791a;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  main :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  main
+    :is(
+      .guide-tabs button,
+      .pagination button,
+      .suggestions button,
+      .contact-topics button,
+      summary
+    ),
+  body .mobile-bottom a {
+    min-height: 44px;
+  }
+  html[lang="bn"] .mobile-bottom a span {
+    font-size: 13px;
+    letter-spacing: normal;
+  }
+  .guide-tabs button {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .service-help a {
+    flex: auto;
+    justify-content: center;
+  }
+}

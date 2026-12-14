@@ -1,0 +1,118 @@
+{
+  "stopwords": [
+    "how",
+    "do",
+    "i",
+    "a",
+    "an",
+    "the",
+    "is",
+    "what",
+    "to",
+    "for",
+    "of",
+    "my",
+    "me",
+    "about",
+    "explain",
+    "please",
+    "get",
+    "can",
+    "where",
+    "and",
+    "ki",
+    "korte",
+    "lage",
+    "korbo",
+    "কী",
+    "কি",
+    "লাগে",
+    "করতে",
+    "কিভাবে",
+    "কীভাবে",
+    "চাই",
+    "সম্পর্কে",
+    "জানতে",
+    "জন্য",
+    "আমি",
+    "আমার",
+    "আছে",
+    "কত"
+  ],
+  "problems": [
+    [
+      "জন্মসনদ|জন্মনিবন্ধন|jonmo|jonma",
+      "birth জন্ম"
+    ],
+    [
+      "নাম ভুল|ভুল নাম|বানান ভুল|নাম বদল|thik|ভুল",
+      "correction সংশোধন"
+    ],
+    [
+      "হারিয়ে|হারানো|hariye|lost",
+      "replacement reprint duplicate"
+    ],
+    [
+      "বিদ্যুৎ বিল বেশি|bill beshi",
+      "electricity complaint"
+    ],
+    [
+      "জমির কর|jomir kor",
+      "land development tax"
+    ],
+    [
+      "নামজারি|namjari",
+      "mutation"
+    ],
+    [
+      "nibondhon",
+      "registration"
+    ],
+    [
+      "বয়স্ক|বয়স্ক",
+      "old age allowance"
+    ]
+  ],
+  "aliases": [
+    [
+      "jonmo",
+      "birth"
+    ],
+    [
+      "jonma",
+      "birth"
+    ],
+    [
+      "nibondhon",
+      "registration"
+    ],
+    [
+      "namjari",
+      "mutation"
+    ],
+    [
+      "khotian",
+      "খতিয়ান"
+    ],
+    [
+      "passport",
+      "passport পাসপোর্ট"
+    ],
+    [
+      "nid",
+      "nid এনআইডি"
+    ],
+    [
+      "নামজারি",
+      "নামজারি mutation"
+    ],
+    [
+      "জন্ম",
+      "জন্ম birth"
+    ],
+    [
+      "পাসপোর্ট",
+      "পাসপোর্ট passport"
+    ]
+  ]
+}

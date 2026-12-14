@@ -1,0 +1,42 @@
+{
+  "src/components/assistant.tsx": [
+    [
+      "import {collectionPath} from '@/lib/journeys';\nimport {featureAnswer,rcName}",
+      "import {featureAnswer,rcName}"
+    ],
+    [
+      "{m.response.request_id==='core-six'?<Link href={collectionPath} className=\"button dark\">{m.response.language==='bn'?'প্রধান ছয় সেবা দেখুন':'Open Core Six'}</Link>:m.response.request_id==='reality-check'?",
+      "{m.response.request_id==='reality-check'?"
+    ],
+    [
+      "রশ্ন')}</strong>{[['Reality Check','আসল খরচ'],['Passport preparation",
+      "রশ্ন')}</strong>{[['Passport preparation"
+    ]
+  ],
+  "src/components/directory.tsx": [
+    [
+      "import {intent} from '@/lib/special';\nimport {BrowseLinks} from './featured-journeys';\nimport {collectionPath,wantsJourneys} from '@/lib/journeys';\nimport {navigate} from '@/lib/browser-router';",
+      "import {intent,rcName} from '@/lib/special';"
+    ],
+    [
+      "if(wantsJourneys(f.q)||intent(f.q)){navigate(wantsJourneys(f.q)?collectionPath:'/experience',true);return}",
+      "if(intent(f.q)){window.location.replace('/experience');return}"
+    ],
+    [
+      "if(wantsJourneys(q)||intent(q)){navigate(wantsJourneys(q)?collectionPath:'/experience');return}",
+      "if(intent(q)){window.location.assign('/experience');return}"
+    ],
+    [
+      "<BrowseLinks category={!!initialCategory}/>",
+      "<div className=\"service-help\"><Link href=\"/experience\">{rcName(bn)} →</Link></div>"
+    ],
+    [
+      "e_desc'?'name_desc':new URLSearchParams(window.location.search).get('sort')==='name_asc'?'name_asc':'name');setData(null",
+      "e_desc'?'name_desc':'name');setData(null"
+    ],
+    [
+      "়ী (অ–হ)')}</option> {filters.q&&<option value=\"name_asc\">{t('Name A–Z','নাম অনুযায়ী (অ–হ)')}</option>}<option value=\"name_",
+      "়ী (অ–হ)')}</option><option value=\"name_"
+    ]
+  ]
+}

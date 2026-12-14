@@ -1,0 +1,7 @@
+.jr-demo,.uni-info{border:1.5px solid var(--accent,#087659);border-radius:16px;background:var(--surface,#fff);padding:16px;margin:16px auto;overflow-wrap:anywhere;line-height:1.65}
+.jr-demo summary{font-weight:700;cursor:pointer}.jr-demo article{border-top:1px solid var(--border,#bbb);margin-top:12px;padding-top:12px}.jr-demo textarea{width:100%;font:inherit;color:inherit;background:transparent}
+.jr-links{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.jr-links a,.uni-badge{display:inline-block;color:var(--accent,#087659);background:var(--accent-soft,#e3f6ef);padding:9px 13px;border-radius:14px;font-weight:650;font-size:15px}.jr-links a:hover{text-decoration:underline}
+@media print{.jr-demo{display:none!important}}
+.admission-filter button{border-radius:22px;border:1px solid var(--accent,#087659);color:inherit;background:transparent;padding:9px 17px;cursor:pointer}.admission-filter button[aria-pressed=true]{background:#066647;color:#fff}
+.jr-toast{position:fixed;inset:auto 0 85px;margin:auto;max-width:90%;width:fit-content;z-index:10050;border:0;border-radius:15px;padding:13px 20px;color:white;background:#085d47;box-shadow:var(--shadow-soft);cursor:pointer}
+.jr-print{display:none}@media print{.jr-print{display:block;font-weight:700}}

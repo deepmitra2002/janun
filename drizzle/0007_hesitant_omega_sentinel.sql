@@ -1,0 +1,1 @@
+ALTER TABLE `notice_monitors` ADD `parser_version` text;

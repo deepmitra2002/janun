@@ -1,0 +1,442 @@
+[
+  {
+    "id": "66f1240a92b40f06509d0f09",
+    "title": "Submitting a land service complaint",
+    "path": "/evidence/66f1240a92b40f06509d0f09.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2026/2/722a9521-2669-4db7-8496-234963746d2c.pdf",
+    "authority": "Ministry of Land",
+    "publication": "February 2026",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "land-application-tracking-complaints",
+        "name": "ভূমিসেবায় অভিযোগ দাখিল"
+      }
+    ],
+    "sha256": "66f1240a92b40f06509d0f098af88fb6e650058b712f4fb68dc9d624b3aaffc2",
+    "pages": 19,
+    "textPages": 17
+  },
+  {
+    "id": "6f0a9917f1720c87644f05e1",
+    "title": "Assistance at district land service centres",
+    "path": "/evidence/6f0a9917f1720c87644f05e1.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2026/7/9ab53006-e7a8-4d4a-b263-3b643ae9a3ee.pdf",
+    "authority": "Ministry of Land",
+    "publication": "4 August 2026",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "district-land-service-centres",
+        "name": "জেলা ভূমিসেবা কেন্দ্রে সহায়তা"
+      }
+    ],
+    "sha256": "6f0a9917f1720c87644f05e199d009fd290a663aa2cc015078398be7af7df395",
+    "pages": 14,
+    "textPages": 14
+  },
+  {
+    "id": "8a44f6cc028cd0c851d1bc6f",
+    "title": "Land acquisition contingency fund management",
+    "path": "/evidence/8a44f6cc028cd0c851d1bc6f.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-minland/2026/8/ff9e04c9-0464-4433-a0fe-2bcee9ae540c.pdf",
+    "authority": "Ministry of Land",
+    "publication": "Order 24 August 2026; Gazette 31 August 2026",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "land-acquisition-contingency-policy-2026",
+        "name": "ভূমি অধিগ্রহণ আনুষঙ্গিক অর্থ ব্যবস্থাপনা"
+      }
+    ],
+    "sha256": "8a44f6cc028cd0c851d1bc6f144b20b2b3f18e6378613edb1dfb7008541a373e",
+    "pages": 7,
+    "textPages": 7
+  },
+  {
+    "id": "cf8ee32f7ba41ae73f4f26e9",
+    "title": "Flood rehabilitation seed support for transplanted Aman seedbeds",
+    "path": "/evidence/cf8ee32f7ba41ae73f4f26e9.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moa/2026/6/21fb4b95-f0a9-42f4-93b7-b12ab7338772.pdf",
+    "authority": "Ministry of Agriculture",
+    "publication": "21 July 2026; FY 2026–27",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "aman-seed-flood-support-2026",
+        "name": "বন্যায় ক্ষতিগ্রস্ত রোপা আমন বীজতলার বীজ সহায়তা"
+      }
+    ],
+    "sha256": "cf8ee32f7ba41ae73f4f26e9845d98d01870f8faa1483f91b36c60bc077ecb11",
+    "pages": 3,
+    "textPages": 3
+  },
+  {
+    "id": "34e11e7f668630d02ab407c0",
+    "title": "Aman seedling rehabilitation support for flood affected farmers",
+    "path": "/evidence/34e11e7f668630d02ab407c0.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moa/2026/6/0f1b5766-300d-4e2c-8055-126101af6e7f.pdf",
+    "authority": "Ministry of Agriculture",
+    "publication": "21 July 2026; FY 2026–27",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "aman-seedling-flood-support-2026",
+        "name": "বন্যায় ক্ষতিগ্রস্ত কৃষকদের আমনের চারা সহায়তা"
+      }
+    ],
+    "sha256": "34e11e7f668630d02ab407c08aa47f1af2db33234e1325c55dc030c536e8ff78",
+    "pages": 4,
+    "textPages": 4
+  },
+  {
+    "id": "2aea21c503312e3617456227",
+    "title": "Dhaka WASA new residential water connection",
+    "path": "/evidence/2aea21c503312e3617456227.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dwasa/2026/9/f53a0fd3-635a-4373-9e01-0ef200c65ab4.pdf",
+    "authority": "Dhaka WASA",
+    "publication": "Charter updated September 2026",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "dhaka-wasa-residential-connection",
+        "name": "ঢাকা ওয়াসার আবাসিক পানির নতুন সংযোগ"
+      }
+    ],
+    "sha256": "2aea21c503312e36174562278e32d7fdc28a5b7cd3191fee6d824412e9d2e9c3",
+    "pages": 44,
+    "textPages": 44
+  },
+  {
+    "id": "a09cdacdf685f4d762439b95",
+    "title": "ঢাকা বোর্ড ডকুমেন্ট উত্তোলনের ম্যানুয়াল",
+    "path": "/evidence/a09cdacdf685f4d762439b95.pdf",
+    "url": "https://efile.dhakaeducationboard.gov.bd/manual/document.pdf",
+    "authority": "ঢাকা শিক্ষা বোর্ড",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-009",
+        "name": "সনদ ও ট্রান্সক্রিপ্ট উত্তোলনের আবেদন"
+      }
+    ],
+    "sha256": "a09cdacdf685f4d762439b95a6b1d20ecf07e1d322c7c76779289b8fbb4625ee",
+    "pages": 5,
+    "textPages": 4
+  },
+  {
+    "id": "a387a9dbc1447da2c094fa83",
+    "title": "BPSC non cadre advertisement serials 83 to 96",
+    "path": "/evidence/a387a9dbc1447da2c094fa83.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2026/9/a274b033-05fd-4b5a-8ec8-32b792d6cc09.pdf",
+    "authority": "বাংলাদেশ সরকারি কর্ম কমিশন",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-job-007",
+        "name": "BPSC non cadre ছবি আবেদন ও সংশোধন"
+      },
+      {
+        "slug": "team-tammam-job-011",
+        "name": "BPSC non cadre বিজ্ঞপ্তি ৮৩ থেকে ৯৬"
+      }
+    ],
+    "sha256": "a387a9dbc1447da2c094fa83d417d1fbaeeda03a643343ca36ab779965f14c08",
+    "pages": 10,
+    "textPages": 10
+  },
+  {
+    "id": "eccc1ed777e5a107158914af",
+    "title": "BPSC non cadre online guide 19 October 2026",
+    "path": "/evidence/eccc1ed777e5a107158914af.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2026/9/8b80196e-5911-425b-8972-95b2cec453c0.pdf",
+    "authority": "বাংলাদেশ সরকারি কর্ম কমিশন",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-job-007",
+        "name": "BPSC non cadre ছবি আবেদন ও সংশোধন"
+      }
+    ],
+    "sha256": "eccc1ed777e5a107158914af0352f6d6455bcc25d717106926e4c4a3adcf5de5",
+    "pages": 11,
+    "textPages": 11
+  },
+  {
+    "id": "90fb3f845c812faaf66f5164",
+    "title": "ঢাকা বোর্ড নাম ও বয়স সংশোধনের ম্যানুয়াল",
+    "path": "/evidence/90fb3f845c812faaf66f5164.pdf",
+    "url": "https://efile.dhakaeducationboard.gov.bd/manual/name_corr.pdf",
+    "authority": "ঢাকা শিক্ষা বোর্ড",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-010",
+        "name": "নাম ও বয়স সংশোধনের আবেদনপথ"
+      }
+    ],
+    "sha256": "90fb3f845c812faaf66f5164448451ec423e8f5380d4403e7b99dcfeefd0fdfd",
+    "pages": 4,
+    "textPages": 0
+  },
+  {
+    "id": "bbc2cfaeb2bc66537b34bf14",
+    "title": "NU professional admission circular 2027",
+    "path": "/evidence/bbc2cfaeb2bc66537b34bf14.pdf",
+    "url": "https://www.nu.ac.bd/uploads/notices/notice_5940_pub_date_20102026.pdf",
+    "authority": "জাতীয় বিশ্ববিদ্যালয়",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "nu-professional-admission-2027",
+        "name": "জাতীয় বিশ্ববিদ্যালয়ের প্রফেশনাল ভর্তি ২০২৭"
+      }
+    ],
+    "sha256": "bbc2cfaeb2bc66537b34bf146373e656493b35f3d7a59a5af918e4f79f0aa3fd",
+    "pages": 5,
+    "textPages": 5
+  },
+  {
+    "id": "9af80a96a2baeeaa30f8d53b",
+    "title": "BTEB admission policy 2026",
+    "path": "/evidence/9af80a96a2baeeaa30f8d53b.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/7/fa8f6cb0-6cb7-4bc1-b860-7ebd471ea2b0.pdf",
+    "authority": "বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-018",
+        "name": "সরকারি ডিপ্লোমা ইঞ্জিনিয়ারিংয়ের ভর্তি পদ্ধতি"
+      }
+    ],
+    "sha256": "9af80a96a2baeeaa30f8d53bdd6a5e2e274e76a98ca23b5ac18e0690d6360d6d",
+    "pages": 8,
+    "textPages": 0
+  },
+  {
+    "id": "1337e0c734381d3a7ee6e59c",
+    "title": "BTEB online admission guide",
+    "path": "/evidence/1337e0c734381d3a7ee6e59c.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/7/d0b785fb-7c0f-4fd5-b45c-bb3894d9077d.pdf",
+    "authority": "বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-018",
+        "name": "সরকারি ডিপ্লোমা ইঞ্জিনিয়ারিংয়ের ভর্তি পদ্ধতি"
+      }
+    ],
+    "sha256": "1337e0c734381d3a7ee6e59c8958c89b7035ace94d57160587e19f5b2b70066c",
+    "pages": 2,
+    "textPages": 2
+  },
+  {
+    "id": "b86e9674b117cebb537a6191",
+    "title": "BTEB fee revision 1 September 2026",
+    "path": "/evidence/b86e9674b117cebb537a6191.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/8/8f8fb13c-3dd3-4b0f-950e-ebf63a5681af.pdf",
+    "authority": "বাংলাদেশ কারিগরি শিক্ষা বোর্ড",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-018",
+        "name": "সরকারি ডিপ্লোমা ইঞ্জিনিয়ারিংয়ের ভর্তি পদ্ধতি"
+      },
+      {
+        "slug": "public-diploma-revised-fees-2026",
+        "name": "সরকারি ডিপ্লোমার সংশোধিত আবেদন ও পরীক্ষা ফি"
+      }
+    ],
+    "sha256": "b86e9674b117cebb537a61911f6544adcedc30025e6645e45060af91028d1be3",
+    "pages": 1,
+    "textPages": 0
+  },
+  {
+    "id": "542170ae57da958f78064cf8",
+    "title": "UGC current linked foreign degree equivalence checklist",
+    "path": "/evidence/542170ae57da958f78064cf8.pdf",
+    "url": "https://ugc.gov.bd/storage/upload/service-content/20260917/20260917_hIyNhcKg4oy9Fj5rooDQ.pdf",
+    "authority": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-edu-021",
+        "name": "বিদেশি ডিগ্রির UGC সমতাবিধান"
+      }
+    ],
+    "sha256": "542170ae57da958f78064cf83243a2c709461aae30336b741f42ddf84af123fb",
+    "pages": 1,
+    "textPages": 1
+  },
+  {
+    "id": "d69f5ac860f1c2e0e1857e5f",
+    "title": "ভর্তি সহায়তা নির্দেশিকা ২০২৬",
+    "path": "/evidence/d69f5ac860f1c2e0e1857e5f.pdf",
+    "url": "https://www.eservice.pmeat.gov.bd/admission/public/files/e%20admission%20guidelines%202026.pdf",
+    "authority": "শিক্ষা সহায়তা ট্রাস্ট",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-sch-004",
+        "name": "ভর্তি সহায়তার যোগ্যতা ও অর্থের পরিমাণ"
+      }
+    ],
+    "sha256": "d69f5ac860f1c2e0e1857e5f161c8d0d654958f983d807d3a4c16dd25df92269",
+    "pages": 5,
+    "textPages": 5
+  },
+  {
+    "id": "d95350dc5a7724751fa04e90",
+    "title": "ই ভর্তি সহায়তার ব্যবহার নির্দেশিকা",
+    "path": "/evidence/d95350dc5a7724751fa04e90.pdf",
+    "url": "https://www.eservice.pmeat.gov.bd/admission/public/files/eadmission.pdf",
+    "authority": "শিক্ষা সহায়তা ট্রাস্ট",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-sch-004",
+        "name": "ভর্তি সহায়তার যোগ্যতা ও অর্থের পরিমাণ"
+      }
+    ],
+    "sha256": "d95350dc5a7724751fa04e9063e9d91ecea154df741b29ff33e415f5b7815d40",
+    "pages": 11,
+    "textPages": 9
+  },
+  {
+    "id": "8099548e42bead20484c1fd4",
+    "title": "ভর্তি সহায়তার সুপারিশ ফরম",
+    "path": "/evidence/8099548e42bead20484c1fd4.pdf",
+    "url": "https://www.eservice.pmeat.gov.bd/admission/public/files/recommendation.pdf",
+    "authority": "শিক্ষা সহায়তা ট্রাস্ট",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-sch-004",
+        "name": "ভর্তি সহায়তার যোগ্যতা ও অর্থের পরিমাণ"
+      }
+    ],
+    "sha256": "8099548e42bead20484c1fd4162c5de1d04b8876a4108dc23cb4936e093e118a",
+    "pages": 2,
+    "textPages": 2
+  },
+  {
+    "id": "58ea433bb238513240bdb3c5",
+    "title": "BRAC undergraduate scholarship policy",
+    "path": "/evidence/58ea433bb238513240bdb3c5.pdf",
+    "url": "https://www.bracu.ac.bd/sites/default/files/aid/BracU_Scholarship%20Policy_%20UG_0.pdf",
+    "authority": "BRAC University",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-sch-008",
+        "name": "BRAC University বৃত্তির সাধারণ শর্ত"
+      }
+    ],
+    "sha256": "58ea433bb238513240bdb3c57e6a11f4d0338a9fac293db976da030fb8360699",
+    "pages": 5,
+    "textPages": 5
+  },
+  {
+    "id": "b3a70fb49173f16fc770a7a0",
+    "title": "BRAC local undergraduate financial aid form",
+    "path": "/evidence/b3a70fb49173f16fc770a7a0.pdf",
+    "url": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/07/27/Financial%20Aid%20Application%20Form%20%28For%20Local%20Students%29-UG.pdf",
+    "authority": "BRAC University",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "team-tammam-sch-008",
+        "name": "BRAC University বৃত্তির সাধারণ শর্ত"
+      }
+    ],
+    "sha256": "b3a70fb49173f16fc770a7a0db7e77dc412f053eed8bf43f03de89ca37ea048c",
+    "pages": 2,
+    "textPages": 2
+  },
+  {
+    "id": "ba6b2b9cd2a1046c702448d0",
+    "title": "BRAC academic result merit policy",
+    "path": "/evidence/ba6b2b9cd2a1046c702448d0.pdf",
+    "url": "https://www.bracu.ac.bd/sites/default/files/uploads/2025/01/22/Merit%20Scholarship%20based%20on%20BracU%20Academic%20Results.pdf",
+    "authority": "BRAC University",
+    "publication": "",
+    "status": "archive_review_pending",
+    "services": [
+      {
+        "slug": "brac-academic-merit-scholarship",
+        "name": "BRAC academic merit scholarship-এর credit ও grade শর্ত"
+      }
+    ],
+    "sha256": "ba6b2b9cd2a1046c702448d04a6d49930cd66ef3ca214b09065fb89ec4f28d91",
+    "pages": 1,
+    "textPages": 1
+  },
+  {
+    "id": "cards-family-policy-2026",
+    "title": "ফ্যামিলি কার্ড নীতিমালা ২০২৬ · Final Family Card policy",
+    "path": "/evidence/cards/family-policy-2026.pdf",
+    "url": "https://www.dpp.gov.bd/upload_file/gazettes/62772_57685.pdf",
+    "authority": "Ministry of Social Welfare / Bangladesh Government Press",
+    "publication": "2026-08-20",
+    "services": [
+      {
+        "slug": "family-card",
+        "name": "ফ্যামিলি কার্ড নীতিমালা ২০২৬ · Final Family Card policy"
+      }
+    ],
+    "status": "selected_pages_checked_independent_review_pending",
+    "sha256": "458adff5a402f4caf1ec0f4d1a51fdd497f20bd21b32913e6b0375565250093d",
+    "pages": 48,
+    "textPages": 0
+  },
+  {
+    "id": "cards-farmer-policy-2026",
+    "title": "কৃষক কার্ড গাইডলাইন ২০২৬ · Farmers Card guideline",
+    "path": "/evidence/cards/farmer-policy-2026.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fisheries/2026/8/e8ce365d-29a5-4369-a87a-655f2d9bba25.pdf",
+    "authority": "Ministry of Agriculture / Department of Fisheries",
+    "publication": "2026-09-28",
+    "services": [
+      {
+        "slug": "krishok-card",
+        "name": "কৃষক কার্ড গাইডলাইন ২০২৬ · Farmers Card guideline"
+      }
+    ],
+    "status": "selected_pages_checked_independent_review_pending",
+    "sha256": "3d1e07d70add5dd769b48ee9556d27e394f072f52a4a510a80b2b2c1d5e7ac85",
+    "pages": 16,
+    "textPages": 0
+  },
+  {
+    "id": "cards-tcb-policy-2026",
+    "title": "TCB উপকারভোগী বাছাই ও বিক্রয় নির্দেশিকা ২০২৬",
+    "path": "/evidence/cards/tcb-policy-2026.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mincom/2026/8/8f2bc100-28d5-4385-a46e-2939d4af95c6.pdf",
+    "authority": "Ministry of Commerce / TCB",
+    "publication": "2026-09-29",
+    "services": [
+      {
+        "slug": "tcb-smart-family-card",
+        "name": "TCB উপকারভোগী বাছাই ও বিক্রয় নির্দেশিকা ২০২৬"
+      }
+    ],
+    "status": "selected_pages_checked_independent_review_pending",
+    "sha256": "f6ef26a97f02f74f2026b268950ee1bae06b61146fbc8298a18df4654f3eee8f",
+    "pages": 14,
+    "textPages": 0
+  }
+]

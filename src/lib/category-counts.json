@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "agriculture",
+    "name_en": "Agriculture",
+    "name_bn": "কৃষি",
+    "icon": "FileText",
+    "count": 3
+  },
+  {
+    "slug": "business",
+    "name_en": "Business",
+    "name_bn": "ব্যবসা",
+    "icon": "FileText",
+    "count": 32
+  },
+  {
+    "slug": "education",
+    "name_en": "Education & careers",
+    "name_bn": "শিক্ষা ও কর্মজীবন",
+    "icon": "FileText",
+    "count": 44
+  },
+  {
+    "slug": "health",
+    "name_en": "Healthcare",
+    "name_bn": "স্বাস্থ্যসেবা",
+    "icon": "FileText",
+    "count": 7
+  },
+  {
+    "slug": "identity",
+    "name_en": "Identity & registration",
+    "name_bn": "পরিচয় ও নিবন্ধন",
+    "icon": "FileText",
+    "count": 37
+  },
+  {
+    "slug": "land",
+    "name_en": "Land & property",
+    "name_bn": "ভূমি ও সম্পত্তি",
+    "icon": "FileText",
+    "count": 18
+  },
+  {
+    "slug": "legal",
+    "name_en": "Legal services",
+    "name_bn": "আইনি সেবা",
+    "icon": "FileText",
+    "count": 30
+  },
+  {
+    "slug": "local-government",
+    "name_en": "Local government",
+    "name_bn": "স্থানীয় সরকার",
+    "icon": "FileText",
+    "count": 2
+  },
+  {
+    "slug": "passport",
+    "name_en": "Passport",
+    "name_bn": "পাসপোর্ট",
+    "icon": "FileText",
+    "count": 20
+  },
+  {
+    "slug": "tax",
+    "name_en": "Tax & fees",
+    "name_bn": "কর ও ফি",
+    "icon": "FileText",
+    "count": 8
+  },
+  {
+    "slug": "transport",
+    "name_en": "Transport",
+    "name_bn": "পরিবহন",
+    "icon": "FileText",
+    "count": 11
+  },
+  {
+    "slug": "utilities",
+    "name_en": "Utilities",
+    "name_bn": "ইউটিলিটি",
+    "icon": "FileText",
+    "count": 1
+  },
+  {
+    "slug": "welfare",
+    "name_en": "Social support",
+    "name_bn": "সামাজিক সহায়তা",
+    "icon": "FileText",
+    "count": 57
+  }
+]

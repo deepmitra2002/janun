@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cards-family-policy-2026",
+    "title": "ফ্যামিলি কার্ড নীতিমালা ২০২৬ · Final Family Card policy",
+    "path": "/evidence/cards/family-policy-2026.pdf",
+    "url": "https://www.dpp.gov.bd/upload_file/gazettes/62772_57685.pdf",
+    "authority": "Ministry of Social Welfare / Bangladesh Government Press",
+    "publication": "2026-08-20",
+    "services": [
+      {
+        "slug": "family-card",
+        "name": "ফ্যামিলি কার্ড নীতিমালা ২০২৬ · Final Family Card policy"
+      }
+    ]
+  },
+  {
+    "id": "cards-farmer-policy-2026",
+    "title": "কৃষক কার্ড গাইডলাইন ২০২৬ · Farmers Card guideline",
+    "path": "/evidence/cards/farmer-policy-2026.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fisheries/2026/8/e8ce365d-29a5-4369-a87a-655f2d9bba25.pdf",
+    "authority": "Ministry of Agriculture / Department of Fisheries",
+    "publication": "2026-09-28",
+    "services": [
+      {
+        "slug": "krishok-card",
+        "name": "কৃষক কার্ড গাইডলাইন ২০২৬ · Farmers Card guideline"
+      }
+    ]
+  },
+  {
+    "id": "cards-tcb-policy-2026",
+    "title": "TCB উপকারভোগী বাছাই ও বিক্রয় নির্দেশিকা ২০২৬",
+    "path": "/evidence/cards/tcb-policy-2026.pdf",
+    "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mincom/2026/8/8f2bc100-28d5-4385-a46e-2939d4af95c6.pdf",
+    "authority": "Ministry of Commerce / TCB",
+    "publication": "2026-09-29",
+    "services": [
+      {
+        "slug": "tcb-smart-family-card",
+        "name": "TCB উপকারভোগী বাছাই ও বিক্রয় নির্দেশিকা ২০২৬"
+      }
+    ]
+  }
+]
