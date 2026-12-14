@@ -1,132 +1,221 @@
 <div align="center">
-<img src="public/ui/logos/janun-mark.png" width="84" alt="Janun open book logo">
+  <img src="docs/brand/janun.png" width="108" alt="Janun’s green open book with red page tips">
 
 # জানুন · Janun
 
 **Your AI Guide to Every Government Service**
 
+সরকারি সেবার ফি, সময় আর কাগজপত্র জেনে নিন ঘরে বসেই।
+
 <img src="docs/badges/finalist.svg" alt="AIBC 2026 Finalist">
-<img src="docs/badges/domain.svg" alt="CivicSphere">
-<img src="docs/badges/challenge.svg" alt="Citizen First">
+<img src="docs/badges/domain.svg" alt="Domain — CivicSphere">
+<img src="docs/badges/challenge.svg" alt="Challenge — Citizen First">
 
-[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Data sheet](docs/DATA_SHEET.md) · [GitHub](https://github.com/deepmitra2002/janun)
+[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](docs/DEMO_GUIDE.md) · [Screenshots](#inside-janun) · [Local setup](#run-locally) · [Documentation](#documentation)
 
-**26 December 2026** · Daffodil International University, Ashulia Campus, Dhaka
 </div>
 
-## Before you make the trip
+Janun helps people in Bangladesh **plan a visit to a public office**. Search in Bangla, English or Banglish, check the published fee and take a list of the documents you still need.
 
-A passport applicant can look up a fee and still wonder how much to budget for travel, copies and a second visit. Janun helps people in Bangladesh find the right service, check its conditions and leave home with a document list.
+### Desktop tour · Demo Guide
 
-Type **নামজারি**, **namjari** or **mutation**. Open a guide, check the source and mark any missing documents. For selected services, **আসল খরচ · Reality Check** puts published requirements beside what people report spending in the same area.
+Choose a service on the left, try it in the phone preview and open **Under the Hood** to inspect the evidence behind the answer.
 
-> Janun is an independent guide. Confirm current rules with the responsible agency. Janun cannot guarantee eligibility, submit applications or take payments.
+[![Janun desktop with Core Six shortcuts, the mobile search screen and the Under the Hood panel](docs/screenshots/demo-guide-en.webp)](docs/screenshots/demo-guide-en.webp)
 
-[![Desktop Demo Guide with Bangla mobile home and Under the Hood panel](docs/screenshots/desktop.webp)](docs/SCREENSHOTS.md)
+## What should I bring, and how much will it cost?
 
-| Find a service | Compare costs | Prepare a visit |
+Rahim is applying for a passport in Savar. A friend tells him one price. The published schedule lists several. Neither tells him what to budget for travel and photocopies.
+
+With Janun he can match the fee to his passport and delivery option, open the publisher’s schedule, then use **Reality Check** to see what local visitors report spending. If he is unsure about a document, **My preparation** keeps that question on his checklist.
+
+> Janun is an independent guide. The responsible authority sets the rules, accepts payments and decides applications. Always check the linked source before travelling.
+
+## Inside Janun
+
+### Find a service and check an answer
+
+| Home · খুঁজুন | Ask · জিজ্ঞেস করুন | Verify · যাচাই করুন |
 |:---:|:---:|:---:|
-| ![Core Six service and card shortcuts](docs/screenshots/core.webp) | ![Passport example for Savar marked as demo](docs/screenshots/reality.webp) | ![Readiness checklist for a passport application](docs/screenshots/readiness.webp) |
+| [![Bangla search box and service categories on the mobile home screen](docs/screenshots/home.webp)](docs/screenshots/home.webp) | [![Banglish question about passport fees with a Bangla answer and a source link](docs/screenshots/ask.webp)](docs/screenshots/ask.webp) | [![Bangla comparison of a sample passport fee claim with service information](docs/screenshots/verify.webp)](docs/screenshots/verify.webp) |
+| Search by everyday wording or browse a category. | Ask about a fee and open the supporting reference. | Compare a claim with the conditions that apply to it. |
 
-[View all 13 screens](docs/SCREENSHOTS.md) including the report form, Ask, Verify, card guides, printable QR card, DIU Admission and source evidence.
+### Plan the visit
 
-## What you can do
+| My preparation | Reality Check · আসল খরচ | Proof · প্রমাণ |
+|:---:|:---:|:---:|
+| [![English checklist for a new e-passport with saved and planning tabs](docs/screenshots/readiness-en.webp)](docs/screenshots/readiness-en.webp) | [![Savar passport comparison separating zero real reports in the local build from 12 fictional examples](docs/screenshots/passport-savar-en.webp)](docs/screenshots/passport-savar-en.webp) | [![Bangla evidence search with a Ministry of Land document in the results](docs/screenshots/proof.webp)](docs/screenshots/proof.webp) |
+| Mark what you have and see what still needs attention. | Check the sample size and distinguish official charges from total spending. | Find a document and inspect the relevant page. |
 
-| Tool | Try it |
+[Browse the full gallery](docs/SCREENSHOTS.md) for Core Six, the report form, Janun Card, card programmes, DIU Admission and Sources.
+
+## Try a passport journey
+
+1. Open [Janun](https://janun-reality-check.dncorleone1211.chatgpt.site/). Select **Passport** in [Core Six](https://janun-reality-check.dncorleone1211.chatgpt.site/services?collection=core-six) or search for `পাসপোর্ট`.
+2. In **Ask**, type `passport korte koto taka lagbe?` Check the page count, validity and delivery option before using an amount.
+3. In **Verify**, compare the claim with the fee schedule. Follow the source link to check its date and scope.
+4. Open **My preparation → Checklist**. Answer **Yes**, **No** or **Unsure**. Review anything missing before you travel.
+5. Open [Reality Check for Savar](https://janun-reality-check.dncorleone1211.chatgpt.site/experience?service=passport&area=savar). Check the real count, then open **Janun Card** to print or share the guide by QR.
+
+For a second example, search `namjari` or `নামজারি` to find land mutation guidance. The [judging walkthrough](docs/DEMO_GUIDE.md) includes expected results and a report preview that requires no submission.
+
+## Features
+
+| Feature | What it does | User benefit |
+|---|---|---|
+| Search and Core Six | Finds services across three writing styles and groups passport, birth registration, NID, Family Card, Krishok Card and TCB. | Start with a familiar name instead of an agency name. |
+| Service guides | Assemble steps, fees, timing, eligibility, documents and office guidance where available. | Plan the next visit in one place. |
+| Ask and Verify | Answer questions and compare claims with service records. | Check the details behind advice from others. |
+| My preparation | Tracks conditional requirements, missing items and uncertain answers. | Return to an unfinished checklist. |
+| Reality Check and Janun Card | Separate spending reports from official terms and offer a printable QR summary. | Budget for the trip and carry the guide offline on paper. |
+| Cards and local help | Compare programme rules, pilot areas and available contacts. | Check local coverage before making a trip. |
+| Sources, Proof and Notices | Link to publishers, indexed PDF pages and dated announcements. | Inspect the original wording and timing. |
+| Education → Admission | Lists the private DIU admission guide first, with links to university requirements and fees. | Check the relevant intake directly with DIU. |
+| Display settings | Offer Bangla and English, text sizing, light and dark themes, and data saver. | Adjust reading comfort and data use. |
+
+## How Reality Check works
+
+A visitor’s total can include **fees, travel, paperwork and assistance**. An amount above the official fee alone cannot establish overcharging.
+
+| What you see | How to interpret it |
 |---|---|
-| Search and service guides | Search in Bangla, English or Banglish. Check fees, timing, eligibility, documents, steps, office guidance and dated links where available. |
-| [Core Six](https://janun-reality-check.dncorleone1211.chatgpt.site/services?collection=core-six) | Explore passport, birth registration, NID, Family Card, Krishok Card and TCB. |
-| Ask and Verify | Ask `passport fee koto`. Compare a specific claim with the applicable fee tier and its source. |
-| Readiness | Answer Yes, No or Unsure. Review missing and unresolved requirements before travelling. |
-| Reality Check and Janun Card | Compare a service and area, preview the report form, then print a summary with a QR link. |
-| Cards and local help | Compare programme rules and check whether a pilot covers your location. |
-| Sources, proof and notices | Follow publisher links, inspect indexed PDF pages and check dates on notices. |
-| DIU Admission | Open Education → Admission. The first guide covers a private university. Follow DIU links for current fees and intake deadlines. Last checked 13 December 2026. |
-| Display and accessibility | Switch between Bangla and English, adjust text size, use light or dark mode and enable data saver. |
-| Demo Guide and Under the Hood | Run scenarios in the phone frame and inspect the evidence and counts beside it. |
+| Official information | Published fee, time and required documents for the selected service variant. |
+| Real reports | Consented reports start pending. A reviewer can mark each visible or hidden. Only visible, non-demo reports for the selected service and area count. |
+| Local medians | Janun checks the last 90 days first, then includes older reports if needed. Below **five** eligible reports it withholds medians. |
+| Demo examples | **175 fictional experiences** across 18 service-area combinations illustrate the interface. They never enter real statistics. |
 
-## What does a trip actually cost?
+The short report form asks about spending, elapsed days, outcome and documents requested. Leave names, phone numbers and identity details out. Reviewers can read submissions. Public results show aggregates. [Read the method and privacy safeguards](docs/REALITY_CHECK.md).
 
-Imagine Rahim planning a passport visit in Savar. He wants to know both the official charge and how much money he should carry. The official fee depends on the passport option. A visitor's total can also include travel, paperwork and assistance. A difference alone cannot establish overcharging.
+## Data and evidence
 
-In [Reality Check](https://janun-reality-check.dncorleone1211.chatgpt.site/experience?service=passport&area=savar), compare the published fee, time and documents with available local reports. The short anonymous form is designed for about 30 seconds. This is a design target. It asks for the outcome, spending, elapsed days and documents requested. Leave names, numbers and identity details out.
+The v33 snapshot contains **270 directory entries across 13 categories**, with **244 readiness choices**. Its 700 source pages comprise 441 government and 259 other pages. There are 65 PDF links and 24 locally indexed PDF archives. These counts describe bundled content. They do not measure usage or accuracy.
 
-Reviewers decide which reports may count. **Five visible, non-demo reports** are required for medians. Janun checks the last 90 days first, then all available history when needed. The **175 fictional experiences** illustrate the interface and never contribute to real statistics. [Read the method and safeguards](docs/REALITY_CHECK.md).
+The [data sheet](docs/DATA_SHEET.md) explains the filters and how to reproduce the counts. The private university guide was checked on 13 December 2026. Confirm current admission deadlines with DIU.
 
-## Five minutes with Janun
+## Architecture
 
-1. **0:00–1:00** Open Demo Guide and search `jonmo nibondhon songsodhon`. Check the birth correction result.
-2. **1:00–2:00** Run the passport question and Verify. Compare the amount with the linked fee schedule.
-3. **2:00–3:00** Open Readiness. Mark one answer Unsure and inspect the remaining work.
-4. **3:00–4:00** Choose Passport in Savar. Inspect the fictional label, report form and Janun Card without submitting a report.
-5. **4:00–5:00** Open the evidence viewer and DIU Admission. Check the publisher, date and private university label.
-
-[Detailed walkthrough and expected results](docs/DEMO_GUIDE.md)
-
-## How Janun works
+The browser and API share one Worker deployment. The server merges bundled records with D1 updates and applies published source revisions that are still within their review period.
 
 ```mermaid
 flowchart TD
-  A["Citizen"] --> B["Bangla or English interface"]
-  B --> C["Worker routes"]
-  C --> D["Bundled guides and evidence"]
-  C --> E["D1 reviews and reports"]
-  C --> F["Optional model provider"]
-  B --> G["Official publisher links"]
+  UI["Browser"] --> API["Worker routes"]
+  API --> C["Service catalogue"]
+  C --> B["Bundled guides and evidence"]
+  C --> D["D1 revisions and reviews"]
+  API --> R["Reality Check"]
+  R --> D
+  API --> A["Ask"]
+  A --> C
+  A -->|When configured| P["OpenAI or Gemini"]
 ```
 
-[Architecture, API and deployment](docs/ARCHITECTURE.md) · [Report lifecycle](docs/REALITY_CHECK.md)
+### What AI does
 
-**Ask** normalizes queries and selects evidence from catalogue records. When configured, the server can request a structured answer from OpenAI or Gemini. It checks the returned citation IDs against the selected evidence. **Verify** compares claims with service information. A valid citation ID cannot establish that every sentence is accurate. Review the publisher's wording, date and scope. Tests use fixtures and simulated provider responses. Live provider performance has not been measured here.
+**Ask** handles some questions, including supported passport fee queries, with explicit rules. For other questions the [server](src/server/generation.ts) selects relevant catalogue evidence. A configured provider receives the question and selected evidence, then returns a structured answer with citation IDs. Janun checks those IDs before attaching links. With insufficient evidence it can ask for clarification. Catalogue search remains available without a provider.
 
-| v33 snapshot | Count |
-|---|---:|
-| Directory entries across 13 categories | 270 |
-| Readiness choices | 244 |
-| Source pages | 700 |
-| Government / other pages | 441 / 259 |
-| PDF links / locally indexed PDFs | 65 / 24 |
-| Fictional experiences across 18 service-area combinations | 175 |
-| Real reports and citizen outcomes | Not measured |
+**Verify** compares claims with service information. Citation checks cannot guarantee every sentence is correct. A model cannot approve eligibility, moderate reports or change official fees. Avoid entering personal details in questions.
 
-[Reproduce the counts](docs/DATA_SHEET.md) and see why the raw catalogue contains 271 records.
+| Layer | Technology |
+|---|---|
+| Web interface | React 19, TypeScript, Next.js 16 App Router conventions, Tailwind CSS 4 |
+| Build and runtime | Vite 8, vinext, Cloudflare Workers, Wrangler |
+| Persistence | Cloudflare D1 with SQLite, Drizzle ORM and SQL migrations |
+| Document tools | PDF.js, Tesseract.js and qrcode.react |
+| Validation | ESLint, TypeScript, Node test runner, Vitest and Testing Library |
+
+[Architecture, API routes and deployment](docs/ARCHITECTURE.md) · [Dependency versions](package.json)
 
 ## Run locally
 
-Use Node.js **22.13+**, npm and a Bash-compatible shell. No model credential is required for catalogue browsing. From a clean checkout, run the following once for a fresh local database.
+Use **Node.js 22.13 or later**, npm, Git and a Bash-compatible shell. The production preview runs the UI and API together. The retained Python backend does not need to be started.
+
+### 1. Clone and build
 
 ```bash
+git clone https://github.com/deepmitra2002/janun.git
+cd janun
 npm ci
 npm run build
+```
+
+The build prepares document workers and language files. For a catalogue-only preview, leave the optional credentials unset. See [configuration](#configuration) before enabling generation or reviews.
+
+### 2. Initialize a fresh local database
+
+Run this block **once** for an empty local D1 database. For an existing database apply only outstanding migrations in numeric order.
+
+```bash
 cat drizzle/*.sql > .wrangler-init.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file .wrangler-init.sql
 rm .wrangler-init.sql
+```
+
+### 3. Start the preview
+
+```bash
 npm start
 ```
 
-Open the local URL printed by Wrangler, normally `http://127.0.0.1:8787`. On later starts reuse the local database. Apply only new migrations in order. For development use `npm run dev` after setup. Check the binding and persistence path if the development server uses a separate database.
+Open [127.0.0.1:8787](http://127.0.0.1:8787) or the address printed by Wrangler. Check [the local source summary](http://127.0.0.1:8787/api/source-library?summary=1) to confirm the API responds. For later visits, reuse the database and run `npm start`.
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-node --import tsx scripts/catalogue-counts.mjs
+For development, `npm run dev` starts the portable development server on port 5173. If it cannot find the tables, check that its D1 binding and persistence path match the database you initialized.
+
+## Configuration
+
+[.env.example](.env.example) lists the variable names. No API key is required for local browsing. For local Worker generation, create an untracked `dist/server/.dev.vars` beside the generated Wrangler configuration **after building**. Set one key and its model ID. A rebuild can replace this directory. Use the hosting environment’s secret store in production.
+
+```dotenv
+OPENAI_API_KEY=<your-server-key>
+OPENAI_MODEL=<model-id-available-to-your-account>
 ```
 
-[.env.example](.env.example) lists optional settings. Configure model credentials and the reviewer allowlist only in the server environment. Never put them in public variables. See the [deployment notes](docs/ARCHITECTURE.md#deployment) before hosting.
+| Variable or binding | Required | Purpose |
+|---|---|---|
+| `DB` | Yes | D1 binding for the Worker. Wrangler configures the local binding. |
+| `OPENAI_API_KEY` / `OPENAI_MODEL` | For OpenAI | Server-only key and explicit model ID. OpenAI takes precedence if both keys exist. |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | For Gemini | Alternative server-only key and model ID. |
+| `JANUN_SOURCE_ADMIN_EMAIL` | For review access | Server-side reviewer allowlist. Use only behind a trusted gateway that supplies verified identity headers. |
+| `NEXT_PUBLIC_API_BASE_URL` | No | Client API base. Empty selects the same-origin API. |
+| `NEXT_PUBLIC_DEMO_MODE` | No | Enables the bundled demo API when true and no API base is set. Separate from the visible demo tour. |
+| `NEXT_PUBLIC_HOSTED_BACKEND` | No | Selects hosted administration behaviour. |
+| `NEXT_PUBLIC_GEMINI_ENABLED` | No | Controls the client demo integration. It does not configure a provider key. |
 
-| Layer | Technology and location |
+The public flags have build-time values in [next.config.ts](next.config.ts). Never put credentials in a `NEXT_PUBLIC_` variable. The [deployment guide](docs/ARCHITECTURE.md#deployment) explains gateway and database requirements.
+
+## Project structure
+
+| Path | Contents |
 |---|---|
-| Interface | React 19, Next.js 16 App Router conventions, TypeScript and Tailwind CSS 4 in [src/app](src/app) and [src/components](src/components) |
-| Runtime | Vite 8, vinext, Cloudflare Workers and Wrangler in [vite.config.ts](vite.config.ts) and [worker](worker) |
-| Data | D1 SQLite, Drizzle, [db](db), [drizzle](drizzle) and [src/server](src/server) |
-| Evidence and tools | [public](public), [src/lib](src/lib), PDF.js, Tesseract.js and qrcode.react |
-| Quality | Node test runner, Vitest, Testing Library and ESLint in [tests](tests) and [scripts](scripts) |
-| Earlier backend | [backend](backend) retains FastAPI source and catalogue inputs. The Worker uses the data files. The Python server is separate. |
+| [src/app](src/app) and [src/components](src/components) | Pages, API handlers, demo panels and shared interface |
+| [src/lib](src/lib) and [src/server](src/server) | Search, checklists, comparisons, catalogue overlays and generation |
+| [worker](worker) and [vite.config.ts](vite.config.ts) | Worker entry point and runtime bindings |
+| [db](db) and [drizzle](drizzle) | Schema and migrations |
+| [public](public) and [backend/data](backend/data) | Assets, evidence, service records and research inputs |
+| [backend](backend) | Earlier FastAPI implementation retained separately |
+| [scripts](scripts), [tests](tests) and [docs](docs) | Build tools, checks, walkthroughs and technical notes |
 
-## Limits and next steps
+## Testing and deployment
 
-Expand verified office and dealer coverage, review ageing sources and collect consented reports across more areas. A pilot listing cannot establish nationwide availability. Small samples and volunteered reports may differ from the experience of other applicants. Never put personal documents or contact details in issues or reports.
+| Command | What it checks |
+|---|---|
+| `npm run lint` | ESLint rules for the source tree |
+| `npm run typecheck` | TypeScript compatibility without emitting files |
+| `npm test` | Node tests followed by Vitest, including catalogue, interface, report and mocked provider checks |
+| `node --import tsx scripts/catalogue-counts.mjs` | Recalculates bundled directory, readiness, source and demo counts |
+| `npm run build` | Prepares document assets and builds the client and Worker |
+
+**Verified locally** with Node 24, a fresh D1 database and the production preview. The test suite uses simulated provider responses. Live model access and a production deployment were outside this documentation check.
+
+For Workers deployment, replace the local placeholder database ID in a target-specific configuration, bind `DB`, apply migrations and configure secrets. Review the [deployment procedure](docs/ARCHITECTURE.md#deployment) before releasing.
+
+## Limitations and roadmap
+
+| Current limitation | Proposed next step |
+|---|---|
+| Office, dealer and pilot coverage varies by area. | Verify additional locations with the responsible agencies. |
+| Voluntary reports can be sparse or unrepresentative. | Collect consented reports across more service and area combinations. |
+| Rules and admission dates change. | Prioritize older records for review and flag conflicting sources. |
+| Provider tests cannot establish real-world answer accuracy. | Compare answers against dated publisher material across languages. |
 
 ## Competition and team
 
@@ -145,10 +234,14 @@ Final on 26 December 2026 at Daffodil International University, Ashulia Campus, 
 
 **Mentor** · Amanur Rahman Khan, Lead Product Manager, Riseup Labs.
 
-## Support and acknowledgements
+## Documentation
 
-[Contribute a correction](CONTRIBUTING.md) · [Report a security concern](SECURITY.md) · [Release notes](CHANGELOG.md)
+[Five-minute walkthrough](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Architecture and APIs](docs/ARCHITECTURE.md) · [Data sheet](docs/DATA_SHEET.md) · [Reality Check](docs/REALITY_CHECK.md) · [Original v33 README](README-v33.md)
 
-Thanks to the public agencies, universities and programme administrators who publish the source material. Their inclusion does not imply endorsement. Source documents and third-party software retain their respective rights.
+## Contributing and license
 
-**License to be confirmed by team.**
+[Suggest a correction](CONTRIBUTING.md) · [Report a security concern privately](SECURITY.md) · [Release notes](CHANGELOG.md)
+
+Thank you to the public agencies, universities and programme administrators who publish the source material. Inclusion does not imply endorsement.
+
+No project license is specified. The team has yet to confirm one. Third-party software and published documents retain their respective rights.

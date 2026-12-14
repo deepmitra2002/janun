@@ -30,3 +30,18 @@ Captured from the local v33 production build with a fresh D1 database. The Bangl
 |---|---|
 | ![Source library and filters](screenshots/sources.webp) | ![Indexed PDF evidence](screenshots/proof.webp) |
 
+
+## English walkthrough
+
+These additional captures use the same local v33 build. The Savar comparison shows the empty real-report pool and the separately labelled fictional dataset.
+
+### Demo Guide
+
+Choose a scenario, follow it on the phone and inspect the evidence in the right panel.
+
+![English desktop guide with the Janun home screen and Under the Hood panel](screenshots/demo-guide-en.webp)
+
+| My preparation | Reality Check in Savar |
+|---|---|
+| ![English e-passport checklist and preparation options](screenshots/readiness-en.webp) | ![English comparison of the official passport fee with fictional spending examples](screenshots/passport-savar-en.webp) |
+| Open a checklist or return to a saved plan. | Check sample size and read the demo label before comparing costs. |
