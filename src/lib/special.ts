@@ -1,4 +1,4 @@
-import {birthPrice,birthSource,birthTopic} from './fee-check';
+import {guideFee} from './fee-intent';
 import {wantsJourneys} from './journeys';
 import type {Answer} from './api';
 import {diu,diuId,admissionCopy} from './diu';
@@ -13,7 +13,10 @@ export const feeTier=(bn:boolean)=>bn?'কার্ডের তথ্য সং
 export function featureAnswer(q:string,lang:string):Answer|null{
  const bn=lang==='bn'||lang==='auto'&&/[ঀ-৿]|asol|koto/i.test(q);
  const base={language:bn?'bn':'en',status:'answered',needs_clarification:false};
- if(!intent(q)&&birthTopic(q.normalize("NFC"))&&/সংশোধ|সংশোধ|correct|shongshodhon|songsodh|songshodh|shongshodh|shongshod|sonshod|sangsod/i.test(q)&&/fee|cost|কত|টাকা|ফি|খরচ|koto|taka/i.test(q))return {...base,request_id:'birth-correction-fees',sources:[birthSource],answer:birthPrice(bn)};
+ if(!intent(q)){
+  const answer=guideFee(q,lang);
+  if(answer)return answer;
+ }
  if(wantsJourneys(q))return {...base,request_id:'core-six',sources:[],answer:bn?'প্রধান ছয় সেবায় পাবেন পাসপোর্ট, ফ্যামিলি কার্ড, জন্ম নিবন্ধন, এনআইডি, কৃষক কার্ড ও টিসিবির নির্দেশিকা। সেবা খুঁজুন বা ডেমো গাইড থেকে যেকোনোটি খুলুন।':'Core Six brings together Passport, Family Card, Birth Registration, NID, Krishok Card and TCB. Open a guide from Find Services or the Demo Guide.'};
  if(intent(q))return {...base,request_id:'reality-check',sources:[],answer:rcName(bn)+'\n\n'+tagline(bn)+' '+(bn?'সেবা ও এলাকা বেছে মোট খরচ, সময় ও কাগজপত্র তুলনা করুন। পাঁচটি অনুমোদিত প্রতিবেদন হলে মধ্যক দেখানো হয়। নাম প্রকাশ ঐচ্ছিক। ফোন, এনআইডি বা ঠিকানা দেবেন না।':'Choose a service and area to compare costs, days and documents. Medians require five approved reports. Your display name is optional. Leave out phone numbers, IDs and addresses.')};
  if(!/\bdiu\b|daffodil|ড্যাফোডিল|ডিআইইউ/i.test(q.normalize()))return null;

@@ -21,6 +21,8 @@ export function facts(s:Detail,bn:boolean){
  if(!/[০-৯0-9]|বিজ্ঞপ্তি|বরাদ্দ|তাৎক্ষণিক|সঙ্গে সঙ্গে|notice|immediate/i.test(time))time=t('No published timeline — confirm with the office','নির্দিষ্ট সময়সীমা প্রকাশিত নেই — অফিসে নিশ্চিত করুন');
  if(s.slug==='team-sami-janun-id-002')fee=t('Printed NID correction including VAT, first ৳230, second ৳345, later ৳460. Stored data only ৳115/230/345. Both types ৳345/460/575.','কার্ডের তথ্য সংশোধনে ভ্যাটসহ প্রথমবার ৳২৩০, দ্বিতীয়বার ৳৩৪৫, পরে ৳৪৬০। শুধু অন্যান্য তথ্য ৳১১৫/২৩০/৩৪৫। উভয়ই ৳৩৪৫/৪৬০/৫৭৫।');
  const documents=(s.documents||[]).map((x,i)=>bn?bangla(x):englishDocument(s.slug,i,x));
+ if(s.slug==='team-sami-janun-cr-002')documents.unshift(t('Birth registration record','জন্ম নিবন্ধন সনদ'),t('Proof of the correct information','সঠিক তথ্যের প্রমাণ'));
+ if(s.slug==='team-sami-janun-id-002')documents.unshift(t('Current NID','বর্তমান এনআইডি'),t('Proof of the requested change','সংশোধনের পক্ষে প্রমাণ'));
  const passport=s.slug==='team-nafiew-janun-pass-001';
  const simple=(x:string)=>x.length<=105?x:x.split(/[।\n]/)[0].length<=135?x.split(/[।\n]/)[0]:x;
  let shortFee=simple(fee),shortTime=simple(time);

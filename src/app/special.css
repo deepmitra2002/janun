@@ -118,3 +118,17 @@ html[lang=en] .language-loader [lang=bn],html:not([lang=en]) .language-loader [l
  .ask-page .chat-composer:focus-within{scroll-margin:0}
  .ask-page .chat-composer textarea{scroll-margin:0!important}
 }
+
+/* Loading placeholders share the existing surface colours. */
+.language-loader .skeleton,.loading-state .skeleton{height:1.05rem;margin:1rem 0;border-radius:.5rem;background:linear-gradient(100deg,#79988f24 25%,#79988f4a 45%,#79988f24 65%);background-size:220% 100%}
+.language-loader .short,.loading-state .short{width:60%}
+@media(prefers-reduced-motion:no-preference){.language-loader .skeleton,.loading-state .skeleton{animation:janun-loading 1.6s linear infinite}}
+@keyframes janun-loading{to{background-position:-220% 0}}
+.display-options .display-panel{max-width:calc(100vw - 24px);max-height:80dvh;overflow:auto}
+.display-options .display-panel button:not(.icon-btn),.display-options .display-panel label{white-space:normal;overflow-wrap:anywhere;line-height:1.5;height:auto;min-height:44px;min-width:0}
+.check-page .check-results .text-link,.check-page .check-form .text-link{padding:9px 12px;min-height:44px;white-space:normal;margin:4px 6px 4px 0}
+.check-page .row{flex-wrap:wrap;gap:10px}
+.janun-preview,.prep-sheet,body>.rc-print{line-height:1.6;overflow-wrap:anywhere;padding:1rem;border:1px solid #89aca3;border-top:5px solid #086451;border-radius:12px}
+.janun-preview h3,.prep-sheet h3,body>.rc-print h3{border-bottom:1px solid #89aca3;padding-bottom:.3rem;break-after:avoid;margin:1rem 0 .5rem}
+.janun-preview p,.prep-sheet p,body>.rc-print p{margin:.3rem 0;break-inside:avoid}
+@media print{body>.rc-print,.prep-paper .prep-sheet{padding:7mm;font-size:11pt}body>.rc-print h1,.prep-paper h2{font-size:18pt}}

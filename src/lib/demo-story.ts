@@ -47,7 +47,7 @@ export const features=[
  ['সংরক্ষিত নির্দেশিকা','Saved guides','/saved'],['পরিকল্পনা','Journeys','/journeys'],['আবেদনের সমস্যা','Application recovery','/recover'],
  ['ধাপে ধাপে','Guided preparation','/prepare'],['একাধিক কাজের প্রস্তুতি','Case preparation','/case'],['নথি মেলান','Document match','/documents'],['প্রস্তুতির প্যাক, প্রিন্ট ও পিডিএফ','Preparation pack, print and PDF','/workspace']]],
  ['কার্ড ও স্থানীয় সেবা','Cards and local help',[
- ['কার্ডের পার্থক্য','Compare programmes','/cards'],core[1],core[4],core[5],['সাভারের পাইলট ও অফিসের প্রশ্ন','Savar pilot and office questions','/local-help']]],
+ ['কার্ডের পার্থক্য','Compare programmes','/cards'],core[1],core[4],core[5],['সাভারের সেবা ও অফিসের প্রশ্ন','Savar services and office questions','/local-help']]],
  ['আস্থা ও প্রমাণ','Trust and evidence',[
  ['সরকারি ও অন্যান্য উৎস, যাচাইয়ের তারিখ','Government and secondary sources, check dates','/sources'],
  ['মূল পৃষ্ঠা ও SHA-256','PDF pages and SHA-256','/proof'],['আসল খরচ','Reality Check','/experience'],['সরকারি নোটিশ','Notices','/notices'],['উৎস তুলনা','Source comparison','/compare-sources'],

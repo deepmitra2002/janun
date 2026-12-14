@@ -18,6 +18,7 @@ export function groupSources(sources:Source[]){
  return Array.from(domains,([domain,links])=>({domain,pages:Array.from(links.values()).sort((a,b)=>(b.checked_at||b.verified_at||'').localeCompare(a.checked_at||a.verified_at||''))}));
 }
 export function sourceLabel(s:Source,bn:boolean,domain:string,index:number){
+ if(/প্রি[ -]?পাইলট|pre[ -]?pilot/i.test([s.title,s.title_bn].join(' '))&&/কৃষক|farmer/i.test([s.title,s.title_bn].join(' ')))return bn?'কৃষক কার্ড · নির্বাচিত এলাকার নির্দেশনা':'Farmer card · Selected areas';
  const path=new URL(s.url).pathname;
  if(bn){
   if(path.includes('passport-fees'))return 'ই-পাসপোর্টের সরকারি ফি';

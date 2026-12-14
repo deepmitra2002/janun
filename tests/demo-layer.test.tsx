@@ -78,3 +78,14 @@ it('runs each real target, resets only demo state, exits and re-enters',async()=
  expect(document.documentElement.dataset.theme).toBe('light');
  fireEvent.click(screen.getByRole('button',{name:'ডেমো ভিউ'}));expect(frame()).toBe('/?frame=1')
 });
+it('shows dated evidence in both panels when the summary is incomplete',async()=>{
+ localStorage.setItem('janun-language','en');
+ const {container}=mount(1440);
+ for(const tab of ['Evidence','System']){
+  fireEvent.click(await screen.findByRole('button',{name:tab}));
+  const panel=container.querySelector('.jd-layout > aside:last-child')!;
+  await waitFor(()=>expect(panel.textContent).toContain('Snapshot · 14 December 2026'));
+  for(const value of ['700','441','65','24'])expect(panel.textContent).toContain(value);
+  expect(panel.textContent).not.toMatch(/…|Some data unavailable/);
+ }
+});

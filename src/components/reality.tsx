@@ -1143,7 +1143,18 @@ function Report({inline,returnToReal,
         <button className="button dark" onClick={()=>{printPreview.current?.close();requestAnimationFrame(()=>window.print())}}>{t("Print","প্রিন্ট করুন")}</button></div>
         <QRCodeSVG value={exact.href} size={106} marginSize={4}/>
         <label>{t('Name (optional, on this copy only)','নাম (ঐচ্ছিক, শুধু এই কপিতে)')}<input value={printName} maxLength={60} onChange={e=>setPrintName(e.target.value.replace(/[^\p{L}\p{M} .’-]/gu,''))}/></label>
-        <p style={{whiteSpace:"pre-line",overflowWrap:"anywhere"}}>{message}</p>
+        <section className="janun-preview">
+          <h2>{t("Janun Card","জানুন কার্ড")}</h2>
+          {demoLine&&<strong>{demoLine}</strong>}
+          <h3>{title} · {location}</h3>
+          <p>{t("Official fee","সরকারি ফি")} · <b>{official}</b></p>
+          <p>{t("Official time","সরকারি সময়")} · {duration}</p>
+          <h3>{t("Official checklist","সরকারি নথির তালিকা")}</h3>
+          {checklist.map((d,i)=><p key={i}>□ {d}</p>)}
+          <h3>{t("Approved reports","অনুমোদিত প্রতিবেদন")} · {num(real.n)}</h3>
+          <p>{real.stats?money(real.stats.amount.median)+" · "+num(real.stats.days.median)+t(" days"," দিন"):t("Five approved reports required","৫টি অনুমোদিত প্রতিবেদন প্রয়োজন")}</p>
+          <small>{info.url}</small>
+        </section>
         </dialog>}
       <dialog ref={sheet} aria-labelledby="rc-confirm" className="rc-confirm">
         <h3 id="rc-confirm">

@@ -32,7 +32,8 @@ export function QuickAnswer({showLink=true,s,bn,sources,reset}:{showLink?:boolea
  const link=safeExternal(primaryLink(s));
  const date=s.slug==='team-sami-janun-id-002'?'2026-12-13':s.fieldReview?.checked||s.last_verified_at||s.source_confirmed_at;
  const fmt=date?.slice(0,10).split('-').reverse().join('/');
- const docs=f.documents.slice(0,3).join(' • ');
+ const correction=['team-sami-janun-id-002','team-sami-janun-cr-002'].includes(s.slug);
+ const docs=f.documents.slice(0,correction?2:3).join(' • ');
  const audio=[bn?s.name_bn:s.name_en,f.fee,f.time,f.office,...f.documents].join('. ');
  return <section className="quick-answer">
  <div className="quick-meta"><span>{t('Last checked','শেষ যাচাই')} {fmt?(bn?fmt.replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[+d]):fmt):t('Pending','বাকি')}</span><button onClick={sources}>{t('Sources','উৎস দেখুন')} ↗</button></div>
@@ -40,7 +41,7 @@ export function QuickAnswer({showLink=true,s,bn,sources,reset}:{showLink?:boolea
  {s.fieldReview?.confidence==='low'&&<strong className="caution">{t('Confirm with the office before payment','টাকা দেওয়ার আগে অফিসে নিশ্চিত করুন')}</strong>}
  {s.fieldReview?.status==='filled-local-variation'&&<p>{s.fieldReview.area||t('Varies by area','এলাকাভেদে ভিন্ন')}</p>}
  <div className="quick-grid">{[s.slug==='daffodil-international-university-admission'?t('Tuition fees','টিউশন ফি'):t('Official fee','সরকারি ফি'),t('Time','সময়'),t('Where to go','কোথায় যাবেন'),t('Bring','কী নেবেন')].map((label,i)=>{
- const Icon=[Coins,Clock,MapPin,FileText][i],full=[f.fee,f.time,f.office,docs][i],brief=[f.shortFee,f.shortTime,f.office,docs.length>84?docs.slice(0,80)+'…':docs][i];
+ const Icon=[Coins,Clock,MapPin,FileText][i],full=[f.fee,f.time,f.office,docs][i],brief=[f.shortFee,f.shortTime,f.office,!correction&&docs.length>84?docs.slice(0,80)+'…':docs][i];
  return <div key={label}><Icon size={20}/><div><small>{label}</small>{' '}{i===0&&f.passport?<><strong>{regularLabel(bn)}</strong><a onClick={reset} href="#fees">{t("See fee table","ফি তালিকা দেখুন")} ↓</a></>:<><strong>{brief||t('Check the source','উৎসে মিলিয়ে নিন')}</strong>{i===3?<a onClick={reset} href="#documents">{t('All documents','সব কাগজ দেখুন')} ↓</a>:brief!==full&&<details><summary>{t('Details','বিস্তারিত')}</summary>{full}</details>}</>}</div></div>
  })}</div>
  {showLink&&s.slug==='team-sami-janun-id-002'&&<p><a className="text-link" href={nidNotice} target="_blank" rel="noreferrer">{t("Election Commission fee schedule","নির্বাচন কমিশনের ফি তালিকা")}</a> · <a className="text-link" href={nidCalc} target="_blank" rel="noreferrer">{t("Calculate with VAT","ভ্যাটসহ ফি হিসাব করুন")}</a></p>}

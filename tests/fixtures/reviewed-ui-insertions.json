@@ -1,6 +1,22 @@
 {
   "src/components/assistant.tsx": [
     [
+      "import {feeIntent,feeLanguage} from '@/lib/fee-language';\n",
+      ""
+    ],
+    [
+      " const roman=feeLanguage(question,language)==='banglish',b=!roman&&response.language==='bn',n=(v:number)=>v.toLocaleString(b?'bn-BD':'en-GB');",
+      " const b=response.language==='bn',n=(v:number)=>v.toLocaleString(b?'bn-BD':'en-GB');"
+    ],
+    [
+      " response={...response,language:roman?'banglish':response.language,sources:[birthSource],answer:roman?'Savar · jonmotarikh chara onno tottho shongshodhon. Sarkari fee ৳'+n(live?.info.fee??50)+'. Demo moddhyok ৳'+n(median('amount',savar))+'. Onumodito asol report '+count+'. Demo alada.':b?'সাভার · জন্ম নিবন্ধনে জন্মতারিখ ছাড়া অন্য তথ্য সংশোধন। সরকারি ফি ৳'+n(live?.info.fee??50)+'। ডেমো মধ্যক ৳'+n(median('amount',savar))+'। অনুমোদিত আসল প্রতিবেদন '+count+'। ডেমো আসল হিসাবে নেই।':'Savar · birth record correction excluding date of birth. Official fee ৳'+n(live?.info.fee??50)+'. Demo median ৳'+n(median('amount',savar))+'. Approved real reports n='+count+'. Demo visits are excluded.'}",
+      " response={...response,sources:[birthSource],answer:b?'সাভার · জন্ম নিবন্ধনে জন্মতারিখ ছাড়া অন্য তথ্য সংশোধন। সরকারি ফি ৳'+n(live?.info.fee??50)+'। ডেমো মধ্যক ৳'+n(median('amount',savar))+'। অনুমোদিত আসল প্রতিবেদন '+count+'। ডেমো আসল হিসাবে নেই।':'Savar · birth record correction excluding date of birth. Official fee ৳'+n(live?.info.fee??50)+'. Demo median ৳'+n(median('amount',savar))+'. Approved real reports n='+count+'. Demo visits are excluded.'}"
+    ],
+    [
+      " const docs=/document|need|কাগজ|লাগ|lagbe|lage/i.test(question)&&!feeIntent(question);",
+      " const docs=/document|need|কাগজ|লাগ|lagbe|lage/i.test(question)&&!/fee|cost|price|ফি|টাকা/i.test(question);"
+    ],
+    [
       "s.','সংরক্ষিত উৎস থেকে উত্তর।'):t('Verify import",
       "s.','সংরক্ষিত উৎস থেই।'):t('Verify import"
     ],
@@ -263,6 +279,10 @@
   ],
   "src/components/information-check.tsx": [
     [
+      "setText(input);setResults(null)",
+      "setText(input);setConfirmed(false);setResults(null)"
+    ],
+    [
       "-label '+r.status}>{bn?labels[r.status][",
       "-label '+r.status}>{r.conditional?t('Supported with conditions','সমর্থিত (শর্তসহ)'):bn?labels[r.status]["
     ],
@@ -308,6 +328,14 @@
     ]
   ],
   "src/components/service-guide.tsx": [
+    [
+      "import {facts} from '@/lib/quick-facts';\n",
+      ""
+    ],
+    [
+      "(['team-sami-janun-cr-002','team-sami-janun-id-002'].includes(data.slug)?facts(data,bn).documents:data.documents)",
+      "data.documents"
+    ],
     [
       "fice\",\"স্থানীয় অফিস\")}</Link><Link href",
       "fice\",\"স্থানীয় অফিস • পাইলট\")}</Link><Link href"

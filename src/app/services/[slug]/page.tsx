@@ -14,6 +14,6 @@ export default async function Page({params,searchParams}:{searchParams?:Promise<
   }
   redirect('/services/'+canonical+(report.size?'?'+report:''));
  }
- const slug=recordSlug(path);if(findCardGuide(slug))redirect('/cards/'+slug);return <>{slug==='digital-farmer-card-prepilot'&&<aside className="wrap notice"><p>এটি পুরোনো প্রি-পাইলটের রেকর্ড। সেপ্টেম্বর ২০২৬-এর গাইডলাইনের উৎসসহ নতুন নির্দেশিকা দেখুন। This is a historical pre-pilot record. <a href="/cards/krishok-card">কৃষক কার্ডের নতুন গাইড / Current Farmers Card guide</a></p></aside>}<ServiceDetail slug={slug}/></>}
+ const slug=recordSlug(path);if(findCardGuide(slug))redirect('/cards/'+slug);return <>{slug==='digital-farmer-card-prepilot'&&<aside className="wrap notice"><p>এটি পুরোনো প্রথম ধাপের রেকর্ড। সেপ্টেম্বর ২০২৬-এর গাইডলাইনের উৎসসহ নতুন নির্দেশিকা দেখুন। This is a historical first-phase record. <a href="/cards/krishok-card">কৃষক কার্ডের নতুন গাইড / Current Farmers Card guide</a></p></aside>}<ServiceDetail slug={slug}/></>}
 
 export function generateStaticParams(){return [...data.services.filter(s=>publicSlug(s.slug)!==s.slug).map(s=>({slug:publicSlug(s.slug)})),...cardGuides.map(g=>({slug:g.slug})),...data.services.map(item=>({slug:item.slug})),...Object.keys(data.aliases||{}).map(slug=>({slug}))];}
