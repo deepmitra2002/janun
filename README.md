@@ -3,7 +3,7 @@
 
 # জানুন · Janun
 
-**Your AI Guide to Every Government Service**
+**A Bangla-first guide to 270 services across 13 categories**
 
 সরকারি সেবার ফি, সময় আর কাগজপত্র জেনে নিন ঘরে বসেই।
 
@@ -16,6 +16,8 @@
 </div>
 
 Janun helps people in Bangladesh **plan a visit to a public office**. Search in Bangla, English or Banglish, check the published fee and take a list of the documents you still need.
+
+জানুন দিয়ে বাংলা, ইংরেজি বা বাংলিশে সেবা খুঁজুন। অফিসে যাওয়ার আগে সরকারি উৎস থেকে ফি ও প্রয়োজনীয় কাগজপত্র মিলিয়ে নিন। আসল খরচে এলাকার মানুষের দেওয়া তথ্য আর কাল্পনিক উদাহরণ আলাদা করে দেখানো হয়।
 
 ### Desktop tour · Demo Guide
 
@@ -111,6 +113,8 @@ flowchart TD
 
 ### What AI does
 
+**Live status on 14 December 2026** · The demo reported no configured model provider. Rule-based answers and catalogue search remain available. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
+
 **Ask** handles some questions, including supported passport fee queries, with explicit rules. For other questions the [server](src/server/generation.ts) selects relevant catalogue evidence. A configured provider receives the question and selected evidence, then returns a structured answer with citation IDs. Janun checks those IDs before attaching links. With insufficient evidence it can ask for clarification. Catalogue search remains available without a provider.
 
 **Verify** compares claims with service information. Citation checks cannot guarantee every sentence is correct. A model cannot approve eligibility, moderate reports or change official fees. Avoid entering personal details in questions.
@@ -191,7 +195,9 @@ The public flags have build-time values in [next.config.ts](next.config.ts). Nev
 | [worker](worker) and [vite.config.ts](vite.config.ts) | Worker entry point and runtime bindings |
 | [db](db) and [drizzle](drizzle) | Schema and migrations |
 | [public](public) and [backend/data](backend/data) | Assets, evidence, service records and research inputs |
-| [backend](backend) | Earlier FastAPI implementation retained separately |
+| [backend](backend) | Legacy FastAPI implementation retained for reference. The Worker still reads catalogue inputs from this folder. |
+| [.openai](.openai) | Hosting project metadata and the D1 binding name |
+| [vendor](vendor) | Bundled shadcn Tailwind stylesheet and its license |
 | [scripts](scripts), [tests](tests) and [docs](docs) | Build tools, checks, walkthroughs and technical notes |
 
 ## Testing and deployment
@@ -208,6 +214,8 @@ The public flags have build-time values in [next.config.ts](next.config.ts). Nev
 
 For Workers deployment, replace the local placeholder database ID in a target-specific configuration, bind `DB`, apply migrations and configure secrets. Review the [deployment procedure](docs/ARCHITECTURE.md#deployment) before releasing.
 
+**Docker is experimental.** The [Dockerfile](Dockerfile) expects Next.js standalone output under `.next`, while the current build emits a Worker in `dist/server`. Use the [Wrangler preview](#run-locally) for judging.
+
 ## Limitations and roadmap
 
 | Current limitation | Proposed next step |
@@ -217,26 +225,32 @@ For Workers deployment, replace the local placeholder database ID in a target-sp
 | Rules and admission dates change. | Prioritize older records for review and flag conflicting sources. |
 | Provider tests cannot establish real-world answer accuracy. | Compare answers against dated publisher material across languages. |
 
+After the final, review duplicate OCR WebAssembly variants and evaluate Git LFS or external hosting for evidence PDFs. Preserve the indexed file hashes and offline access when comparing options.
+
 ## Competition and team
 
 **International AI Builder Congress (AIBC) 2026 finalist** · CivicSphere · Citizen First  
 **The Fantastic Five** · “#1 or Nothing”  
 Final on 26 December 2026 at Daffodil International University, Ashulia Campus, Dhaka.
 
-| Member | Roles | Participation |
+### Team contributions
+
+The team supplied these areas of responsibility. They describe collaborative work rather than individual commit or file ownership.
+
+| Member | Contribution areas | Participation |
 |---|---|---|
-| Sachin Sarker | Team Lead, AI/ML Engineer, Full-Stack Developer | In person |
-| An Nafiew Islam | Domain Expert, Product/UX Designer | In person |
-| Md. Marzan Sami | Product/UX Designer, Domain Expert | In person |
-| Tammam Ibn Aman | Full-Stack Developer, AI/ML Engineer | In person |
-| Deep Mitra | Full-Stack Developer, AI/ML Engineer | In person |
-| Samin Sadman Matin | Domain Expert, Full-Stack Developer | Online · NRB |
+| Sachin Sarker | Team leadership, AI/ML and full-stack engineering | In person |
+| An Nafiew Islam | Domain research and product experience design | In person |
+| Md. Marzan Sami | Product and UX design, domain research | In person |
+| Tammam Ibn Aman | Full-stack development and AI/ML engineering | In person |
+| Deep Mitra | Full-stack development and AI/ML engineering | In person |
+| Samin Sadman Matin | Domain research and full-stack development | Online · NRB |
 
 **Mentor** · Amanur Rahman Khan, Lead Product Manager, Riseup Labs.
 
 ## Documentation
 
-[Five-minute walkthrough](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Architecture and APIs](docs/ARCHITECTURE.md) · [Data sheet](docs/DATA_SHEET.md) · [Reality Check](docs/REALITY_CHECK.md) · [Original v33 README](README-v33.md)
+[Five-minute walkthrough](docs/DEMO_GUIDE.md) · [Screenshots](docs/SCREENSHOTS.md) · [Architecture and APIs](docs/ARCHITECTURE.md) · [Data sheet](docs/DATA_SHEET.md) · [Reality Check](docs/REALITY_CHECK.md) · [Archived v33 README](README-v33.md)
 
 ## Contributing and license
 
@@ -244,4 +258,4 @@ Final on 26 December 2026 at Daffodil International University, Ashulia Campus, 
 
 Thank you to the public agencies, universities and programme administrators who publish the source material. Inclusion does not imply endorsement.
 
-No project license is specified. The team has yet to confirm one. Third-party software and published documents retain their respective rights.
+Janun’s original code is available under the [MIT License](LICENSE), copyright © 2026 The Fantastic Five / Janun team. Government documents, publisher data and third-party materials are excluded from this grant and retain their respective owners’ rights.
