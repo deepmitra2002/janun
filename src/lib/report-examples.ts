@@ -1,7 +1,7 @@
 import personas from './personas.json';
 export const disclosure=['ডেমো তথ্য · উদাহরণমাত্র, আসল প্রতিবেদন নয়','Demo dataset — illustrative experiences, not real reports'];
 export const offices:Record<string,string[]>={registrar:['নিবন্ধকের কার্যালয়','Registrar’s office'],passport:['পাসপোর্ট অফিস','Passport office'],land:['ভূমি অফিস','Land office'],election:['নির্বাচন অফিস','Election office'],social:['সমাজসেবা অফিস','Social services office'],other:['অন্য অফিস','Other office'],online:['অনলাইন','Online'],centre:['ডিজিটাল সেন্টার','Digital centre']};
-export const costLabels=[['ফি','Fee'],['যাতায়াত','Travel'],['কাগজপত্র','Paperwork'],['সহায়তা','Assistance']];
+export const costLabels=[['ফি','Fee'],['যাতায়াত','Travel'],['কাগজপত্র','Paperwork'],['সহায়তা','Assistance'],['দালাল/মধ্যস্থতাকারী','Broker/intermediary']];
 export const label=['ডেমো উদাহরণ - কাল্পনিক, আসল হিসাবে ধরা হয়নি','Demo example - fictional, excluded from real counts'];
 export const prefix='DEMO - not real reports';
 export const verdictText=(text:string,demo:boolean)=>demo?'Demo example: '+prefix+'\n'+text:text;
@@ -23,7 +23,7 @@ const cell=(service:string,area:string)=>sets.find(s=>s.service===service&&s.are
 export const forCell=(service:string,area:string)=>cell(service,area)?.rows||[];
 export const queued=(service:string,area:string)=>cell(service,area)?.queue||[];
 export const visible=sets[0].rows,queue=sets[0].queue;
-export function median(key:'days'|'amount',rows=visible){
+export function median(key:'days'|'amount',rows:{amount:number;days:number}[]=visible){
  const a=rows.map(r=>r[key]).sort((a,b)=>a-b);
  return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2
 }

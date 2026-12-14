@@ -1,15 +1,24 @@
-import {documentKeys,offices} from '@/lib/report-examples';
-import {applyFilledReview} from '@/lib/filled-review';
-import {withResearch} from '@/lib/review-additions';
+import {
+  publicVisit,
+  comparison,
+  flag,
+  mismatch,
+  validMonth,
+  namePattern,
+  storyPattern,
+} from "@/lib/report-policy";
+import { documentKeys, offices } from "@/lib/report-examples";
+import { applyFilledReview } from "@/lib/filled-review";
+import { withResearch } from "@/lib/review-additions";
 import { env } from "cloudflare:workers";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db-proxy";
 import { experiences as table } from "../../../../db/schema";
 import { portalLink } from "@/lib/guide-links";
 import { baseline } from "@/server/catalogue";
 import { serviceEvidence } from "@/lib/evidence";
-import { areas, cases, monthNow, summarize, groups } from "@/lib/reality";
+import { areas, cases, summarize, groups } from "@/lib/reality";
 
 import { sourceAdminAllowed } from "@/lib/source-admin";
 export const dynamic = "force-dynamic";
@@ -20,8 +29,9 @@ const fail = (status: number, detail = "Invalid report.") =>
 const owner = (r: Request) =>
   sourceAdminAllowed(r, env.JANUN_SOURCE_ADMIN_EMAIL);
 function official(service: string) {
-  const original = (slug:string) => baseline.services.find((s) => s.slug === slug)!;
-  const get = (slug:string) => applyFilledReview(withResearch(original(slug)));
+  const original = (slug: string) =>
+    baseline.services.find((s) => s.slug === slug)!;
+  const get = (slug: string) => applyFilledReview(withResearch(original(slug)));
   const slug = groups[service as keyof typeof groups]?.[0] || service;
   const s = get(slug);
   const birthFields: Record<string, string> = {
@@ -39,7 +49,7 @@ function official(service: string) {
         : s;
   let fee: number | null = null,
     time = s.processing_time;
-  const schedule=original(slug).fees;
+  const schedule = original(slug).fees;
   if (birthFields[service] && schedule) {
     const amount = JSON.parse(schedule)[birthFields[service]];
     if (typeof amount === "number") fee = amount;
@@ -60,19 +70,63 @@ function official(service: string) {
     if (match) fee = Math.round((+match[1] * (100 + Number(match[2]))) / 100);
   }
   return {
-    fee:service==='e-mutation-application'?1170:service==='team-deep-hsf-001'?0:fee,
-    time:record.processing_time&&birthFields[service]?record.processing_time:time,
+    fee:
+      service === "e-mutation-application"
+        ? 1170
+        : service === "team-deep-hsf-001"
+          ? 0
+          : fee,
+    time:
+      record.processing_time && birthFields[service]
+        ? record.processing_time
+        : time,
     docs: record.documents,
     slug,
-    url: service==="passport"?serviceEvidence(slug).fee_source.url:service==="e-mutation-application"?"https://lsg-portal.land.gov.bd/vumisheba-fee":service==="correction"?"https://services.nidw.gov.bd/nid-pub/fees":portalLink(s.official_url),
+    url:
+      service === "passport"
+        ? serviceEvidence(slug).fee_source.url
+        : service === "e-mutation-application"
+          ? "https://lsg-portal.land.gov.bd/vumisheba-fee"
+          : service === "correction"
+            ? "https://services.nidw.gov.bd/nid-pub/fees"
+            : portalLink(s.official_url),
     detail: slug === service ? s.fees : null,
   };
 }
 export type Info = ReturnType<typeof official>;
+// One-time moderation of the owner's explicitly identified audit fixture.
+// Match its immutable timestamp, complete notes and pending state. No request
+// parameter can select a record or change the moderation decision.
+let auditChecked = false;
+async function retireAuditFixture() {
+  if (auditChecked) return;
+  const audit = and(
+    eq(table.createdAt, "2026-12-14T08:33:47.384Z"),
+    eq(table.service, "birth"),
+    eq(table.area, "savar"),
+    eq(table.status, "pending"),
+    eq(
+      table.other,
+      '{"office":"registrar","story":"TEST audit check - please reject, not a real visit.","cost":[50,0,0,0],"consent":true,"other":""}',
+    ),
+  );
+  const match = await getDb().select({ id: table.id }).from(table).where(audit);
+  if (match.length === 1)
+    await getDb()
+      .update(table)
+      .set({ status: "hidden" })
+      .where(and(eq(table.id, match[0].id), audit));
+  auditChecked = true;
+}
 async function summary(service: string, area: string) {
   const info = official(service);
   const rows = await getDb()
     .select({
+      month: table.month,
+      service: table.service,
+      area: table.area,
+      outcome: table.outcome,
+      other: table.other,
       amount: table.amount,
       days: table.days,
       documents: table.documents,
@@ -92,6 +146,18 @@ async function summary(service: string, area: string) {
   return {
     info,
     real: summarize(rows, info.fee),
+    reports: rows
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .flatMap((row) => {
+        try {
+          const p = JSON.parse(row.other);
+          if (p?.publicConsent === true && p.consent === true)
+            return [publicVisit(row, p)];
+        } catch {
+          /* Old notes were private and may be plain text. */
+        }
+        return [];
+      }),
     demo: null,
   };
 }
@@ -103,18 +169,32 @@ export async function GET(r: Request) {
     service = q.get("service") || "",
     area = q.get("area") || "";
   try {
+    if (q.has("receipt")) {
+      const id = q.get("receipt")!;
+      if (!z.string().uuid().safeParse(id).success) return fail(400);
+      const [item] = await getDb()
+        .select({ status: table.status })
+        .from(table)
+        .where(and(eq(table.id, id), eq(table.isDemo, false)));
+      return item ? reply({ status: item.status }) : fail(404);
+    }
     if (q.has("review")) {
       if (!owner(r)) return fail(403, "Owner access required.");
       return reply(
         await getDb()
           .select()
           .from(table)
-          .orderBy(desc(table.createdAt))
+          .orderBy(
+            sql`case when ${table.status}='pending' then 0 else 1 end`,
+            sql`case when json_valid(${table.other}) then case json_extract(${table.other},'$.risk') when 'red' then 0 when 'amber' then 1 else 2 end else 2 end`,
+            desc(table.createdAt),
+          )
           .limit(50)
           .offset(Math.max(0, Number(q.get("page")) || 0) * 50),
       );
     }
     if (!allowed(service) || !areas.some((a) => a === area)) return fail(400);
+    if (service === "birth" && area === "savar") await retireAuditFixture();
     return reply(await summary(service, area));
   } catch {
     return fail(503, "Reports unavailable.");
@@ -127,15 +207,16 @@ const submission = z
     amount: z.number().int().min(0).max(1000000),
     days: z.number().int().min(0).max(3650),
     outcome: z.enum(["completed", "in-progress", "incomplete"]),
-    month: z
-      .string()
-      .regex(/^20\d\d-(0[1-9]|1[012])$/)
-      .refine((m) => m <= monthNow()),
+    month: z.string().refine(validMonth),
+    anonymous: z.boolean(),
+    displayName: z.string().trim().max(60),
+    publicConsent: z.literal(true),
+    confirmed: z.boolean().default(false),
     documents: z.array(z.string()).max(80),
-    consent:z.literal(true),
-    office:z.string().refine(v=>Object.hasOwn(offices,v)),
-    story:z.string().trim().max(240).regex(/^[\p{L}\p{M} .,!?।’'-]*$/u).default(''),
-    cost:z.array(z.number().int().min(0).max(1000000)).length(4).optional(),
+    consent: z.literal(true),
+    office: z.string().refine((v) => Object.hasOwn(offices, v)),
+    story: z.string().trim().max(240).regex(storyPattern).default(""),
+    cost: z.array(z.number().int().min(0).max(1000000)).length(5).optional(),
     other: z
       .string()
       .trim()
@@ -183,20 +264,57 @@ export async function POST(r: Request) {
       ...info.docs.map((_, i) => String(i)),
     ];
     if (
-      (data.cost&&data.cost.reduce((a,b)=>a+b,0)!==data.amount)||
+      (!data.anonymous && !namePattern.test(data.displayName)) ||
       data.documents.some((d) => !valid.includes(d)) ||
       (data.other && !data.documents.includes("other"))
     )
       return fail(400);
-    data.documents=[...new Set(data.documents)];
+    data.documents = [...new Set(data.documents)];
     // Keep the existing private reviewer notes column compatible with earlier plain text.
-    const {office,story,cost,consent,other,...report}=data;
-    const notes=JSON.stringify({office,story,cost,consent,other});
+    const {
+      office,
+      story,
+      cost,
+      consent,
+      other,
+      anonymous,
+      displayName,
+      publicConsent,
+      confirmed,
+      ...report
+    } = data;
+    const { real } = await summary(data.service, data.area);
+    const reference = comparison(
+      data.service,
+      data.area,
+      real.stats?.amount.median,
+    );
+    const risk = flag(data.amount, cost, info.fee, reference.mid);
+    if (!confirmed && (risk !== "normal" || mismatch(data.amount, cost)))
+      return reply({ reference }, 409);
+    const notes = JSON.stringify({
+      office,
+      story,
+      cost,
+      consent,
+      other,
+      anonymous,
+      publicConsent,
+      displayName: anonymous ? "" : displayName,
+      risk,
+      mismatch: mismatch(data.amount, cost),
+    });
     const id = crypto.randomUUID();
     await getDb()
       .insert(table)
-      .values({ ...report, other:notes, status:'pending', id, createdAt: new Date().toISOString() });
-    return reply({ id,status:'pending' }, 201);
+      .values({
+        ...report,
+        other: notes,
+        status: "pending",
+        id,
+        createdAt: new Date().toISOString(),
+      });
+    return reply({ id, status: "pending" }, 201);
   } catch {
     return fail(503, "Could not save report.");
   }

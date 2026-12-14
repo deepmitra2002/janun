@@ -3,7 +3,7 @@ import {useContext} from 'react';
 import Link from './native-link';
 import {DemoMode} from './report-demos';
 import {rcName,tagline,special,samplePath,rcPath} from '@/lib/special';
-import {forCell,median} from '@/lib/report-examples';
+import {useVisits} from './report-store';import {median} from '@/lib/report-examples';
 import {ChartNoAxesColumn} from 'lucide-react';
 
 export function RealityFeature({bn}:{bn:boolean}){
@@ -32,7 +32,7 @@ export function ScenarioGuide({bn,run}:{bn:boolean,run:(x:string[])=>void}){
 export function MiniComparison({bn,task}:{bn:boolean,task:string}){
  const demo=useContext(DemoMode);
  const place=task==='birth'||task==='e-mutation-application'?'savar':'dhaka-city';
- const rows=forCell(task,place);
+ const rows=useVisits(task,place).current;
  const t=(b:string,e:string)=>bn?b:e,n=(v:number)=>v.toLocaleString(bn?'bn-BD':'en-GB');
  return <span>{demo&&rows.length>0?<>{place==='savar'?t('সাভার','Savar'):t('ঢাকা শহর','Dhaka city')} · {t('ডেমো অভিজ্ঞতা','Demo experiences')} {n(rows.length)} · {t('মধ্যক','Median')} ৳{n(median('amount',rows))} · {n(median('days',rows))} {t('দিন','days')}</>:t('এলাকা বেছে ফি, মোট খরচ ও সময় তুলনা করুন। অন্তত ৫টি অনুমোদিত প্রতিবেদন প্রয়োজন।','Compare the fee, cost and wait by area. Five approved reports required.')}</span>
 }

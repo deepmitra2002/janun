@@ -55,9 +55,11 @@ export type Entry = {
   isDemo: boolean;
   is_demo?: boolean;
   status?: string;
+  month?:string;
 };
 export function summarize(rows: Entry[], fee: number | null, now = Date.now()) {
-  rows=rows.filter(row=>!row.isDemo&&!row.is_demo&&(!row.status||row.status==="visible"));
+  const current=new Date(now+21600000).toISOString().slice(0,7);
+  rows=rows.filter(row=>(!row.month||row.month<=current)&&!row.isDemo&&!row.is_demo&&(!row.status||row.status==="visible"));
   const recent = rows.filter(
     (r) => Date.parse(r.createdAt) >= now - 90 * 86400000,
   );

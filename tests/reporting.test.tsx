@@ -74,8 +74,8 @@ it('never sends a preview, even on implicit submit',async()=>{
  const fetcher=vi.fn(async()=>({ok:true,json:async()=>reportSample}));vi.stubGlobal('fetch',fetcher);
  const view=render(<DemoMode.Provider value><Reality slug={passportId} name="Passport"/></DemoMode.Provider>);
  const submit=await view.findByText('Submit report') as HTMLButtonElement;
- expect(submit.disabled).toBe(true);fireEvent.submit(submit.form!);expect(fetcher).toHaveBeenCalledTimes(1);
- expect(view.container.querySelector('input[type=month]')?.getAttribute('value')).toMatch(/^2026-/);
+ expect(submit.disabled).toBe(false);fireEvent.submit(submit.form!);expect(fetcher).toHaveBeenCalledTimes(1);
+ expect(view.container.querySelector(".rc-month button[aria-pressed=true]")).toBeTruthy();
 });
 it('provides the same service and area on the QR card, copy and print and clears the demo on exit',async()=>{
  history.replaceState({},'','/experience?service=passport&area=dhaka-city&action=card');

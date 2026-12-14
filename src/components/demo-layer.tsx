@@ -1,6 +1,7 @@
 'use client';
+const navigationTime=()=>performance.now();
 import {ScenarioGuide} from './reality-feature';
-import {forCell,median,claims} from '@/lib/report-examples';
+import {useVisits,saveDemo} from './report-store';import {median,claims} from '@/lib/report-examples';
 import {samplePath,rcName,tagline,special} from '@/lib/special';
 import {diuId} from '@/lib/diu';
 import {useState,useEffect,useRef,type ReactNode} from 'react';
@@ -33,7 +34,7 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  const {answer,supported,falseFee,archive}=demoAnswers(bn),source=answer?.sources[0],selected=core[picked],card=cardGuides.find(g=>'/cards/'+g.slug===selected?.[2]);
  const session=t('এই সেশন','This session'),wait=t('তথ্য আসছে…','Loading…'),missing=t('তথ্য পাওয়া যায়নি','Unavailable');
  const sample=results?.items[0],fee=answer?.answer.split('\n')[0],date=displayDate(source?.checked_at,bn);
- const canonical=forCell('birth','savar'),activeRows=cell?forCell(cell.service,cell.area):[];
+ const canonical=useVisits('birth','savar').current,activeRows=useVisits(cell?.service||'',cell?.area||'').current;
  const sampleSummary=(rows:typeof canonical)=>t('ডেমো অভিজ্ঞতা ','Demo experiences ')+n(rows.length)+t(' · মধ্যক ৳',' · median ৳')+n(median('amount',rows))+' · '+n(median('days',rows))+t(' দিন',' days');
  const countLabel=real==null?(fault?missing:wait):t('আসল n=','Real n=')+n(real)+' · '+(real<5?t('পর্যাপ্ত তথ্য নেই','Insufficient data'):t('নাগরিক প্রতিবেদন','Citizen reports'));
  const badges=[results?n(results.total)+t('টি ফল',' results')+(sample?.slug===birthId?t(' · জন্ম সংশোধন',' · Birth correction'):''):fault?missing:wait,
@@ -67,7 +68,7 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  },[refresh]);
  useEffect(()=>{let live=true;detail(undefined);if(selected&&!card)api<Detail>('/services/'+[passportId,'',birthId,'team-sami-janun-id-002'][picked]).then(r=>live&&detail(r)).catch(()=>live&&fail(true));return()=>{live=false}},[picked,refresh]);
  useEffect(()=>{const d=dialog.current;if(!d)return;if(sheet&&compact){d.showModal();d.scrollTop=0;return()=>d.close()}},[sheet,compact]);
- function resetDemo(){if(compact)sessionStorage.setItem('jr-reset','1');else notice(true);go('/')}
+ function resetDemo(){saveDemo();if(compact)sessionStorage.setItem('jr-reset','1');else notice(true);go('/')}
  function go(href:string,a=-1,p=-1,x:string[]=[]){
   if(href!=='/')notice(false);setFeature(x);setCell(undefined);setAction(a);pick(p);setTab(0);
   show('');mark('');answers([]);time(undefined);
@@ -76,13 +77,11 @@ export function DemoLayer({bn,change,display,path,children}:Props){
   try{if(a<0&&p<0&&!x.length)sessionStorage.removeItem(demoKey);else sessionStorage.setItem(demoKey,JSON.stringify([a,p,x]))}catch{}
   setAction(a);pick(p);if(!compact)frame.current?.parentElement?.nextElementSibling?.scrollTo?.({top:0});setTab(a===4?1:a===5?2:0);
   if(compact){location.assign(href);return}
-  // This timestamp is taken only on navigation, inside a user event handler.
-  // eslint-disable-next-line react-hooks/purity
-  timer.current=performance.now();loading(true);setUrl(target(href));bump(x=>x+1);
+  timer.current=navigationTime();loading(true);setUrl(target(href));bump(x=>x+1);
  }
  function loaded(){
   const win=frame.current?.contentWindow;loading(false);
-  if(timer.current){time(Math.round(performance.now()-timer.current));timer.current=0}
+  if(timer.current){time(Math.round(navigationTime()-timer.current));timer.current=0}
   try{if(win){routeTo(win.location.pathname);if(!/^\/(experience|services\/)/.test(win.location.pathname))setCell(undefined)}}catch{}
  }
  const btn=(label:string,href:string)=><button key={href} onClick={()=>go(href,-1,selected&&href.startsWith(selected[2]+'#')?picked:-1)}>{label}<ArrowUpRight size={15}/></button>;

@@ -59,7 +59,7 @@ it("validates anonymous submissions and restricts review", async () => {
     service: "birth",
     area: "savar",
     amount: 50,
-    days: 9, office:"registrar",consent:true,
+    days: 9, anonymous:true,displayName:"",publicConsent:true,office:"registrar",consent:true,
     documents: ["NID", "SSC"],
     month: monthNow(),
     other: "",
