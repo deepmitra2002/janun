@@ -1,6 +1,6 @@
 # Five-minute judging route
 
-[Launch Janun](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Screenshot reference](SCREENSHOTS.md)
+[Launch Janun](https://janun-citizen.janun.workers.dev/) · [Screenshot reference](SCREENSHOTS.md)
 
 Use a wide desktop window with the mobile preview for the guide, phone and Under the Hood panels together. On a narrow screen open Demo Guide from the top bar. Use the language toggle for English.
 

@@ -2,7 +2,7 @@
 
 ## v33-final · AIBC 2026
 
-[Open Janun](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute walkthrough](docs/DEMO_GUIDE.md) · [AI evidence](docs/AI_SYSTEM.md)
+[Open Janun](https://janun-citizen.janun.workers.dev/) · [Five-minute walkthrough](docs/DEMO_GUIDE.md) · [AI evidence](docs/AI_SYSTEM.md)
 
 ![Janun Demo Guide, phone preview and evidence panel](docs/screenshots/demo-guide-en.webp)
 

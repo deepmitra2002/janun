@@ -4,7 +4,7 @@
 
 ## Live status · 14 December 2026
 
-The public [AI status endpoint](https://janun-reality-check.dncorleone1211.chatgpt.site/api/ai/status) returned `configured: false` and `provider: null`. The [backend status](https://janun-reality-check.dncorleone1211.chatgpt.site/api/backend-status) also reported `generationConfigured: false`. No active model was identified. This snapshot can change. A fluent demo answer alone does not establish that a model ran.
+Check the [AI status endpoint](https://janun-citizen.janun.workers.dev/api/ai/status) and [backend status](https://janun-citizen.janun.workers.dev/api/backend-status) for the current deployment. The previous deployment reported `configured: false`, `provider: null` and `generationConfigured: false` on 14 December 2026. A fluent demo answer alone does not establish that a model ran.
 
 ## Ask
 

@@ -12,7 +12,7 @@
 <img src="docs/badges/domain.svg" alt="Domain — CivicSphere">
 <img src="docs/badges/challenge.svg" alt="Challenge — Citizen First">
 
-[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](docs/DEMO_GUIDE.md) · [Screenshots](#inside-janun) · [Local setup](#run-locally) · [Documentation](#documentation)
+[**Open Janun**](https://janun-citizen.janun.workers.dev/) · [Five-minute demo](docs/DEMO_GUIDE.md) · [Screenshots](#inside-janun) · [Local setup](#run-locally) · [Documentation](#documentation)
 
 </div>
 
@@ -54,11 +54,11 @@ With Janun he can match the fee to his passport and delivery option, open the pu
 
 ## Try a passport journey
 
-1. Open [Janun](https://janun-reality-check.dncorleone1211.chatgpt.site/). Select **Passport** in [Core Six](https://janun-reality-check.dncorleone1211.chatgpt.site/services?collection=core-six) or search for `পাসপোর্ট`.
+1. Open [Janun](https://janun-citizen.janun.workers.dev/). Select **Passport** in [Core Six](https://janun-citizen.janun.workers.dev/services?collection=core-six) or search for `পাসপোর্ট`.
 2. In **Ask**, type `passport korte koto taka lagbe?` Check the page count, validity and delivery option before using an amount.
 3. In **Verify**, compare the claim with the fee schedule. Follow the source link to check its date and scope.
 4. Open **My preparation → Checklist**. Answer **Yes**, **No** or **Unsure**. Review anything missing before you travel.
-5. Open [Reality Check for Savar](https://janun-reality-check.dncorleone1211.chatgpt.site/experience?service=passport&area=savar). Check the real count, then open **Janun Card** to print or share the guide by QR.
+5. Open [Reality Check for Savar](https://janun-citizen.janun.workers.dev/experience?service=passport&area=savar). Check the real count, then open **Janun Card** to print or share the guide by QR.
 
 For a second example, search `namjari` or `নামজারি` to find land mutation guidance. The [judging walkthrough](docs/DEMO_GUIDE.md) includes expected results and a report preview that requires no submission.
 
@@ -116,7 +116,7 @@ flowchart TD
 
 **14 December update** · Ask matches Bangla, Banglish and English passport questions to the domestic schedule. Select a language to override automatic matching. The mobile service directory has category arrows. Demo reports stay in the current tab. Janun Card and preparation checklists offer a QR print preview.
 
-**Live status on 14 December 2026** · The demo reported no configured model provider. Rule-based answers and catalogue search remain available. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
+**Live status on 14 December 2026** · The previous deployment reported no configured model provider. Rule-based answers and catalogue search remain available. [See how evidence is selected, citations are checked and eight examples were evaluated](docs/AI_SYSTEM.md).
 
 **Ask** handles some questions, including supported passport fee queries, with explicit rules. For other questions the [server](src/server/generation.ts) selects relevant catalogue evidence. A configured provider receives the question and selected evidence, then returns a structured answer with citation IDs. Janun checks those IDs before attaching links. With insufficient evidence it can ask for clarification. Catalogue search remains available without a provider.
 

@@ -9,7 +9,7 @@
 <img src="../../docs/badges/domain.svg" alt="CivicSphere">
 <img src="../../docs/badges/challenge.svg" alt="Citizen First">
 
-[**Open Janun**](https://janun-reality-check.dncorleone1211.chatgpt.site/) · [Five-minute demo](../../docs/DEMO_GUIDE.md) · [Screenshots](../../docs/SCREENSHOTS.md) · [Data sheet](../../docs/DATA_SHEET.md) · [GitHub](https://github.com/deepmitra2002/janun)
+[**Open Janun**](https://janun-citizen.janun.workers.dev/) · [Five-minute demo](../../docs/DEMO_GUIDE.md) · [Screenshots](../../docs/SCREENSHOTS.md) · [Data sheet](../../docs/DATA_SHEET.md) · [GitHub](https://github.com/deepmitra2002/janun)
 
 **26 December 2026** · Daffodil International University, Ashulia Campus, Dhaka
 </div>
@@ -35,7 +35,7 @@ Type **নামজারি**, **namjari** or **mutation**. Open a guide, check
 | Tool | Try it |
 |---|---|
 | Search and service guides | Search in Bangla, English or Banglish. Check fees, timing, eligibility, documents, steps, office guidance and dated links where available. |
-| [Core Six](https://janun-reality-check.dncorleone1211.chatgpt.site/services?collection=core-six) | Explore passport, birth registration, NID, Family Card, Krishok Card and TCB. |
+| [Core Six](https://janun-citizen.janun.workers.dev/services?collection=core-six) | Explore passport, birth registration, NID, Family Card, Krishok Card and TCB. |
 | Ask and Verify | Ask `passport fee koto`. Compare a specific claim with the applicable fee tier and its source. |
 | Readiness | Answer Yes, No or Unsure. Review missing and unresolved requirements before travelling. |
 | Reality Check and Janun Card | Compare a service and area, preview the report form, then print a summary with a QR link. |
@@ -49,7 +49,7 @@ Type **নামজারি**, **namjari** or **mutation**. Open a guide, check
 
 Imagine Rahim planning a passport visit in Savar. He wants to know both the official charge and how much money he should carry. The official fee depends on the passport option. A visitor's total can also include travel, paperwork and assistance. A difference alone cannot establish overcharging.
 
-In [Reality Check](https://janun-reality-check.dncorleone1211.chatgpt.site/experience?service=passport&area=savar), compare the published fee, time and documents with available local reports. The short anonymous form is designed for about 30 seconds. This is a design target. It asks for the outcome, spending, elapsed days and documents requested. Leave names, numbers and identity details out.
+In [Reality Check](https://janun-citizen.janun.workers.dev/experience?service=passport&area=savar), compare the published fee, time and documents with available local reports. The short anonymous form is designed for about 30 seconds. This is a design target. It asks for the outcome, spending, elapsed days and documents requested. Leave names, numbers and identity details out.
 
 Reviewers decide which reports may count. **Five visible, non-demo reports** are required for medians. Janun checks the last 90 days first, then all available history when needed. The **175 fictional experiences** illustrate the interface and never contribute to real statistics. [Read the method and safeguards](../../docs/REALITY_CHECK.md).
 
