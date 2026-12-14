@@ -6,7 +6,7 @@ import {useLanguage} from "@/components/shell";
 import {MapPin,Files,LifeBuoy,Info,ChevronRight} from "lucide-react";
 const groups=[
  ["Office and cards","অফিস ও কার্ড",[
- ["/local-help","Local offices","আমার এলাকার অফিস","Savar pilot for three programmes","সাভারের তিনটি কর্মসূচির ঠিকানা দেখুন"],
+ ["/local-help","Local offices","আমার এলাকার অফিস","Three programmes in Savar","সাভারের তিনটি কর্মসূচির ঠিকানা দেখুন"],
  ["/cards","Family, Farmer and TCB cards","ফ্যামিলি, কৃষক ও টিসিবি কার্ড","Compare the three programmes","কার জন্য কোন কার্ড জানুন"]]],
  ["Check information","তথ্য যাচাই",[
  ["/verify","Check a claim","তথ্য মিলিয়ে দেখুন","Type a claim or upload a file","লিখে বা ফাইল দিয়ে যাচাই করুন"],
@@ -16,7 +16,7 @@ const groups=[
  ["Help","সাহায্য",[
  ["/recover","Application problems","আবেদনের সমস্যা","Find your next step","আবেদন আটকে গেলে করণীয় জানুন"],
  ["/contact","Report an error","ভুল তথ্য জানান","Suggest a correction","যে তথ্য বদলানো দরকার তা জানান"],
- ["#help","Helplines","জরুরি নম্বর","Emergency, citizen and land services","জরুরি, সরকারি ও ভূমি সেবায় কল করুন"]]],
+ ["/helplines","Helplines","জরুরি নম্বর","Emergency, citizen and land services","জরুরি, সরকারি ও ভূমি সেবায় কল করুন"]]],
  ["About Janun","জানুন সম্পর্কে",[
  ["/about","How it works","কীভাবে কাজ করে","Learn about our guides","সেবা নির্দেশিকা সম্পর্কে জানুন"],
  ["/disclaimer","Limitations","সীমাবদ্ধতা","See what to confirm","কোন তথ্য অফিসে যাচাই করবেন"],

@@ -35,7 +35,7 @@ it('maps all catalogue URLs reversibly without exposing team IDs',()=>{
 it('explains the scope of the regular fee and cites its dated source',()=>{
  const s=data.services.find(x=>x.slug===passport)!;
  const answer=compareClaim('ই-পাসপোর্টের সাধারণ ফি ৪,০২৫ টাকা।',s,true,false);
- expect(answer.status).toBe('supported');
+ expect(answer.status).toBe('partial');
  expect(answer.explanation).toMatch(/৪৮.*৫.*৪,০২৫/);
  expect(answer.evidence[0].checked_at).toBeTruthy();
  expect(compareClaim(answer.claim,data.services.find(x=>x.slug===birth)!,true,false).status).toBe('insufficient');

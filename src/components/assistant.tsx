@@ -1,5 +1,8 @@
 'use client';
 import {collectionPath} from '@/lib/journeys';
+import {birthSource} from '@/lib/fee-check';
+import {median} from '@/lib/report-examples';
+import {useVisits} from './report-store';
 import {featureAnswer,rcName} from '@/lib/special';
 import {passportAnswer} from '@/lib/passport-fee';
 import {useEffect,useRef,useState} from 'react';
@@ -22,7 +25,14 @@ export function Assistant(){const {bn}=useLanguage();const t=(en:string,b:string
  if(window.matchMedia?.('(max-width:760px)').matches){
   area.querySelectorAll('.exchange')[messages.length-1]?.scrollIntoView?.({block:'start'});
  }else area.scrollTop=messages.length===1?0:area.scrollHeight;},[messages,busy]);
- async function submit(question=q){if(question.trim().length<2||busy)return;setBusy(true);setQ('');setMessages(m=>[...m,{question}]);try{let response=featureAnswer(question,language==='auto'?(bn?'bn':'en'):language)??passportAnswer(question,language==='auto'&&new URLSearchParams(location.search).get('demo')==='fee'?(bn?'bn':'en'):language==='auto'&&bn?'bn':language)??await post<Answer>('/chat',{question,language,history:messages.slice(-3).flatMap(m=>[{role:'user',content:m.question.slice(0,2000)},...(m.response?[{role:'assistant',content:m.response.answer.slice(0,2000)}]:[])])});if(response.status==='provider_unavailable'||response.status==='provider_unconfigured'||/provider not configured|API key|not-allowed/i.test(response.answer)){
+ const savar=useVisits('birth','savar').current;
+ async function submit(question=q){if(question.trim().length<2||busy)return;setBusy(true);setQ('');setMessages(m=>[...m,{question}]);try{let response=featureAnswer(question,language==='auto'?(bn?'bn':'en'):language)??passportAnswer(question,language==='auto'&&new URLSearchParams(location.search).get('demo')==='fee'?(bn?'bn':'en'):language==='auto'&&bn?'bn':language)??await post<Answer>('/chat',{question,language,history:messages.slice(-3).flatMap(m=>[{role:'user',content:m.question.slice(0,2000)},...(m.response?[{role:'assistant',content:m.response.answer.slice(0,2000)}]:[])])});if(response.request_id==='reality-check'&&/savar|সাভার/i.test(question)&&!/passport|nid|পাসপোর্ট|এনআইডি|নামজারি|mutation/i.test(question)){
+ const b=response.language==='bn',n=(v:number)=>v.toLocaleString(b?'bn-BD':'en-GB');
+ const live=await fetch('/api/reality?service=birth&area=savar',{cache:'no-store'}).then(async r=>r.ok?await r.json() as {real:{n:number};info:{fee:number}}:null).catch(()=>null);
+ const count=live?n(live.real.n):'—';
+ response={...response,sources:[birthSource],answer:b?'সাভার · জন্ম নিবন্ধনে জন্মতারিখ ছাড়া অন্য তথ্য সংশোধন। সরকারি ফি ৳'+n(live?.info.fee??50)+'। ডেমো মধ্যক ৳'+n(median('amount',savar))+'। অনুমোদিত আসল প্রতিবেদন '+count+'। ডেমো আসল হিসাবে নেই।':'Savar · birth record correction excluding date of birth. Official fee ৳'+n(live?.info.fee??50)+'. Demo median ৳'+n(median('amount',savar))+'. Approved real reports n='+count+'. Demo visits are excluded.'}
+ }
+ if(response.status==='provider_unavailable'||response.status==='provider_unconfigured'||/provider not configured|API key|not-allowed/i.test(response.answer)){
  const list=await api<{items:Detail[]}>('/services?q='+encodeURIComponent(question)+'&page_size=3');
  const first=list.items[0];
  const english=language==='en'||(language==='auto'&&!bn);

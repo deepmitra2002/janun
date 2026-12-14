@@ -65,6 +65,7 @@ export function workflowSlug(q: string) {
   if (/^(passport|pasport|passpot|পাসপোর্ট)( fee| fees| ফি)?$/i.test(q.normalize("NFC").trim()))return "team-nafiew-janun-pass-001";
   if (/old age allowance|বয়স্ক ভাতা/u.test(s))return "team-deep-hsf-001";
   if (/bidhoba (bhata|vata)|বিধবা ভাতা/i.test(q))return "team-deep-hsf-002";
+  if (/^(nid|এনআইডি)$/i.test(q.trim()))return "team-sami-janun-id-002";
   if (/^nid card$/i.test(q.trim()))return "team-sami-janun-id-001";
   if (/birth|জন্ম/u.test(s) && !s.includes("nid")) {
     if (/correction|সংশোধন/u.test(s)) return "team-sami-janun-cr-002";

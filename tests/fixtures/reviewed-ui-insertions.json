@@ -1,6 +1,18 @@
 {
   "src/components/assistant.tsx": [
     [
+      "e(0,2000)}]:[])])});if(response.request_id==='reality-check'&&/savar|সাভার/i.test(question)&&!/passport|nid|পাসপোর্ট|এনআইডি|নামজারি|mutation/i.test(question)){\n const b=response.language==='bn',n=(v:number)=>v.toLocaleString(b?'bn-BD':'en-GB');\n const live=await fetch('/api/reality?service=birth&area=savar',{cache:'no-store'}).then(async r=>r.ok?await r.json() as {real:{n:number};info:{fee:number}}:null).catch(()=>null);\n const count=live?n(live.real.n):'—';\n response={...response,sources:[birthSource],answer:b?'সাভার · জন্ম নিবন্ধনে জন্মতারিখ ছাড়া অন্য তথ্য সংশোধন। সরকারি ফি ৳'+n(live?.info.fee??50)+'। ডেমো মধ্যক ৳'+n(median('amount',savar))+'। অনুমোদিত আসল প্রতিবেদন '+count+'। ডেমো আসল হিসাবে নেই।':'Savar · birth record correction excluding date of birth. Official fee ৳'+n(live?.info.fee??50)+'. Demo median ৳'+n(median('amount',savar))+'. Approved real reports n='+count+'. Demo visits are excluded.'}\n }\n if(response.status==",
+      "e(0,2000)}]:[])])});if(response.status=="
+    ],
+    [
+      ",[messages,busy]);\n const savar=useVisits('birth','savar').current;\n async function submi",
+      ",[messages,busy]);\n async function submi"
+    ],
+    [
+      "from '@/lib/journeys';\nimport {birthSource} from '@/lib/fee-check';\nimport {median} from '@/lib/report-examples';\nimport {useVisits} from './report-store';\nimport {featureAn",
+      "from '@/lib/journeys';\nimport {featureAn"
+    ],
+    [
       "import {collectionPath} from '@/lib/journeys';\nimport {featureAnswer,rcName}",
       "import {featureAnswer,rcName}"
     ],
@@ -37,6 +49,148 @@
     [
       "়ী (অ–হ)')}</option> {filters.q&&<option value=\"name_asc\">{t('Name A–Z','নাম অনুযায়ী (অ–হ)')}</option>}<option value=\"name_",
       "়ী (অ–হ)')}</option><option value=\"name_"
+    ]
+  ],
+  "src/components/readiness.tsx": [
+    [
+      "progress value={step+1} max={questions.len",
+      "progress value={step} max={questions.len"
+    ],
+    [
+      "/span><strong>{(step+1).toLocaleString(bn?'",
+      "/span><strong>{(step.toLocaleString(bn?'"
+    ],
+    [
+      "ি')}</span><strong>{(step.toLocaleString(",
+      "ি')}</span><strong>{step.toLocaleString("
+    ],
+    [
+      "ffice before applying.','আবেদনের আগে সর্ব",
+      "ffice before applyinfirmed.','আবেদনের আগে সর্ব"
+    ],
+    [
+      "h the office before applyinfirmed.','আবেদনের আ",
+      "h the office before confirmed.','আবেদনের আ"
+    ],
+    [
+      "s with the office before confirmed.','আবেদনে",
+      "s with the office be confirmed.','আবেদনে"
+    ],
+    [
+      "ents with the office be confirmed.','আবে",
+      "ents with the officew. No readiness decision can be confirmed.','আবে"
+    ],
+    [
+      "ements with the officew. No readiness dec",
+      "ements with the offiew. No readiness dec"
+    ],
+    [
+      "equirements with the offiew. No readiness de",
+      "equirements with theview. No readiness de"
+    ],
+    [
+      "e requirements with theview. No readiness ",
+      "e requirements with review. No readiness "
+    ],
+    [
+      "ese requirements with review. No readines",
+      "ese requirements wit review. No readines"
+    ],
+    [
+      "these requirements wit review. No readin",
+      "these requirements wait review. No readin"
+    ],
+    [
+      " these requirements wait review. No read",
+      " these requirements await review. No read"
+    ],
+    [
+      "te\">{t('Check these requirements await re",
+      "te\">{t('Check these · Requirements await re"
+    ],
+    [
+      "note\">{t('Check these · Requirements awai",
+      "note\">{t('Check thest · Requirements awai"
+    ],
+    [
+      "arch-note\">{t('Check thest · Requirements aw",
+      "arch-note\">{t('Checklist · Requirements aw"
+    ],
+    [
+      "\"research-note\">{t('Checklist · Requireme",
+      "\"research-note\">{t('Research checklist · Requireme"
+    ],
+    [
+      "your new application.','নতুন আবেদনের জন্",
+      "your new application · selected official conditions; publication review pending.','নতুন আবেদনের জন্"
+    ],
+    [
+      "\"research-note\">{t('Select the conditions that apply to your new application · sel",
+      "\"research-note\">{t('New application · sel"
+    ]
+  ],
+  "src/components/information-check.tsx": [
+    [
+      "-label '+r.status}>{bn?labels[r.status][",
+      "-label '+r.status}>{r.conditional?t('Supported with conditions','সমর্থিত (শর্তসহ)'):bn?labels[r.status]["
+    ],
+    [
+      "input=e.target.value;if(birthTopic(input))setSlug(birthId);else if(/passport|pasport|পাসপোর্ট/i.test(input))setSlug(passportId);setText(input);setConfirmed(false",
+      "input=e.target.value);setConfirmed(false"
+    ],
+    [
+      "mple(\"\");const input=e.target.value);setC",
+      "mple(\"\");const input(e.target.value);setC"
+    ],
+    [
+      "{setSample(\"\");const input(e.target.value);se",
+      "{setSample(\"\");constText(e.target.value);se"
+    ],
+    [
+      ">{setSample(\"\");constText(e.target.value",
+      ">{setSample(\"\");consetText(e.target.value"
+    ],
+    [
+      "={e=>{setSample(\"\");consetText(e.target.val",
+      "={e=>{setSample(\"\");setText(e.target.val"
+    ],
+    [
+      "se}},[retry,demoMode,bn]);\n function clear(",
+      "se}},[retry,demoMode]);\n function clear("
+    ],
+    [
+      "ue);setSample(value);if(preset===\"false\"){const fee=feeClaim(value,passportId,bn);if(fee){setConfirmed(true);setResults([fee])}}}}}).catch(()=>{if(a",
+      "ue);setSample(value)}}}).catch(()=>{if(a"
+    ],
+    [
+      "alse'?(bn?falseClaim:'Passport fee is Tk 1,000'):item?.[bn?'bn':'en'",
+      "alse'?(bn?falseClaim:item?.[bn?'bn':'en'"
+    ],
+    [
+      "ue=preset==='false'?(bn?falseClaim:item?.[bn",
+      "ue=preset==='false'?falseClaim:item?.[bn"
+    ],
+    [
+      "om '@/lib/demo-story';\nimport {birthId,birthTopic,feeClaim} from '@/lib/fee-check';\nimport {passportI",
+      "om '@/lib/demo-story';\nimport {passportI"
+    ]
+  ],
+  "src/components/service-guide.tsx": [
+    [
+      "fice\",\"স্থানীয় অফিস\")}</Link><Link href",
+      "fice\",\"স্থানীয় অফিস • পাইলট\")}</Link><Link href"
+    ],
+    [
+      "ocal office\",\"স্থানীয় অফিস • পাইলট\")}</Li",
+      "ocal office\",\"স্থানীয় অফিস • পাইলট\")}</Li"
+    ],
+    [
+      "lp\">{t(\"Local office\",\"স্থানীয় অফিস • পা",
+      "lp\">{t(\"Local office pilot\",\"স্থানীয় অফিস • পা"
+    ],
+    [
+      "'+tab} tabIndex={0}>{!bn&&<small>Official excerpts may appear in Bangla.</small>}{tab==='requirements",
+      "'+tab} tabIndex={0}>{tab==='requirements"
     ]
   ]
 }

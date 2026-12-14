@@ -53,3 +53,9 @@
  .home-main .citizen-hero .hero-copy :is(.search-tip,.speech-disclosure,.suggestions>span){width:fit-content;max-width:100%;border-radius:6px;padding-inline:6px;background:#fffffff0;color:#153a31;opacity:1}
  [data-theme=dark] .home-main .citizen-hero .hero-copy :is(.search-tip,.speech-disclosure,.suggestions>span){background:#062e29ee;color:#f0fff8}
 }
+.mobile-not-found .hero-search{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;height:auto;box-sizing:border-box}
+.mobile-not-found .hero-search input{width:0;min-width:0;flex:1 1 130px}
+.mobile-not-found .hero-search button{position:static;max-width:100%;transform:none}
+.janun-coverage{display:block;line-height:1.7;white-space:normal;overflow-wrap:anywhere;margin:10px 0 20px}
+.answer-text .answer-block{max-height:none;overflow:visible;white-space:pre-wrap;display:block;-webkit-line-clamp:unset}
+.check-page .review-consent input,.check-page button,.rc button{scroll-margin-block:88px 100px}

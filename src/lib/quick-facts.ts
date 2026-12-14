@@ -51,5 +51,6 @@ export function facts(s:Detail,bn:boolean){
    fee=fees[s.slug]||fee;if(/[ঀ-৿]/.test(shortFee))shortFee=fee;
   }
  }
- return {office,portal,fee,time,documents,passport,shortFee,shortTime};
+ const label=(v:string)=>!bn&&/[ক-হ]/.test(v)?'Bangla source · '+v:v;
+ return {office,portal,fee:label(fee),time:label(time),documents:documents.map(label),passport,shortFee:label(shortFee),shortTime:label(shortTime)};
 }

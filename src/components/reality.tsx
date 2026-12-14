@@ -56,6 +56,7 @@ import "./reality.css";
 type Props = { slug: string; name: string; standalone?: boolean };
 export function Reality({ slug, name, standalone }: Props) {
   const demoMode = useContext(DemoMode);
+  const [inline,previewHere]=useState(false);
   const options = cases(slug);
   const [service, set] = useState(
     () => options.find((x) => x === params().get("service")) || options[0],
@@ -172,15 +173,16 @@ export function Reality({ slug, name, standalone }: Props) {
           className="button outline"
           onClick={() => {
             changeCell(service, area || "savar");
-            window.dispatchEvent(new Event("janun-preview"));
+            previewHere(!inline);
           }}
         >
-          {t("See demo experiences", "ডেমো অভিজ্ঞতা দেখুন")}
+          {inline?t("Back to real reports","আসল প্রতিবেদনে ফিরুন"):t("See demo experiences", "ডেমো অভিজ্ঞতা দেখুন")}
         </button>
       )}
       {area && (
-        <Report
-          key={service + area + String(demoMode)}
+        <DemoMode.Provider value={demoMode||inline}>
+        <Report inline={inline} returnToReal={()=>previewHere(false)}
+          key={service + area + String(demoMode||inline)}
           {...{
             service,
             area,
@@ -189,26 +191,26 @@ export function Reality({ slug, name, standalone }: Props) {
             title,
             location: names[areas.findIndex((a) => a === area)],
           }}
-        />
+        /></DemoMode.Provider>
       )}
     </section>
   );
 }
-function Report({
+function Report({inline,returnToReal,
   service,
   area,
   name,
   slug,
   title,
   location,
-}: Props & { service: string; area: string; title: string; location: string }) {
+}: Props & {inline:boolean;returnToReal:()=>void; service: string; area: string; title: string; location: string }) {
   const { bn } = useLanguage(),
     t = (en: string, b: string) => (bn ? b : en);
   const [result, show] = useState<Result>(),
     [retry, reload] = useState(0),
     [error, fail] = useState(false);
   const demoMode = useContext(DemoMode);
-  const action =
+  const action = inline?null:
     params().get("action") === "preview" && !demoMode
       ? null
       : params().get("action");
@@ -256,6 +258,7 @@ function Report({
   const form = useRef<HTMLFormElement>(null);
   const attempted = useRef(false);
   const firstLoad = useRef(true);
+  const printPreview=useRef<HTMLDialogElement>(null);
   const [notice, tell] = useState("");
   const [card, setCard] = useState(action === "card");
   useEffect(() => {
@@ -454,13 +457,13 @@ function Report({
     .join("\n");
   async function share(native: boolean) {
     try {
-      if (native && navigator.share) await navigator.share({ text: message });
+      if (native && navigator.share) {await navigator.share({ text: message });tell(t("Shared","শেয়ার হয়েছে"))}
       else {
         await navigator.clipboard.writeText(message);
         tell(t("Copied", "কপি হয়েছে"));
       }
     } catch {
-      tell(t("Select the card text to copy it.", "কার্ডের লেখা বেছে কপি করুন।"));
+      tell(t("Sharing failed or was cancelled. Select the card text to copy.", "শেয়ার সম্পন্ন হয়নি। কার্ডের লেখা বেছে কপি করুন।"));
     }
   }
   const missing = t("Not listed", "তথ্য নেই");
@@ -764,6 +767,7 @@ function Report({
             url.searchParams.set("service", service);
             url.searchParams.set("area", area);
             url.searchParams.set("action", "report");
+            if(inline){history.replaceState(history.state,"",url);returnToReal();return}
             localStorage.setItem("janun-view", "desktop");
             (window.name === "janun-device"
               ? window.parent
@@ -774,6 +778,8 @@ function Report({
           {t("Open the real report form", "আসল ফর্মে অভিজ্ঞতা জানান")}
         </button>
       )}
+      {inline&&<div className="rc-inline"><button className="text-link" onClick={()=>saveDemo()}>{t("Reset demo reports","ডেমো প্রতিবেদন মুছুন")}</button>
+      <RealityExamples service={service} area={area} bn={bn} docs={docs} fee={info.fee} mid={mid} expanded/></div>}
       {figures}
 
       <details>
@@ -782,8 +788,8 @@ function Report({
         </summary>
         <p>
           {t(
-            "The median is the middle value after sorting. We combine visits in this area, including unfinished work. We use the last 90 days, then all time if needed. Five approved reports are required. Demo ranges show the minimum and maximum. Pending, held and fictional reports never enter the real median.",
-            "ছোট থেকে বড় সাজালে মাঝখানের মানটি মধ্যক। জোড় সংখ্যায় মাঝের দুটির গড় নেওয়া হয়। একই এলাকার চলমান ও অসম্পূর্ণ কাজও হিসাবে আছে। গত ৯০ দিনে ৫টি অনুমোদিত প্রতিবেদন না থাকলে সব সময়ের তথ্য দেখা হয়। তাতেও ৫টি না হলে মধ্যক দেখানো হয় না। নমুনার সীমা সর্বনিম্ন থেকে সর্বোচ্চ। অপেক্ষমাণ, স্থগিত ও কাল্পনিক তথ্য আসল হিসাবে আসে না।",
+            "The median is the middle value after sorting. We combine visits in this area, including unfinished work. We use the last 90 days, then all time if needed. Five approved reports are required. Pending, held and future visits are excluded.",
+            "ছোট থেকে বড় সাজালে মাঝখানের মানটি মধ্যক। জোড় সংখ্যায় মাঝের দুটির গড় নেওয়া হয়। একই এলাকার চলমান ও অসম্পূর্ণ কাজও হিসাবে আছে। গত ৯০ দিনে ৫টি অনুমোদিত প্রতিবেদন না থাকলে সব সময়ের তথ্য দেখা হয়। তাতেও ৫টি না হলে মধ্যক দেখানো হয় না। অপেক্ষমাণ, স্থগিত ও ভবিষ্যৎ মাসের তথ্য হিসাবে আসে না।",
           )}
         </p>
       </details>
@@ -860,7 +866,7 @@ function Report({
           <QRCodeSVG value={exact.href} size={145} marginSize={4} />
           <p style={{ whiteSpace: "pre-line" }}>{message}</p>
           <div className="rc-actions">
-            <button className="button dark" onClick={() => window.print()}>
+            <button className="button dark" onClick={() => {if(printPreview.current?.showModal)printPreview.current.showModal();else window.print()}}>
               {t("Print or save PDF", "প্রিন্ট বা পিডিএফ")}
             </button>
             <button className="button outline" onClick={() => share(false)}>
@@ -1130,6 +1136,12 @@ function Report({
           </button>
         </form>
       )}
+      {card&&<dialog ref={printPreview} className="rc-confirm card-print-preview" aria-label={t("Print preview","প্রিন্টের পূর্বরূপ")}>
+        <QRCodeSVG value={exact.href} size={106} marginSize={4}/>
+        <p style={{whiteSpace:"pre-line"}}>{message}</p>
+        <div className="rc-actions"><button className="button outline" onClick={()=>printPreview.current?.close()}>{t("Close","বন্ধ করুন")}</button>
+        <button className="button dark" onClick={()=>{printPreview.current?.close();requestAnimationFrame(()=>window.print())}}>{t("Print","প্রিন্ট করুন")}</button></div>
+      </dialog>}
       <dialog ref={sheet} aria-labelledby="rc-confirm" className="rc-confirm">
         <h3 id="rc-confirm">
           {t("Are these details correct?", "তথ্য ঠিক আছে তো?")}
@@ -1177,7 +1189,7 @@ function Report({
           </button>
         </div>
       </dialog>
-      <RealityExamples
+      {!inline&&<RealityExamples
         service={service}
         area={area}
         bn={bn}
@@ -1185,7 +1197,7 @@ function Report({
         docs={docs}
         fee={info.fee}
         mid={mid}
-      />
+      />}
       {card &&
         createPortal(
           <article className="rc-print">

@@ -1,14 +1,14 @@
 'use client';
 const navigationTime=()=>performance.now();
 import {ScenarioGuide} from './reality-feature';
-import {useVisits,saveDemo} from './report-store';import {median,claims} from '@/lib/report-examples';
+import {useVisits,saveDemo} from './report-store';import {median} from '@/lib/report-examples';
 import {samplePath,rcName,tagline,special} from '@/lib/special';
 import {diuId} from '@/lib/diu';
 import {useState,useEffect,useRef,type ReactNode} from 'react';
 import {ArrowUpRight,BookOpen,Braces,ChevronRight,FileCheck2,Landmark,IdCard,Leaf,ShoppingBasket,Sun,Moon,RotateCcw,Play,Monitor,Languages,X,UsersRound,Check} from 'lucide-react';
 import {DisplayOptions,type useDisplay} from './display-options';
 import {api,serviceIndex,type Detail,type Category} from '@/lib/api';
-import {core,steps,features,birthQuery,claim,falseClaim,demoAnswers,demoKey,guide,birthId} from '@/lib/demo-story';
+import {core,steps,features,birthQuery,falseClaim,demoAnswers,demoKey,guide,birthId} from '@/lib/demo-story';
 import {passportId} from '@/lib/passport-fee';
 import {proofDocuments} from '@/lib/proof';
 import {cardGuides,cardText,CARD_RELEASE} from '@/lib/card-guides';
@@ -31,7 +31,7 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  const [sheet,show]=useState(''),[tab,setTab]=useState(0),[action,setAction]=useState(-1),[picked,pick]=useState(-1),[status,mark]=useState(''),[url,setUrl]=useState(''),[version,bump]=useState(0),[route,routeTo]=useState(path),[elapsed,time]=useState<number>(),[busy,loading]=useState(false),[progress,answers]=useState<string[]>([]);
  const [counts,count]=useState<Counts>(),[catalog,total]=useState<number>(),[ready,setReady]=useState<number>(),[results,find]=useState<Search>(),[real,reports]=useState<number>(),[categories,group]=useState<Category[]>([]),[fault,fail]=useState(false),[refresh,retry]=useState(0),[doc,detail]=useState<Detail>();
  const frame=useRef<HTMLIFrameElement>(null),dialog=useRef<HTMLDialogElement>(null),timer=useRef<number>(0);
- const {answer,supported,falseFee,archive}=demoAnswers(bn),source=answer?.sources[0],selected=core[picked],card=cardGuides.find(g=>'/cards/'+g.slug===selected?.[2]);
+ const {answer,falseFee,archive}=demoAnswers(bn),source=answer?.sources[0],selected=core[picked],card=cardGuides.find(g=>'/cards/'+g.slug===selected?.[2]);
  const session=t('এই সেশন','This session'),wait=t('তথ্য আসছে…','Loading…'),missing=t('তথ্য পাওয়া যায়নি','Unavailable');
  const sample=results?.items[0],fee=answer?.answer.split('\n')[0],date=displayDate(source?.checked_at,bn);
  const canonical=useVisits('birth','savar').current,activeRows=useVisits(cell?.service||'',cell?.area||'').current;
@@ -42,7 +42,7 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  ready?t('উত্তর অনুযায়ী প্রস্তুতির অগ্রগতি','Progress follows answers'):fault?missing:wait,
  n(cardGuides.length)+t('টি আলাদা কর্মসূচি, অনুমোদন নিশ্চিত নয়',' separate programmes, no guaranteed approval'),
  archive?t('মূল পিডিএফ ও উৎসের ধরন','Original PDF and source types'):missing,countLabel+' · '+sampleSummary(canonical),
- supported.conditional?t('সমর্থিত (শর্তসহ)','Supported with conditions'):missing];
+ falseFee.status==='conflict'?t('সরকারি উৎসের সঙ্গে অমিল','Contradicted by official guidance'):missing];
  function target(href:string){const u=new URL(href,location.origin);u.searchParams.set('frame','1');return u.pathname+u.search+u.hash}
  useEffect(()=>{
   setUrl(target(location.href));
@@ -104,7 +104,7 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  <ScenarioGuide bn={bn} run={x=>go(x[2],5,-1,x)}/>
  <h3>{t('৫ মিনিটের ডেমো গল্প','5-minute walkthrough')}</h3>
  {steps.map((s,k)=><article key={s[4]} className={'jd-step '+(action===k?'jd-current':'')}><div className="jd-row"><span>{n(k+1)}</span><b>{s[i]}</b><button aria-label={t('চালান','Run')+' '+s[i]} onClick={()=>go(s[4],k)}><Play size={13} fill="currentColor"/>{t('চালান','Run')}</button></div>
- <p>{k===6&&!bn?claims[0].en:s[i+2]}{k===6&&t(' ব্যক্তিগত তথ্য নেই নিশ্চিত করে সম্মতি দিন, তারপর যাচাই করুন।',' Confirm no personal data, give consent and compare.')}</p><small><Check size={14}/>{badges[k]}</small>
+ <p>{s[i+2]}{k===6&&t(' নমুনাটি নিজে থেকেই যাচাই হবে।',' This sample is compared automatically.')}</p><small><Check size={14}/>{badges[k]}</small>
  {k===0&&sample&&<p>{facts(sample,bn).shortFee} · {facts(sample,bn).documents.slice(0,1).join(' ')}</p>}
  <div className="jd-links">{k===0&&btn(t('ফি ও কাগজ','Fees and documents'),guide(birthId))}{k===1&&source&&<a href={source.url} target="_blank" rel="noreferrer">{new URL(source.url).hostname}</a>}{k===2&&btn(t('প্রস্তুতির প্যাক','Preparation pack'),'/workspace?service='+passportId)}{k===4&&btn(t('উৎস দেখুন','Browse sources'),'/sources')}{k===5&&btn(t('সাভার পাইলট','Savar pilot'),'/local-help')}{k===6&&falseFee.status==='conflict'&&<button onClick={()=>go('/verify?demo=false',7)}>{t('ভুল দাবি পরীক্ষা','Test a false claim')} ↗</button>}</div></article>)}
  <button className="jd-reset" onClick={resetDemo}><RotateCcw size={16}/>{t('ডেমো আবার শুরু করুন','Reset the demo')}</button>
@@ -114,11 +114,11 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  {features.map(g=><details key={g[1]}><summary>{g[i]}</summary>{g[2].map(x=><button className="jd-feature" key={x[2]} onClick={()=>x[2]==='/experience'?go(samplePath,5,-1,[...x]):go(x[2],-1,-1,[...x])}>{x[i]}<ChevronRight size={15}/></button>)}</details>)}
  <details><summary>{t('এখনো নেই','Not yet available')}</summary><p>{t('দেশজুড়ে অফিস খোঁজা, টিসিবি ডিলার তালিকা, অ্যাকাউন্ট বা লগইন, আবেদন জমা, পেমেন্ট, ফর্ম পূরণ, রিমাইন্ডার, পারিবারিক প্রোফাইল, নথির লেখা শনাক্তকরণ ও ভুল ধরা।','Nationwide office finder, TCB dealer list, accounts or login, application submission, payments, form filling, reminders, family profiles, document OCR or error detection.')}</p></details></>;
  const box=(title:string,content:ReactNode)=><div className="jd-box"><b>{title}</b><div>{content}</div></div>;
- const input=action===7?falseClaim:feature[i]||selected?.[i]||(action===6&&!bn?claims[0].en:steps[action]?.[i+2]);
+ const input=action===7?falseClaim:feature[i]||selected?.[i]||(steps[action]?.[i+2]);
  const names=[sample?.[bn?'name_bn':'name_en'],t('নতুন ই-পাসপোর্ট','New e-passport'),t('পাসপোর্টের চেকলিস্ট','Passport checklist'),cardGuides.map(g=>cardText(g.name,bn)).join(' · '),bn&&archive?.title==='Submitting a land service complaint'?'ভূমিসেবার অভিযোগ জমা':archive?.title,t('জন্মসনদ সংশোধন · সাভার','Birth correction · Savar'),t('নতুন ই-পাসপোর্ট','New e-passport')];
- const reason=[t('নির্দিষ্ট বাংলিশ বানানের জন্য প্রথম ফলটি দেখানো হয়।','The exact Banglish alias keeps the top match.'),fee,t('উত্তর অনুযায়ী প্রশ্ন বদলায়। অজানা শর্ত দপ্তরে নিশ্চিত করুন।','Questions depend on answers. Unknown requirements need office confirmation.'),t('ভিন্ন কর্মসূচির সুবিধা এক নয়।','Different programmes have different benefits.'),t('সংরক্ষিত পৃষ্ঠা মূল নথির সঙ্গে মিলিয়ে নিন।','Compare the archived page with the original.'),t('পাঁচটির কম অনুমোদিত প্রতিবেদন হলে মধ্যক দেখানো হয় না। নমুনা বাদ।','No median below five approved reports. Demo rows are excluded.'),supported.explanation,falseFee.explanation];
- const refs=selected?(card?card.sources:doc?.sources):action===0?sample?.sources:action===1?answer?.sources:action===4&&archive?[archive]:action===6?supported.evidence:action===7?falseFee.evidence:undefined;
- const evidenceInfo=<>{box(session,t('উৎসের লিংক','Source links')+' · '+n(counts?.total))}{box(t('সরকারি ডোমেইন','Government domains'),n(counts?.government)+' · '+t('সহায়ক উৎস','Other sources')+' '+n(counts?counts.total-counts.government:undefined)+' · PDF '+n(counts?.pdfs))}</>;
+ const reason=[t('নির্দিষ্ট বাংলিশ বানানের জন্য প্রথম ফলটি দেখানো হয়।','The exact Banglish alias keeps the top match.'),fee,t('উত্তর অনুযায়ী প্রশ্ন বদলায়। অজানা শর্ত দপ্তরে নিশ্চিত করুন।','Questions depend on answers. Unknown requirements need office confirmation.'),t('ভিন্ন কর্মসূচির সুবিধা এক নয়।','Different programmes have different benefits.'),t('সংরক্ষিত পৃষ্ঠা মূল নথির সঙ্গে মিলিয়ে নিন।','Compare the archived page with the original.'),t('পাঁচটির কম অনুমোদিত প্রতিবেদন হলে মধ্যক দেখানো হয় না। নমুনা বাদ।','No median below five approved reports. Demo rows are excluded.'),falseFee.explanation,falseFee.explanation];
+ const refs=selected?(card?card.sources:doc?.sources):action===0?sample?.sources:action===1?answer?.sources:action===4&&archive?[archive]:action===6?falseFee.evidence:action===7?falseFee.evidence:undefined;
+ const evidenceInfo=<>{box(session,t('উৎসের লিংক','Source links')+' · '+n(counts?.total))}{box(t('সরকারি ডোমেইন','Government domains'),n(counts?.government)+' · '+t('সহায়ক উৎস','Other sources')+' '+n(counts?counts.total-counts.government:undefined)+' · '+n(counts?.pdfs)+t('টি পিডিএফ লিংক, সংরক্ষিত ',' PDF links, archived ')+n(coverage.archives))}</>;
  const right=<><div className="jd-title"><Braces/><h2>{t('ভেতরের তথ্য','Under the Hood')}</h2></div>
  <div className="jd-tabs">{tabs.map((x,k)=><button key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{x[i]}</button>)}</div>
  <div className="jd-kicker"><span/>{session} · {cell?.area?cell.title+' · '+cell.location:input?feature[i]||selected?.[i]||steps[action]?.[i]||t('ভুল দাবি','False claim'):t('শুরু','Start')}</div>
@@ -162,3 +162,5 @@ export function DemoLayer({bn,change,display,path,children}:Props){
  return <div className={'jd-stage jd-'+view}>{noticeBox}<div className="jd-toolbar"><img src="/ui/logos/janun-logo-bn.svg" alt={t('জানুন','Janun')}/><strong>{t('নাগরিক সেবার ডেমো','Citizen service demo')}</strong>{controls}<DisplayOptions bn={bn} {...display}/>{reset}{web}</div>
  <div className="jd-layout"><aside className="jd-side">{left}</aside><div className="jd-device">{url&&<iframe ref={frame} key={version} name="janun-device" src={url} onLoad={loaded} title={t('জানুনের কার্যকর ডিভাইস প্রিভিউ','Interactive Janun device preview')}/>}</div><aside className="jd-side">{right}</aside></div></div>
 }
+
+import {coverage} from './coverage';

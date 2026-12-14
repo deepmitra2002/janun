@@ -25,7 +25,7 @@ export function RealityExamples({
   service,
   area,
   bn,
-  reports = [],
+  expanded=false,reports = [],
   docs = {},
   fee = null,
   mid = null,
@@ -33,7 +33,7 @@ export function RealityExamples({
   service: string;
   area: string;
   bn: boolean;
-  reports?: Visit[];
+  expanded?:boolean;reports?: Visit[];
   docs?: Record<string, string>;
   fee?: number | null;
   mid?: number | null;
@@ -110,6 +110,7 @@ export function RealityExamples({
                   )
                   .join(" · ")}
               </p>
+              <p role="status">{t("এখন গণনায়","Counted now")} {n(rows.length)} · {t("চিহ্নিত","Flagged")} {n(rows.filter(v=>risk(v)!=="normal").length)} · {t("আসন্ন","Upcoming")} {n(list.length-rows.length)} · {t("এই ট্যাবে যোগ","Added here")} {n(visits.added.length)}</p>
               <p>
                 {t(
                   "পর্যালোচনার তালিকা · হিসাবের বাইরে",
@@ -132,7 +133,7 @@ export function RealityExamples({
                   · {t("চিহ্নিত খরচ", "Flagged costs")}{" "}
                   {rows
                     .filter((v) => risk(v) !== "normal")
-                    .slice(0, 8)
+
                     .map((v) => "৳" + n(v.amount))
                     .join(", ")}
                 </>
@@ -141,7 +142,7 @@ export function RealityExamples({
           )}
           <details
             className="persona-list"
-            open={!demo || !!visits.added.length}
+            open={expanded||!demo || !!visits.added.length}
           >
             <summary>{t("সবার অভিজ্ঞতা পড়ুন", "Read experiences")}</summary>
             {list.map((r, index) => {

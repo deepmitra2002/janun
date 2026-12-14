@@ -1,3 +1,4 @@
+import {DemoMode} from '../src/components/report-demos';
 import {afterEach,it,expect,vi} from 'vitest';
 import {render,screen,fireEvent,cleanup,waitFor} from '@testing-library/react';
 import {PreparationWorkspace as Planner} from '../src/components/preparation-workspace';
@@ -31,7 +32,7 @@ it('adds a service through the normal workspace entry, persists tasks and restor
  await waitFor(()=>expect((screen.getByLabelText('Supporting record') as HTMLInputElement).checked).toBe(true));
 });
 it('compares a fictional mismatch and clears all fields',()=>{
- render(<DocumentCompare/>);fireEvent.click(screen.getByRole('button',{name:'Try a fictional example'}));
+ render(<DemoMode.Provider value><DocumentCompare/></DemoMode.Provider>);fireEvent.click(screen.getByRole('button',{name:'Try a fictional example'}));
  expect(screen.getByText('Details differ — check the originals')).toBeTruthy();
  fireEvent.click(screen.getByRole('button',{name:'Clear all details'}));
  expect(screen.queryByText('Your comparison')).toBeNull();

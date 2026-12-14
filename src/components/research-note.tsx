@@ -17,7 +17,7 @@ export function ResearchNote({service,bn,expanded=false}:{service:Detail;bn:bool
  const level=info.confidence==="low"?t("Low","কম"):info.confidence==="medium"?t("Medium","মাঝারি"):t("High","বেশি");
  return <section className="panel" style={{marginBlock:"1rem",overflowWrap:"anywhere",minWidth:0}}>
   <h2>{variant}</h2>
-  <p className="research-note">{t("Reviewed 12 December 2026","পর্যালোচনা ১২ ডিসেম্বর ২০২৬")} · {t("Research confidence","তথ্যের নির্ভরযোগ্যতা")} — {level}</p>
+  <p className="research-note">{t("Reviewed 12 December 2026","পর্যালোচনা ১২ ডিসেম্বর ২০২৬")} · {t("Source confidence","তথ্যের নির্ভরযোগ্যতা")} — {level}</p>
   {info.confidence==="low"&&<p className="date-warning">{t("Confirm the details with the office before paying or applying.","আবেদন বা টাকা দেওয়ার আগে সংশ্লিষ্ট অফিসে তথ্য মিলিয়ে নিন।")}</p>}
   {info.area&&<p lang="bn"><strong>{t("Coverage","প্রযোজ্য এলাকা")} — </strong>{info.area}</p>}
   {info.local&&<p lang="bn">{info.local}</p>}

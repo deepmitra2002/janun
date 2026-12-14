@@ -33,7 +33,7 @@ export const scenarios=sets.map(({service,area,rows,queue})=>{
  return [service,area,rows.length,median('amount',rows),Math.min(...values),Math.max(...values),median('days',rows),count('completed'),count('no'),count('ongoing'),queue.filter(q=>q.status==='pending').length,queue.filter(q=>q.status==='held').length] as const
 });
 export const claims=[
- ['fee','ই-পাসপোর্টের সাধারণ ফি ৪,০২৫ টাকা।','Regular e-passport fee','E-passport regular fee is Tk 4025.'],
+ ['fee','৪৮ পৃষ্ঠা ৫ বছর ই-পাসপোর্টের সাধারণ ফি ৪,০২৫ টাকা।','Regular e-passport fee','E-passport regular fee for 48 pages, 5 years is Tk 4025.'],
  ['document','ই-পাসপোর্টের আবেদনপত্রে ছবি লাগানো বাধ্যতামূলক।','Photo requirement','A photo must be attached to the e-passport application form.'],
  ['deadline','পাসপোর্ট আবেদনের শেষ দিন শুক্রবার।','Deadline','Passport applications close on Friday.']
 ].map(([key,bn,title,en])=>({...tag(key),key,bn,title,en}));

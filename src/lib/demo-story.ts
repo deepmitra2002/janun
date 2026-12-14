@@ -20,7 +20,7 @@ export const steps=[
  ['তিনটি কার্ডের পার্থক্য','Compare three cards','কার জন্য, কী সুবিধা, কীভাবে পাবেন দেখুন।','Compare who, benefits and access.','/cards'],
  ['প্রমাণ মিলিয়ে দেখুন','Inspect evidence','পিডিএফের পৃষ্ঠা খুলুন ও উৎস মিলিয়ে নিন।','Open a PDF page and compare sources.','/proof'],
  ['আসল খরচ','Reality Check','সাভারে জন্মনিবন্ধন সংশোধনের আসল হিসাব ও নমুনা দেখুন।','View the selected Savar birth correction.','/experience?demo=savar'],
- ['দাবি যাচাই','Verify a claim',claim,claim,'/verify?demo=fee']
+ ['দাবি যাচাই','Verify a claim',falseClaim,'Passport fee is Tk 1,000','/verify?demo=false']
 ];
 export function demoAnswers(bn:boolean){
  const answer=passportAnswer(askQuery,bn?'bn':'en');
@@ -34,7 +34,7 @@ export function preferences(view:string|null,theme:string|null,framed:boolean,wi
 export const features=[
  ['খুঁজুন ও বুঝুন','Find and understand',[
  ['হোম, কণ্ঠে প্রশ্ন, বাংলা, ইংরেজি ও বাংলিশ, জনপ্রিয় খোঁজ','Home, voice, Bangla, English, Banglish, popular searches','/'],
- ['সেবার বিভাগ','Categories','/categories'],['সব সেবা, ফিল্টার ও সাজানো','Catalogue, filters and sort','/services'],
+ ['সেবার বিভাগ','Categories','/categories'],['শিক্ষা','Education','/education'],['প্রধান ছয় সেবা','Core Six','/priority'],['স্থানীয় অফিস','Office directory','/offices'],['সহায়তা নম্বর','Helplines','/helplines'],['সব সেবা, ফিল্টার ও সাজানো','Catalogue, filters and sort','/services'],
  ['সেবার ধাপ, যোগ্যতা, যাচাইয়ের তারিখ ও পরবর্তী পর্যালোচনা যেখানে আছে','Guide, eligibility, steps, checked and review dates where listed',guide(passportId)],
  ['ফি তালিকা','Fee table',guide(passportId)+'#fees'],['কাগজ ও যা লাগবে না','Documents and what is unnecessary',guide(passportId)+'#documents'],
  ['অফিসে কী জিজ্ঞেস করবেন','Questions for the office','/recover']]],
