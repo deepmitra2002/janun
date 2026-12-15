@@ -1,1 +1,23 @@
-{"name":"janun-mcp","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"wrangler dev","deploy":"wrangler deploy","test":"node --test tests/*.test.mjs","typecheck":"tsc --noEmit","check:live":"node scripts/check-mcp.mjs"},"dependencies":{"agents":"latest","@modelcontextprotocol/server":"2.3.1","zod":"^4.0.0"},"devDependencies":{"wrangler":"^4.0.0","typescript":"^5.9.0","@cloudflare/workers-types":"^4.0.0"}}
+{
+  "name": "janun-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.36.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261214.1",
+    "typescript": "7.0.2",
+    "wrangler": "4.173.1"
+  }
+}
+
