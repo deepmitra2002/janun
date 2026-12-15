@@ -104,12 +104,6 @@ Do not submit NID numbers, passport numbers, passwords or OTPs.
 
 [Health check](https://janun-mcp.janun.workers.dev/health) · [Implementation](mcp/README.md)
 
-### Built-in two-tool endpoint
-
-The Worker includes a stateless Streamable HTTP endpoint at `/mcp`. After deploying this revision, connect to `https://janun-citizen.janun.workers.dev/mcp` with an MCP client supporting the 2025 handshake-era protocol (2025-03-26, 2025-06-18 or 2025-11-25). The endpoint exposes `search` and `fetch` only, with read-only annotations, structured results and citation URLs. It reads the bundled public catalogue (266 eligible records in this snapshot), not D1, private reports, Gemini, or external URLs. The static snapshot excludes runtime database revisions and separately implemented card/admission guides; verification status and limitations are returned with the source links.
-
-Run `npm run test:mcp` (no dependency installation required on Node 22.13+). After deployment, run `node scripts/check-mcp.mjs https://janun-citizen.janun.workers.dev/mcp` or connect through MCP Inspector to confirm the live endpoint. See [MCP setup, test evidence and limitations](docs/MCP.md). The new endpoint has been tested locally, but the production deployment and MCP Inspector connection have not yet been verified for this revision.
-
 ## How Reality Check works
 
 A visitor’s total can include **fees, travel, paperwork and assistance**. An amount above the official fee alone cannot establish overcharging.
@@ -230,6 +224,7 @@ The public flags have build-time values in [next.config.ts](next.config.ts). Nev
 | [src/app](src/app) and [src/components](src/components) | Pages, API handlers, demo panels and shared interface |
 | [src/lib](src/lib) and [src/server](src/server) | Search, checklists, comparisons, catalogue overlays and generation |
 | [worker](worker) and [vite.config.ts](vite.config.ts) | Worker entry point and runtime bindings |
+| [mcp/](mcp/) | Standalone read-only MCP Worker (six evidence tools) |
 | [db](db) and [drizzle](drizzle) | Schema and migrations |
 | [public](public) and [backend/data](backend/data) | Assets, evidence, service records and research inputs |
 | [backend](backend) | Legacy FastAPI implementation retained for reference. The Worker still reads catalogue inputs from this folder. |
