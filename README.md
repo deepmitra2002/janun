@@ -1,3 +1,5 @@
+[▶ Watch the latest Janun demo video](https://www.youtube.com/watch?v=UoaUivSzqlg)
+
 <div align="center">
   <img src="docs/brand/janun.png" width="108" alt="Janun’s green open book with red page tips">
 
