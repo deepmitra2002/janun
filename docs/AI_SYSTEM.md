@@ -2,6 +2,10 @@
 
 [Janun](../README.md) · [API and architecture](ARCHITECTURE.md) · [Data sheet](DATA_SHEET.md)
 
+## External AI clients
+
+The [standalone MCP server](../mcp/README.md) gives external AI clients read-only access to Janun’s public catalogue and evidence through six tools. It retains review status, source dates, links and limitations. Fee comparisons describe listed amounts only. Source confirmation does not establish human review. The Worker has no access to private reports, administrative records or the app database.
+
 ## Live status · 14 December 2026
 
 The [live Janun app](https://janun-citizen.janun.workers.dev/) reports [Google Gemini as configured](https://janun-citizen.janun.workers.dev/api/ai/status). The status endpoint does not disclose the model version.

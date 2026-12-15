@@ -79,7 +79,11 @@ For a second example, search `namjari` or `নামজারি` to find land m
 | Read-only MCP | Lets external MCP clients search and fetch bundled public citizen-service guidance with citations. | Reuse Janun’s public knowledge without an extra AI key or database. |
 | Display settings | Offer Bangla and English, text sizing, light and dark themes, and data saver. | Adjust reading comfort and data use. |
 
-## Read-only Model Context Protocol (MCP)
+## MCP server
+
+The [standalone Janun MCP Worker](mcp/README.md) offers six read-only tools for service search, detailed guidance, fee comparison, preparation, categories and citations. Connect locally at `http://localhost:8787/mcp`. A public endpoint for this separate Worker is pending deployment and verification.
+
+### Built-in two-tool endpoint
 
 The Worker includes a stateless Streamable HTTP endpoint at `/mcp`. After deploying this revision, connect to `https://janun-citizen.janun.workers.dev/mcp` with an MCP client supporting the 2025 handshake-era protocol (2025-03-26, 2025-06-18 or 2025-11-25). The endpoint exposes `search` and `fetch` only, with read-only annotations, structured results and citation URLs. It reads the bundled public catalogue (266 eligible records in this snapshot), not D1, private reports, Gemini, or external URLs. The static snapshot excludes runtime database revisions and separately implemented card/admission guides; verification status and limitations are returned with the source links.
 

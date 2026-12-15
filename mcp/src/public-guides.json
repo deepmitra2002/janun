@@ -1,0 +1,258 @@
+[
+  {
+    "slug": "family-card",
+    "name_bn": "ফ্যামিলি কার্ড",
+    "name_en": "Family Card",
+    "category": "welfare",
+    "description_bn": "সরকারি খানা তথ্য সংগ্রহ ও যাচাইয়ের মাধ্যমে পরিবারভিত্তিক সহায়তা। এটি TCB-এর কার্ড থেকে আলাদা কর্মসূচি।",
+    "description_en": "Household support selected through government household data collection and verification. This is a different programme from TCB.",
+    "official_url": "https://www.dpp.gov.bd/upload_file/gazettes/62772_57685.pdf",
+    "status": "published",
+    "verification_status": "needs_review",
+    "review_status": "selected_source_pages_checked",
+    "scope": "Dated programme guidance; local coverage and individual selection require official confirmation.",
+    "steps": [
+      "অনুমোদিত তথ্য সংগ্রহকারীর জন্য প্রস্তুতির তালিকা গুছিয়ে রাখুন। পরিচয় নিশ্চিত করুন; সন্দেহ হলে সমাজসেবা অফিসে যোগাযোগ করুন।",
+      "স্থানীয় প্রকাশিত বাছাই তালিকা দেখুন; বাদ পড়া পরিবার, সংশোধন ও আপত্তি সম্পর্কে অফিসে জিজ্ঞাসা করুন। এই গাইডে যাচাইকৃত স্বয়ং-আবেদনের ফরম সংযুক্ত নেই।"
+    ],
+    "documents": [
+      "মনোনীত নারীর NID-এর কপি।",
+      "পরিবারের অন্য সদস্যদের NID; NID না থাকলে জন্মনিবন্ধন, বিশেষত শিশুদের।",
+      "কার্ডগ্রহীতার নিজের NID-এ নিবন্ধিত MFS অ্যাকাউন্টের তথ্য; PIN বা OTP নয়।",
+      "সঠিক আয়-ব্যয়, সম্পদ ও সদস্যসংক্রান্ত তথ্য; সরকারি প্রক্রিয়ায় চাইলে ছবি ও স্বাক্ষর বা টিপসইয়ের প্রস্তুতি।"
+    ],
+    "eligibility": [
+      "পরিবারের অর্থনৈতিক তথ্য, PMT-ভিত্তিক ক্রম ও নীতিমালার বর্জনশর্তে বাছাই হয়। জানুন সরকারি PMT স্কোর গণনা করে না।",
+      "সাধারণভাবে পরিবারের প্রাপ্তবয়স্ক নারীকে মনোনীত করা হয়। উপযুক্ত প্রাপ্তবয়স্ক নারী না থাকলে জেলা অনুমোদনে ব্যতিক্রমের বিধান আছে।",
+      "চাকরি, পেনশন, সম্পদ ও অন্যান্য বর্জনশর্ত কর্তৃপক্ষ যাচাই করবে। কোনো অনানুষ্ঠানিক তালিকা মিললেই অনুমোদন ধরে নেবেন না।"
+    ],
+    "fees": "বাসসে প্রকাশিত সমাজসেবার বিজ্ঞপ্তি অনুযায়ী কার্ড বিনামূল্যে। কার্ড পাইয়ে দেওয়ার প্রতিশ্রুতিতে টাকা দেবেন না।",
+    "processing_time": null,
+    "deadline": null,
+    "sources": [
+      {
+        "title": "Family Card Programme Policy 2026 · final gazette",
+        "title_bn": "ফ্যামিলি কার্ড কর্মসূচি নীতিমালা ২০২৬ · চূড়ান্ত গেজেট",
+        "url": "https://www.dpp.gov.bd/upload_file/gazettes/62772_57685.pdf",
+        "agency": "Ministry of Social Welfare / Bangladesh Government Press",
+        "publication_date": "2026-08-20",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_pdf"
+      },
+      {
+        "title": "DSS household census preparation notice reported by BSS",
+        "title_bn": "সমাজসেবার খানা জরিপ প্রস্তুতির বিজ্ঞপ্তি · বাসস",
+        "url": "https://www.bssnews.net/bangla/national/362276",
+        "agency": "BSS reporting Department of Social Services notice",
+        "publication_date": "2026-11-21",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_information"
+      },
+      {
+        "title": "DSS selection, objection and survey instruction reported by BSS",
+        "title_bn": "সমাজসেবার বাছাই, আপত্তি ও জরিপ নির্দেশনা · বাসস",
+        "url": "https://www.bssnews.net/bangla/national/364181",
+        "agency": "BSS reporting Department of Social Services instruction",
+        "publication_date": "2026-11-26",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_information"
+      }
+    ],
+    "conflicts": [
+      "Independent review pending. Janun does not issue cards or decide eligibility. No verified public self-application form is linked here. Confirm the local phase with the authority."
+    ]
+  },
+  {
+    "slug": "krishok-card",
+    "name_bn": "কৃষক কার্ড",
+    "name_en": "Farmers Card · Krishok Card / Krishi card",
+    "category": "agriculture",
+    "description_bn": "ফসল, মৎস্য ও প্রাণিসম্পদ খাতের কৃষক পরিচিতি ও সহায়তার পর্যায়ক্রমিক কর্মসূচি। এটি ফ্যামিলি কার্ড বা TCB কার্ড নয়।",
+    "description_en": "A phased farmer identification and support programme covering crop production, fisheries and livestock. It is not the Family Card or TCB card.",
+    "official_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fisheries/2026/8/e8ce365d-29a5-4369-a87a-655f2d9bba25.pdf",
+    "status": "published",
+    "verification_status": "needs_review",
+    "review_status": "selected_source_pages_checked",
+    "scope": "Dated programme guidance; local coverage and individual selection require official confirmation.",
+    "steps": [
+      "মাঠকর্মীরা সরকারি অ্যাপে তথ্য সংগ্রহ ও যাচাই করেন। কৃষি দপ্তরের সঙ্গে সংশ্লিষ্ট মৎস্য ও প্রাণিসম্পদ কর্মকর্তারা যুক্ত থাকেন। স্থানীয় অনুমোদন প্রক্রিয়ায় নির্বাচন হয়।",
+      "জমির ব্যবহার, ফসল, মোবাইল বা ব্যাংকের তথ্য বদলালে যাচাইয়ের জন্য সংশ্লিষ্ট স্থানীয় অফিসে জানান। জানুনে এসব ব্যক্তিগত তথ্য জমা দেবেন না।",
+      "অনুমোদিত কৃষকের তথ্য অনুযায়ী ব্যাংক হিসাব ও কার্ড প্রদানের ব্যবস্থা হয়। সরকারি ব্যাংকের নির্দেশনা মানুন; অপরিচিত অনলাইন ফরম পূরণ মানেই অন্তর্ভুক্তি নয়।"
+    ],
+    "documents": [
+      "সরকারি যাচাইয়ের জন্য নিজের NID-এর তথ্য প্রস্তুত রাখুন।",
+      "উৎপাদন, পেশা, জমির ব্যবহার বা খামারের আকারের সঠিক তথ্য গুছিয়ে নিন; আপনার খাতে কী প্রমাণ লাগবে জিজ্ঞাসা করুন।",
+      "যোগাযোগের তথ্য প্রস্তুত রাখুন; ব্যাংক বা e-KYC-এর সরকারি নির্দেশনা অফিসে নিশ্চিত করুন। মধ্যস্থতাকারীকে PIN বা OTP দেবেন না।"
+    ],
+    "eligibility": [
+      "NID-ধারী বাংলাদেশি নাগরিক সরাসরি কৃষিকাজে যুক্ত হলে বিবেচিত হতে পারেন। ফসল, মাছচাষ বা মৎস্য আহরণ এবং পশু-পাখি পালন এর অন্তর্ভুক্ত।",
+      "খাত ও আকার অনুযায়ী শ্রেণিবিন্যাসে ভূমিহীন কৃষকও আছে। পরিবারের প্রধান কৃষকের মাধ্যমে একটি খানা একটি কার্ড পায়; সবার নিজের জমি থাকতেই হবে—এমন নয়।"
+    ],
+    "fees": "নির্বাচিত পৃষ্ঠাগুলোতে বর্তমান কার্ড ইস্যু বা পুনঃইস্যুর ফি প্রতিষ্ঠিত নয়। সরকারি অফিসে নিশ্চিত করুন এবং নির্ধারিত খরচ হলে রসিদ নিন।",
+    "processing_time": null,
+    "deadline": null,
+    "sources": [
+      {
+        "title": "Farmers Card Guideline 2026 · attached to Fisheries letter",
+        "title_bn": "কৃষক কার্ড গাইডলাইন ২০২৬ · মৎস্য অধিদপ্তরের পত্রে সংযুক্ত",
+        "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-fisheries/2026/8/e8ce365d-29a5-4369-a87a-655f2d9bba25.pdf",
+        "agency": "Ministry of Agriculture / Department of Fisheries",
+        "publication_date": "2026-09-28",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_pdf"
+      },
+      {
+        "title": "Official Farmers Card contacts",
+        "title_bn": "কৃষক কার্ডের সরকারি যোগাযোগ",
+        "url": "https://farmerscard.gov.bd/contact/",
+        "agency": "Farmers Card programme",
+        "publication_date": "",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_information"
+      }
+    ],
+    "conflicts": [
+      "Independent review pending. Janun does not issue cards or decide eligibility. No verified public self-application form is linked here. Confirm the local phase with the authority."
+    ]
+  },
+  {
+    "slug": "tcb-smart-family-card",
+    "name_bn": "TCB স্মার্ট ফ্যামিলি কার্ড",
+    "name_en": "TCB Smart Family Card",
+    "category": "welfare",
+    "description_bn": "নির্বাচিত পরিবার নির্ধারিত ডিলারের কাছ থেকে ভর্তুকিমূল্যে নিত্যপণ্য কেনে। এটি সমাজকল্যাণের নগদ সহায়তার ফ্যামিলি কার্ড নয়।",
+    "description_en": "A selected household buys essential goods at subsidised prices from assigned dealers. This is not the Social Welfare Family Card cash programme.",
+    "official_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mincom/2026/8/8f2bc100-28d5-4385-a46e-2939d4af95c6.pdf",
+    "status": "published",
+    "verification_status": "needs_review",
+    "review_status": "selected_source_pages_checked",
+    "scope": "Dated programme guidance; local coverage and individual selection require official confirmation.",
+    "steps": [
+      "স্থানীয় বাছাই কার্যালয়ে যোগাযোগ করুন। কমিটি তথ্য সংগ্রহ, TCB সিস্টেমে অন্তর্ভুক্তি, অনুমোদন, কার্ড বিতরণ ও সক্রিয় করার ব্যবস্থা করে। এখানে যাচাইকৃত উন্মুক্ত স্বয়ং-নিবন্ধনের ফরম নেই।",
+      "যাওয়ার আগে নিজের ডিলার, স্থান, সময়, পণ্য ও মূল্য নিশ্চিত করুন। কার্ড হারালে বা নিষ্ক্রিয় থাকলে ইস্যুকারী অফিসে পুনঃইস্যু বা সক্রিয় করার পদ্ধতি জেনে নিন।"
+    ],
+    "documents": [
+      "উপকারভোগীর NID এবং প্রযোজ্য ক্ষেত্রে স্বামী বা স্ত্রীর NID।",
+      "উপকারভোগীর নিজের NID-এ নিবন্ধিত সচল মোবাইল SIM।",
+      "স্থানীয় অফিসে পরিবারের তালিকাভুক্তি, কার্ডের সক্রিয়তা, ডিলার ও সর্বশেষ বিক্রির বিজ্ঞপ্তি নিশ্চিত করুন।"
+    ],
+    "eligibility": [
+      "সংশ্লিষ্ট সিটি, পৌরসভা বা ইউনিয়নের স্থায়ী বাসিন্দা নিম্ন আয়ের পরিবার বাছাইয়ের আওতায়। অসহায় নারীপ্রধান পরিবার এবং শিশু বা প্রতিবন্ধী সদস্যের পরিবারসহ অগ্রাধিকার শ্রেণি আছে।",
+      "সরকারি লক্ষ্যমাত্রা ও যাচাই সাপেক্ষে এক পরিবারে একজন উপকারভোগী নির্বাচিত হয়। শুধু NID থাকলেই নির্বাচন নিশ্চিত নয়।"
+    ],
+    "fees": "ঘোষিত ভর্তুকিমূল্যে পণ্য কিনতে হয়। নীতিমালায় হারানো কার্ড পুনঃইস্যুর নির্ধারিত ফি আছে, তবে উল্লিখিত পৃষ্ঠায় অঙ্ক নেই।",
+    "processing_time": null,
+    "deadline": null,
+    "sources": [
+      {
+        "title": "TCB beneficiary selection and subsidised sale implementation guideline 2026",
+        "title_bn": "TCB উপকারভোগী বাছাই ও ভর্তুকিমূল্যে পণ্য বিক্রয় বাস্তবায়ন নির্দেশিকা ২০২৬",
+        "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mincom/2026/8/8f2bc100-28d5-4385-a46e-2939d4af95c6.pdf",
+        "agency": "Ministry of Commerce / TCB",
+        "publication_date": "2026-09-29",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_pdf"
+      },
+      {
+        "title": "Family Card final policy · benefit interaction",
+        "title_bn": "ফ্যামিলি কার্ডের চূড়ান্ত নীতি · সুবিধার সমন্বয়",
+        "url": "https://www.dpp.gov.bd/upload_file/gazettes/62772_57685.pdf",
+        "agency": "Ministry of Social Welfare / Bangladesh Government Press",
+        "publication_date": "2026-08-20",
+        "checked_at": "2026-12-07",
+        "review_status": "independent_review_pending",
+        "kind": "official_pdf"
+      }
+    ],
+    "conflicts": [
+      "Independent review pending. Janun does not issue cards or decide eligibility. No verified public self-application form is linked here. Confirm the local phase with the authority."
+    ]
+  },
+  {
+    "slug": "daffodil-international-university-admission",
+    "name_en": "Daffodil International University (DIU) Admission",
+    "name_bn": "ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি (DIU) ভর্তি",
+    "category": "education",
+    "status": "published",
+    "official_url": "https://daffodilvarsity.edu.bd/admission",
+    "description_bn": "বেসরকারি বিশ্ববিদ্যালয়ে ভর্তির নির্দেশিকা। এটি সরকারি সেবা নয়। জানুন আবেদন জমা দেয় না বা টাকা নেয় না।",
+    "description_en": "Private university admission guide. This is not a government service. Janun does not submit applications or accept payment.",
+    "steps": [
+      "প্রোগ্রাম ও সেমিস্টার বেছে যোগ্যতা মিলিয়ে নিন।",
+      "বর্তমান ফি, ছাড় ও শেষ তারিখ নিশ্চিত করুন।",
+      "চলতি বিজ্ঞপ্তির নথি নিয়ে ডিআইইউর পোর্টালে আবেদন করুন।",
+      "আবেদনের রসিদ রাখুন এবং পরের ধাপ ভর্তি অফিসে জেনে নিন।"
+    ],
+    "documents": [
+      "এসএসসি, দাখিল, ও লেভেল বা ডিপ্লোমার সনদ ও নম্বরপত্র।",
+      "এইচএসসি, আলিম, এ লেভেল বা ডিপ্লোমার সনদ ও নম্বরপত্র।",
+      "বোর্ডের দেওয়া কপি নিন। অনলাইন কপি গ্রহণযোগ্য বলা হয়নি।",
+      "মাস্টার্সের জন্য স্নাতকের সনদ ও নম্বরপত্র সংশ্লিষ্ট বিশ্ববিদ্যালয়ের রেজিস্ট্রার দিয়ে সত্যায়িত করুন।",
+      "শিক্ষার্থী, বাবা, মা এবং প্রযোজ্য হলে স্বামী বা স্ত্রীর জাতীয় পরিচয়পত্র।",
+      "শিক্ষার্থীর দুই কপি ছবি।"
+    ],
+    "eligibility": [
+      "স্নাতক ও স্নাতকোত্তরে ভর্তি হতে ইচ্ছুক শিক্ষার্থী।",
+      "বিভাগ অনুযায়ী পূর্ববর্তী ডিগ্রি, বিষয় ও ফলের শর্ত আলাদা। নির্বাচিত প্রোগ্রামের নিয়ম দেখুন।"
+    ],
+    "fees": "প্রোগ্রাম ও সেমিস্টারভেদে ফি বদলায়। ডিআইইউর ফি তালিকা দেখুন।",
+    "processing_time": "একক শেষ তারিখ নেই। চলতি সেমিস্টারের তারিখ ডিআইইউতে নিশ্চিত করুন।",
+    "deadline": null,
+    "authorities": [
+      "DIU Admissions"
+    ],
+    "last_verified_at": "2026-12-13",
+    "sources": [
+      {
+        "title_bn": "ভর্তি ও যোগ্যতা",
+        "title": "Admission and requirements",
+        "url": "https://daffodilvarsity.edu.bd/admission",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      },
+      {
+        "title_bn": "ডিআইইউতে আবেদন করুন",
+        "title": "Apply directly at DIU",
+        "url": "https://admission.daffodilvarsity.edu.bd/",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      },
+      {
+        "title_bn": "প্রোগ্রাম ও টিউশন ফি",
+        "title": "Programmes and tuition",
+        "url": "https://www.daffodilvarsity.edu.bd/tuition-fees",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      },
+      {
+        "title_bn": "ফি ও ছাড়ের হিসাব",
+        "title": "Fee and waiver calculator",
+        "url": "https://www.daffodilvarsity.edu.bd/tuition-fee-calculator",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      },
+      {
+        "title_bn": "স্প্রিং ২০২৬ ভর্তি বিজ্ঞপ্তি",
+        "title": "Spring 2026 admission notice",
+        "url": "https://news.daffodilvarsity.edu.bd/public/index.php/news/daffodil-international-university-admission-open-for-spring-2026-20251117-130343",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      },
+      {
+        "title_bn": "ক্যাম্পাস ও যোগাযোগ",
+        "title": "Campus and contact",
+        "url": "https://daffodilvarsity.edu.bd/location",
+        "agency": "Daffodil International University",
+        "checked_at": "2026-12-13"
+      }
+    ],
+    "conflicts": [],
+    "scope": "Private university"
+  }
+]
