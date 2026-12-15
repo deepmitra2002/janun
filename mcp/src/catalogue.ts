@@ -94,7 +94,7 @@ function servicesMissing(map: Map<string, Service>) {
   );
 }
 export function catalogue(raw: unknown) {
-  if (!object(raw) || !Array.isArray(raw.services))
+  if (!object(raw) || !Array.isArray(raw.services) || !raw.services.length)
     throw Error("Invalid catalogue");
   // Only reviewed public slugs and fields. Never spread a source object.
   const map = new Map<string, Service>();
@@ -138,29 +138,23 @@ export function catalogue(raw: unknown) {
   return { services, categories, map };
 }
 export type Catalogue = ReturnType<typeof catalogue>;
-let cache:
-  { data: Catalogue; source: "live" | "bundled"; until: number } | undefined;
-export async function load() {
+export type Env = { APP: Fetcher };
+let cache: { data: Catalogue; source: "live"; until: number } | undefined;
+export async function load(env: Env) {
   if (cache && cache.until > Date.now()) return cache;
-  const until = Date.now() + 3600000;
   try {
-    const res = await fetch(app + "/demo-data.json", {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; JanunMCP/1.0)",
-        Accept: "application/json",
-      },
-      redirect: "error",
+    const res = await env.APP.fetch("https://janun-citizen/demo-data.json", {
+      headers: { "User-Agent": "janun-mcp/1.0" },
+      redirect: "manual",
       signal: AbortSignal.timeout(4500),
     });
-    if (!res.ok || Number(res.headers.get("content-length")) > 6000000)
-      throw Error();
-    cache = { data: catalogue(await res.json()), source: "live", until };
+    if (!res.ok) throw new Error(`catalogue ${res.status}`);
+    if (Number(res.headers.get("content-length")) > 6000000)
+      throw new Error("Oversized catalogue");
+    const data = catalogue(await res.json());
+    cache = { data, source: "live", until: Date.now() + 3600000 };
+    return cache;
   } catch {
-    cache = {
-      data: catalogue(snapshot),
-      source: "bundled",
-      until: Date.now() + 60000,
-    };
+    return { data: catalogue(snapshot), source: "bundled" as const };
   }
-  return cache;
 }

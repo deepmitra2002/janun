@@ -2,7 +2,7 @@
 
 This independent Cloudflare Worker lets an AI client look up Bangladesh public service guides and cite their evidence. Janun is an independent guide. Issuing authorities determine the applicable fees and rules.
 
-**Deployment status** — The six-tool server is available for local testing. A verified public URL is pending. The [citizen app’s two-tool integration](../docs/MCP.md) is separate.
+**Streamable HTTP endpoint** — [https://janun-mcp.janun.workers.dev/mcp](https://janun-mcp.janun.workers.dev/mcp). The [citizen app’s two-tool integration](../docs/MCP.md) is separate.
 
 ## Try it locally
 
@@ -52,7 +52,9 @@ Have the client extract only topic keywords for search, such as `নামজা
 
 ## Evidence and privacy
 
-The Worker requests the [public snapshot](https://janun-citizen.janun.workers.dev/demo-data.json) and caches a successful response for one hour per isolate. On failure it uses the bundled snapshot and retries after a minute. GET `/health` reports the selected source and count. Both paths restrict entries to known public slugs and categories and include four supplementary public guides in `src/public-guides.json`. Refresh the snapshot and review these projections when adding guides. The current snapshot has 270 guides in 13 categories.
+The MCP Worker reads the live catalogue through a Cloudflare service binding (`APP` → `janun-citizen`) because same-account Worker requests over workers.dev are blocked. The bundled fallback appears as `"source":"bundled"` in [`/health`](https://janun-mcp.janun.workers.dev/health).
+
+Each isolate caches a validated live response for one hour. If the binding is unavailable or the response is invalid, the Worker serves the bundled snapshot and retries on the next request. Both paths restrict entries to known public slugs and categories and include four supplementary public guides in `src/public-guides.json`. Refresh the snapshot and review these projections when adding guides. The current snapshot has 270 guides in 13 categories.
 
 Source confirmation records a source check. It does not establish human verification. Treat needs_review entries as provisional and confirm the applicable variant with the authority. A supported amount may match just one variant. Missing fields say “not collected/verified yet”. Ambiguous fee comparisons return cannot_verify. No Reality Check reports or private database bindings are used.
 
@@ -60,24 +62,22 @@ The stateless endpoint accepts JSON POST requests up to 16 KiB. It limits each I
 
 ## Deploy and connect
 
-Run from this directory in an authenticated Cloudflare session. Wrangler targets **janun-mcp** only. The parent public directory must be present at build time.
+Run from the repository root in an authenticated Cloudflare session. Specify the MCP configuration explicitly to avoid the root `.wrangler/deploy/config.json` redirect. The parent public directory must be present at build time.
 
 ```sh
-npx wrangler whoami
-npx wrangler deploy --dry-run
-npx wrangler deploy
+cd mcp && npm i && npx wrangler deploy --config wrangler.jsonc
 ```
 
-Use the HTTPS origin Wrangler prints. Check its `/health`, then append `/mcp` to the origin and repeat the Inspector tool call before sharing that URL. Replace the placeholder below with the complete verified URL.
+Check [health](https://janun-mcp.janun.workers.dev/health) for `"source":"live"` and repeat the Inspector call against the HTTPS endpoint. A successful tool call alone can also come from the bundled snapshot.
 
 - **Claude Desktop** — In Settings → Connectors, add a custom remote connector named Janun with the complete URL, if enabled for your account.
-- **Claude Code** — Run `claude mcp add --transport http janun <verified-mcp-url>` with the placeholder replaced.
+- **Claude Code** — Run `claude mcp add --transport http janun https://janun-mcp.janun.workers.dev/mcp`.
 - **Cursor** — Add the entry below to the existing mcpServers configuration in `.cursor/mcp.json`, preserving other servers.
 
 ```json
 {
   "mcpServers": {
-    "janun": { "url": "<verified-mcp-url>" }
+    "janun": { "url": "https://janun-mcp.janun.workers.dev/mcp" }
   }
 }
 ```

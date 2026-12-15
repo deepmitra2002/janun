@@ -78,14 +78,35 @@ test("fee decisions use denominations and retain uncertainty", () => {
   ])
     assert.deepEqual(amounts(fee), []);
 });
-test("a valid live catalogue is cached and restricted to known public entries", async (t) => {
-  const mock = t.mock.method(globalThis, "fetch", async () =>
+test("binding failures fall back without poisoning the live cache", async (t) => {
+  for (const APP of [
+    undefined,
+    {
+      fetch: async () => {
+        throw new Error("offline");
+      },
+    },
+    { fetch: async () => Response.json(snapshot, { status: 503 }) },
+    { fetch: async () => new Response("bad JSON") },
+    { fetch: async () => Response.json({ services: [] }) },
+    { fetch: async () => Response.json({ services: [{}] }) },
+  ]) {
+    const result = await load({ APP });
+    assert.equal(result.source, "bundled");
+    assert.equal(result.data.services.length, 270);
+  }
+  const fetch = t.mock.fn(async () =>
     Response.json({
       ...snapshot,
       services: [...snapshot.services, { slug: "private" }],
     }),
   );
-  assert.equal((await load()).source, "live");
-  assert.equal((await load()).data.services.length, 270);
-  assert.equal(mock.mock.callCount(), 1);
+  const env = { APP: { fetch } };
+  assert.equal((await load(env)).source, "live");
+  assert.equal((await load(env)).data.services.length, 270);
+  assert.equal(fetch.mock.callCount(), 1);
+  const [url, init] = fetch.mock.calls[0].arguments;
+  assert.equal(url, "https://janun-citizen/demo-data.json");
+  assert.equal(init.redirect, "manual");
+  assert.equal(init.headers["User-Agent"], "janun-mcp/1.0");
 });

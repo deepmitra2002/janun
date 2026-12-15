@@ -8,6 +8,7 @@ import {
   policy,
   type Service,
   type Catalogue,
+  type Env,
 } from "./catalogue.js";
 import { search, closest, topicFilter } from "./search.js";
 import { feeClaim } from "./fees.js";
@@ -224,7 +225,7 @@ const message = (text: string) => ({
     { role: "user" as const, content: { type: "text" as const, text } },
   ],
 });
-function createServer() {
+function createServer(env: Env) {
   const server = new McpServer({ name: "janun-mcp", version: "1.0.0" });
   for (const tool of Object.keys(requestSchemas) as Tool[]) {
     server.registerTool(
@@ -236,7 +237,7 @@ function createServer() {
       },
       async (input: Input) => {
         try {
-          return run(tool, input, (await load()).data);
+          return run(tool, input, (await load(env)).data);
         } catch {
           return result(
             "Catalogue unavailable. Please retry.",
@@ -261,7 +262,7 @@ function createServer() {
     "janun://about",
     { mimeType: "application/json" },
     async (uri: URL) => {
-      const { data, source } = await load();
+      const { data, source } = await load(env);
       return json(uri, {
         about:
           "Janun is an independent guide, not a government website. Bangladesh public services in Bangla and English.",
@@ -281,7 +282,7 @@ function createServer() {
     async (uri: URL, vars: Record<string, string | string[]>) => {
       if (!slug.safeParse(vars.slug).success || uri.search || uri.hash)
         throw Error("Invalid public slug");
-      const row = (await load()).data.map.get(String(vars.slug));
+      const row = (await load(env)).data.map.get(String(vars.slug));
       if (!row) throw Error("Unknown service. Use search_services.");
       return json(uri, row);
     },
@@ -365,11 +366,7 @@ async function capped(req: Request) {
   return new Request(req, { body: bytes.slice(0, len) });
 }
 const worker = {
-  async fetch(
-    request: Request,
-    env: Record<string, unknown>,
-    ctx: ExecutionContext,
-  ) {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url);
     const error = (status: number, error: string) =>
       Response.json({ error }, { status });
@@ -390,7 +387,7 @@ const worker = {
     if (url.search) return error(400, "No query parameters");
     if (url.pathname === "/health") {
       if (request.method !== "GET") return error(405, "GET only");
-      const { data, source } = await load();
+      const { data, source } = await load(env);
       return Response.json({
         status: "ok",
         server: "janun-mcp",
@@ -409,7 +406,7 @@ const worker = {
         return error(415, "Use application/json");
       const bounded = await capped(request);
       if (!bounded) return error(413, "Request too large");
-      return await createMcpHandler(createServer)(bounded, env, ctx);
+      return await createMcpHandler(() => createServer(env))(bounded, env, ctx);
     } catch {
       return error(400, "Invalid MCP request");
     }

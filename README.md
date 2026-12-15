@@ -81,7 +81,7 @@ For a second example, search `namjari` or `নামজারি` to find land m
 
 ## MCP server
 
-The [standalone Janun MCP Worker](mcp/README.md) offers six read-only tools for service search, detailed guidance, fee comparison, preparation, categories and citations. Connect locally at `http://localhost:8787/mcp`. A public endpoint for this separate Worker is pending deployment and verification.
+Connect to [https://janun-mcp.janun.workers.dev/mcp](https://janun-mcp.janun.workers.dev/mcp) over Streamable HTTP. The [standalone Worker](mcp/README.md) provides six read-only tools — `search_services`, `get_service`, `check_fee_claim`, `get_preparation_checklist`, `list_categories` and `get_sources`. Check [catalogue status](https://janun-mcp.janun.workers.dev/health) to see which snapshot is in use.
 
 ### Built-in two-tool endpoint
 
