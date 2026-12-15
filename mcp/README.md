@@ -1,85 +1,70 @@
-# Janun MCP server
+# Janun — separate read-only MCP Worker
 
-This independent Cloudflare Worker lets an AI client look up Bangladesh public service guides and cite their evidence. Janun is an independent guide. Issuing authorities determine the applicable fees and rules.
+**Status:** implemented; 11 dependency-free local tests pass. SDK installation, TypeScript build, Wrangler dry run, Inspector and production deployment are NOT verified yet. No claim of a working live endpoint is made.
 
-**Deployment status** — The six-tool server is available for local testing. A verified public URL is pending. The [citizen app’s two-tool integration](../docs/MCP.md) is separate.
+This independent Worker exposes the Janun citizen-service catalogue to MCP clients (Claude, Cursor, Inspector). It uses Cloudflare Agents `createMcpHandler` and MCP SDK v2. It has no D1 bindings, Gemini API key, personal data store or write tools. The existing Janun application is unchanged.
 
-## Try it locally
+## Install and run (Node 22+)
 
-Use Node 22.13+ and npm with a complete repository checkout. Start in the repository root.
+From the repository root:
 
 ```sh
 cd mcp
-npm ci
-npm run check
+npm view agents@latest version peerDependencies
+npm install
+npm run typecheck
 npm test
+npx wrangler deploy --dry-run
 npm run dev
 ```
 
-In a second terminal run the following commands.
+Cloudflare's documented installation uses `agents`, `@modelcontextprotocol/server@2.3.1`, and `zod`. If the installed Agents version requires another exact MCP peer, set that version in this package's `package.json` before running `npm install` again; do not force incompatible peers. Commit the generated `mcp/package-lock.json`. The Worker uses `src/index.mts` rather than `.ts` so the original Next.js root `**/*.ts` glob does not include its SDK dependencies. No root package or tsconfig change is needed. The standalone package has its own TypeScript configuration.
+
+## Test / deploy
+
+With local Wrangler running, open a second terminal inside `mcp/`:
 
 ```sh
-curl http://localhost:8787/health
+npm run check:live -- http://localhost:8787/mcp
 npx @modelcontextprotocol/inspector
 ```
 
-Select **Streamable HTTP** in Inspector, enter `http://localhost:8787/mcp` and connect. List tools, search for `jonmo nibondhon`, then copy a returned slug into `get_service`. Inspect the dates and limitations before quoting any amount. For a CLI check use
+Use Streamable HTTP and the `/mcp` URL. Verify all tools, resources and prompts; run the sample search and fee calls below. Then deploy only this Worker:
 
 ```sh
-npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport http --method tools/call --tool-name search_services --tool-arg 'query=নামজারি'
+npx wrangler login
+npm run deploy
 ```
 
-## Tools
+The CLI reports the real endpoint (expected `https://janun-mcp.<account>.workers.dev/mcp`, e.g. `https://janun-mcp.janun.workers.dev/mcp` if the same account uses `janun` as its subdomain). Run `npm run check:live -- <actual endpoint>` and open `<actual origin>/health`. Save the real URL and evidence in root README and this file after tests pass. Do not deploy from the repository root to deploy MCP. Existing app deployment settings must not be changed. If the main site's automatic GitHub deployment triggers on every commit, check the main app CI too. A separate Worker prevents replacing its deployed code but does not prevent CI from triggering.
 
-| Tool | Input and result |
-| --- | --- |
-| search_services | Send a short public topic in Bangla, English or Banglish. Optional language (bn/en), category slug and limit (1–10, default 5). Returns ranked matches and links. |
-| get_service | Send a slug for the full public guide and evidence. An unknown slug returns three alternatives. |
-| check_fee_claim | Send a slug and numeric claimed_amount_bdt. Returns supported, contradicted or cannot_verify. The signed difference is the claim minus the nearest comparable listed amount. |
-| get_preparation_checklist | Send a slug and optional language for ordered eligibility, documents and steps. Evidence stays in its source language. |
-| list_categories | No arguments. Returns category slugs and counts. |
-| get_sources | Send a slug for citations, dates and review metadata. |
+For Claude Code, `claude mcp add --transport http janun <actual endpoint>`; in Cursor configure a remote MCP server with the actual URL. For other clients, follow their Streamable HTTP configuration. Compatibility varies by client. Inspector is the primary verification path.
 
-Read `janun://about` for scope and counts or `janun://services/{slug}` for a public JSON guide. The **explain_service** prompt takes slug and language. **verify_fee** takes slug and claimed_amount_bdt. MCP prompt arguments travel as strings.
+## Six tools
 
-### Questions to ask a client
+| Tool | Arguments |
+|---|---|
+| `search_services` | `query`, optional `language`, `category`, `limit` (1–10) |
+| `get_service` | `slug` (from search) |
+| `check_fee_claim` | `slug`, `claimed_amount_bdt` (number) |
+| `get_preparation_checklist` | `slug`, optional `language` |
+| `list_categories` | `{}` |
+| `get_sources` | `slug` |
 
-- নামজারি করতে কী কী কাগজ লাগবে?
-- Jonmo nibondhon correction fee koto?
-- Is ৳1,000 listed in the Bangladesh e-passport guide?
+Examples: `jonmo nibondhon`, `express passport fee`, `নামজারি`; `land-record-online-copy-fee` with 100 BDT (matches collected amount) and 500 BDT (does not match). Birth correction has no fee in its service record and must return `cannot_verify`. Multi-part fees and schedules also return `cannot_verify` when a single applicable fee cannot be established. `supported` / `contradicted` are comparisons with the recorded fee, not proof of its current legal validity or a total payable cost. The original catalogue wording is retained; language is a client preference, not a translation service.
 
-Have the client extract only topic keywords for search, such as `নামজারি`, `jonmo nibondhon` or `express passport fee`. Send amounts only in the fee field. Never send names, phone numbers, NIDs, passport numbers, passwords, OTPs or other personal details.
+Resources: `janun://about` and `janun://services/{slug}`. Prompts: `explain_service` and `verify_fee` (prompt fee argument is a decimal string). All tool annotations are read-only; no write implementation exists.
 
-## Evidence and privacy
+## Data and safety
 
-The Worker requests the [public snapshot](https://janun-citizen.janun.workers.dev/demo-data.json) and caches a successful response for one hour per isolate. On failure it uses the bundled snapshot and retries after a minute. GET `/health` reports the selected source and count. Both paths restrict entries to known public slugs and categories and include four supplementary public guides in `src/public-guides.json`. Refresh the snapshot and review these projections when adding guides. The current snapshot has 270 guides in 13 categories.
+Live catalogue: `https://janun-citizen.janun.workers.dev/demo-data.json`, fetched only from this fixed URL with timeout and size cap; one-hour per-isolate cache, fallback retry after one minute. `/health` reports `live` or `bundled`. Fallback is a projected snapshot of 266 approved public records in 13 categories from the provided original ZIP. Live reads are restricted to the same reviewed slug allowlist and explicit public fields. New services require a reviewed allowlist update. Research/admin/owner/raw fields are not exposed. The public URL is not proof that individual guidance is current. All bundled records have `needs_review`; sources, dates, scope, conflicts and limitations travel with results. Missing information is represented by null or empty arrays and never invented.
 
-Source confirmation records a source check. It does not establish human verification. Treat needs_review entries as provisional and confirm the applicable variant with the authority. A supported amount may match just one variant. Missing fields say “not collected/verified yet”. Ambiguous fee comparisons return cannot_verify. No Reality Check reports or private database bindings are used.
+No personal identifiers are needed; Zod limits inputs and obvious credentials/identifier patterns are rejected (heuristic, not a guarantee of detecting all PII). No full-query logging. 32 KiB request cap, best-effort per-IP 60 requests/minute in each isolate, not a global distributed limit. SDK default Host/Origin validation is retained. Public read-only endpoint has no OAuth; add Workers OAuth Provider and authorization before any private/personal/write tools. No service secrets are included in this package.
 
-The stateless endpoint accepts JSON POST requests up to 16 KiB. It limits each IP to 60 requests per minute in each Worker isolate. This limit resets on isolate restart. Search is restricted to service vocabulary and excludes digits. The Worker does not log full queries. Public reads require no OAuth. Before introducing personal or write tools, implement OAuth 2.1 with Workers OAuth Provider and scoped permissions.
+## Verified and outstanding
 
-## Deploy and connect
+- Local Node tests: 11/11, including all 266 public records, six tool logic paths, multilingual ranking, fee match/mismatch/unknown, cache/fallback, excluded records, request cap and rate limiting. Live fetch success/failure tested using local fixtures only.
+- npm registry DNS was inaccessible during preparation, so no SDK install/typecheck, real protocol handshake, Wrangler build, Inspector connection, or deployment was performed. The live script must pass before submission claims.
+- Original Next.js app source, root package and original Worker not modified; main build not run here.
 
-Run from this directory in an authenticated Cloudflare session. Wrangler targets **janun-mcp** only. The parent public directory must be present at build time.
-
-```sh
-npx wrangler whoami
-npx wrangler deploy --dry-run
-npx wrangler deploy
-```
-
-Use the HTTPS origin Wrangler prints. Check its `/health`, then append `/mcp` to the origin and repeat the Inspector tool call before sharing that URL. Replace the placeholder below with the complete verified URL.
-
-- **Claude Desktop** — In Settings → Connectors, add a custom remote connector named Janun with the complete URL, if enabled for your account.
-- **Claude Code** — Run `claude mcp add --transport http janun <verified-mcp-url>` with the placeholder replaced.
-- **Cursor** — Add the entry below to the existing mcpServers configuration in `.cursor/mcp.json`, preserving other servers.
-
-```json
-{
-  "mcpServers": {
-    "janun": { "url": "<verified-mcp-url>" }
-  }
-}
-```
-
-The Worker uses the SDK v2 stateless handler. Keep the SDK pinned to the peer required by agents when upgrading. Check with `npm view agents@0.36.2 peerDependencies`.
+References: https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/ and https://ts.sdk.modelcontextprotocol.io/v2/servers/resources .
