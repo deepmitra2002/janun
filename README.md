@@ -76,12 +76,33 @@ For a second example, search `namjari` or `নামজারি` to find land m
 | Cards and local help | Compare programme rules, pilot areas and available contacts. | Check local coverage before making a trip. |
 | Sources, Proof and Notices | Link to publishers, indexed PDF pages and dated announcements. | Inspect the original wording and timing. |
 | Education → Admission | Lists the private DIU admission guide first, with links to university requirements and fees. | Check the relevant intake directly with DIU. |
-| Read-only MCP | Lets external MCP clients search and fetch bundled public citizen-service guidance with citations. | Reuse Janun’s public knowledge without an extra AI key or database. |
+| Read-only MCP | Lets AI clients search public guides, compare fees and retrieve checklists with citations. | Reuse Janun’s public knowledge without an extra AI key or database. |
 | Display settings | Offer Bangla and English, text sizing, light and dark themes, and data saver. | Adjust reading comfort and data use. |
 
 ## MCP server
 
-Connect to [https://janun-mcp.janun.workers.dev/mcp](https://janun-mcp.janun.workers.dev/mcp) over Streamable HTTP. The [standalone Worker](mcp/README.md) provides six read-only tools — `search_services`, `get_service`, `check_fee_claim`, `get_preparation_checklist`, `list_categories` and `get_sources`. Check [catalogue status](https://janun-mcp.janun.workers.dev/health) to see which snapshot is in use.
+Janun exposes its public, source-cited citizen-service catalogue to AI clients
+through a read-only [Model Context Protocol](https://modelcontextprotocol.io)
+server over Streamable HTTP.
+
+**[https://janun-mcp.janun.workers.dev/mcp](https://janun-mcp.janun.workers.dev/mcp)**
+
+**Tools**  
+`search_services` (Bangla / English / Banglish), `get_service`,
+`check_fee_claim`, `get_preparation_checklist`, `list_categories`,
+`get_sources`.
+
+**Resources**  
+`janun://services/{slug}`, `janun://about`.
+
+**Prompts**  
+`explain_service`, `verify_fee`.
+
+Each service result carries the service's verification status, source URLs, dates,
+scope and limitations. The server exposes only public catalogue data.
+Do not submit NID numbers, passport numbers, passwords or OTPs.
+
+[Health check](https://janun-mcp.janun.workers.dev/health) · [Implementation](mcp/README.md)
 
 ### Built-in two-tool endpoint
 
